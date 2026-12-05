@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Dastur, buyruq va kod — ma’ruza</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  :root {
+    --ink: #1f2a37; --muted: #5b6776; --accent: #1d6fb8; --accent-soft: #e6f0fa;
+    --good: #1f8a4c; --good-soft: #e5f5ec; --bad: #c0392b; --bad-soft: #fbe9e7;
+    --warm: #e08a1e; --warm-soft: #fdf2e3; --line: #d7dee6;
+    --in: #1f8a4c; --in-soft: #e5f5ec; --pr: #5b6776; --pr-soft: #eef1f4; --out: #7a4fc1; --out-soft: #efe7fb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11.5pt; line-height: 1.5; }
+  h1 { font-size: 21pt; line-height: 1.2; color: var(--accent); margin-bottom: 5mm;
+    padding-bottom: 3mm; border-bottom: 2px solid var(--accent); }
+  h2 { font-size: 15pt; color: var(--accent); margin: 4.5mm 0 2.5mm; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 4mm 0 2mm; break-after: avoid; }
+  p { margin-bottom: 2.5mm; }
+  ol, ul { padding-left: 7mm; margin-bottom: 3mm; }
+  li { margin-bottom: 1mm; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81;
+    background: var(--accent-soft); padding: 0 1.5mm; border-radius: 3px; white-space: nowrap; font-size: 10.5pt; }
+  .box { border-radius: 8px; padding: 3.5mm 5mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .def { background: var(--accent-soft); border-left: 5px solid var(--accent); font-size: 12pt; }
+  .know { background: var(--warm-soft); border-left: 5px solid var(--warm); }
+  .know .t { font-weight: 700; color: var(--warm); margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; break-inside: avoid; font-size: 10.5pt; }
+  th, td { border: 1px solid var(--line); padding: 1.8mm 3mm; text-align: left; vertical-align: middle; }
+  th { background: var(--accent-soft); color: var(--accent); }
+  .ex { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: center;
+    border: 1px solid var(--line); border-radius: 8px; padding: 4mm; margin: 3mm 0 5mm; break-inside: avoid; }
+  .ex .t { font-weight: 700; margin-bottom: 1.5mm; }
+  .ex table { margin-bottom: 2mm; }
+  .fc { height: 56mm; display: flex; align-items: center; justify-content: center; }
+  .fc.s { height: 44mm; }
+  .k { color: var(--in); font-weight: 700; } .h { color: var(--pr); font-weight: 700; } .ch { color: var(--out); font-weight: 700; }
+  tr.rk td { background: var(--in-soft); } tr.rh td { background: var(--pr-soft); } tr.rch td { background: var(--out-soft); }
+  .trace th, .trace td { text-align: center; padding: 1.2mm 2mm; white-space: nowrap; } .trace td.l { text-align: left; }
+  .task { break-inside: avoid; margin-bottom: 3.5mm; }
+  .task .t { font-weight: 700; margin-bottom: 1.5mm; }
+  .lines { border-bottom: 1px solid var(--line); height: 7mm; }
+  .draw { border: 1px dashed #b5c0cc; border-radius: 8px; height: 48mm; }
+  .blank { display: inline-block; min-width: 32mm; border-bottom: 1px solid var(--ink); }
+</style>
+</head>
+<body>
+
+<h1>Dastur, buyruq va kod</h1>
+
+<h2>1. Dastur, buyruq va kod</h2>
+<p>Telefoningizdagi kalkulyator, to‘lov ilovasi, messenjer — bularning hammasi <b>dastur</b>. Ularni dasturchilar yozgan.</p>
+<div class="box def">
+  <b>Buyruq</b> — kompyuter bajaradigan bitta aniq ko‘rsatma.<br>
+  <b>Dastur</b> — kompyuter bajaradigan buyruqlar ketma-ketligi.<br>
+  <b>Kod</b> — dasturning dasturlash tilida (Python, C++ va boshqalar) yozilgan matni.
+</div>
+<p>Flowgorithmda har bir <b>blok</b> — bitta buyruq. Masalan, <code>Input ism</code> — «ismni so‘ra», <code>Output jami</code> — «jamini ekranga chiqar».
+Kompyuter faqat aytilganini bajaradi. Shuning uchun buyruqlar <b>aniq</b> va <b>to‘g‘ri tartibda</b> bo‘lishi kerak.</p>
+
+<h2>2. Algoritm, dastur va kod</h2>
+<table>
+  <tr><th>Tushuncha</th><th>Nima?</th><th>Oshxonadagi misol</th></tr>
+  <tr><td><b>Algoritm</b></td><td>Masalani yechish rejasi — qadamlar</td><td>Palov tayyorlash qadamlari</td></tr>
+  <tr><td><b>Dastur</b></td><td>Kompyuter bajara oladigan algoritm</td><td>Qadamlarni oshpaz bajaradi</td></tr>
+  <tr><td><b>Kod</b></td><td>Dasturning biror tilda yozilgan matni</td><td>Retsept o‘zbek yoki rus tilida yozilgan</td></tr>
+</table>
+<p>Bitta dasturni turli tillarda yozish mumkin. Flowgorithmda <b>Tools → Source Code Viewer</b> ni oching —
+blok-sxemangiz Python, C++ va boshqa tillarda qanday yozilishini ko‘rasiz.</p>
+
+<h2>3. Dastur mantig‘i: kirish → hisoblash → chiqish</h2>
+<p>Deyarli har bir dastur uch qismdan iborat:</p>
+<table>
+  <tr><th>Qism</th><th>Nima bo‘ladi?</th><th>Flowgorithm bloki</th></tr>
+  <tr class="rk"><td class="k">Kirish</td><td>Dastur ma’lumot oladi</td><td><b>Input</b></td></tr>
+  <tr class="rh"><td class="h">Hisoblash</td><td>Ma’lumot bilan ishlaydi: hisoblaydi, matnlarni ulaydi</td><td><b>Assign</b></td></tr>
+  <tr class="rch"><td class="ch">Chiqish</td><td>Natijani ko‘rsatadi</td><td><b>Output</b></td></tr>
+</table>
+<p>Declare bloki — tayyorgarlik: qiymatlar uchun qutilar yaratadi. Input oldidagi savol (<code>Output "Necha kun?"</code>)
+foydalanuvchiga nimani kiritishni aytadi.</p>
+<div class="box know"><div class="t">Yangi dastur tuzishdan oldin 3 ta savol bering:</div>
+Nima <b>kiradi</b>? Nima <b>hisoblanadi</b>? Nima <b>chiqadi</b>?</div>
+
+<div class="ex" style="grid-template-columns: 1.15fr 0.85fr">
+  <div>
+    <div class="t">Namuna. Avtobusda maktabga</div>
+    <p>Avtobus chiptasi 2000 so‘m. O‘quvchi har kuni maktabga borib-keladi (2 marta). Necha kun kiritiladi, yo‘l haqi chiqadi.</p>
+    <table>
+      <tr class="rk"><td class="k">Kirish</td><td>kun</td></tr>
+      <tr class="rh"><td class="h">Hisoblash</td><td><code>jami = kun * 2 * 2000</code></td></tr>
+      <tr class="rch"><td class="ch">Chiqish</td><td>yo‘l haqi</td></tr>
+    </table>
+    <p style="margin:0"><b>Test:</b> 5 → Yo‘l haqi: 20000 so‘m &nbsp;·&nbsp; 24 → Yo‘l haqi: 96000 so‘m</p>
+  </div>
+  <div class="fc" data-fc="avtobus"></div>
+</div>
+
+<h2>4. Dasturni o‘qish: kuzatish jadvali</h2>
+<p>Tayyor dastur nima qilishini bilish uchun <b>kuzatish jadvali</b> tuziladi. Bloklarni yuqoridan pastga bittadan bajaramiz
+va har qadamda qutilarda nima borligini yozamiz. Buni kompyutersiz, daftarda qilish mumkin.</p>
+<div class="ex" style="grid-template-columns: 0.55fr 1.45fr">
+  <div class="fc s" data-fc="oy"></div>
+  <div>
+    <div class="t">Kirish: 14</div>
+    <table class="trace">
+      <tr><th>Qadam</th><th>Blok</th><th>yosh</th><th>oy</th><th>Ekranda</th></tr>
+      <tr><td>1</td><td class="l">Declare</td><td>—</td><td>—</td><td></td></tr>
+      <tr><td>2</td><td class="l">Input yosh</td><td><b>14</b></td><td>—</td><td></td></tr>
+      <tr><td>3</td><td class="l">oy = yosh * 12</td><td>14</td><td><b>168</b></td><td></td></tr>
+      <tr><td>4</td><td class="l">Output</td><td>14</td><td>168</td><td class="l">Siz 168 oy yashadingiz</td></tr>
+    </table>
+    <p><b>Xulosa:</b> dastur yoshni oylarga aylantiradi.</p>
+  </div>
+</div>
+
+<h2>5. Ikki xil xato</h2>
+<table>
+  <tr><th>Xato turi</th><th>Nima bo‘ladi?</th><th>Misol</th></tr>
+  <tr><td><b>Flowgorithm to‘xtaydi</b></td><td>Flowgorithm xabar beradi va xato blokni ko‘rsatadi</td><td>Declare yo‘q; nom xato yozilgan; matn qo‘shtirnoqsiz</td></tr>
+  <tr><td><b>Mantiqiy xato</b></td><td>Dastur ishlaydi, lekin javob noto‘g‘ri. Flowgorithm buni sezmaydi! Topish uchun <b>test qiling</b>: javobni o‘zingiz hisoblab, solishtiring.</td><td><code>soniya = daqiqa * 100</code> → 2 daqiqa = 200 soniya</td></tr>
+</table>
+
+<h2 style="break-before: page; margin-top: 0">6. Mustaqil ish</h2>
+
+<div class="task">
+  <div class="t">1-topshiriq. Bo‘sh joylarga mos so‘zni yozing: <i>algoritm, dastur, buyruq, kod</i>.</div>
+  <p>a) Kompyuter bajaradigan bitta aniq ko‘rsatma — <span class="blank"></span>.</p>
+  <p>b) Masalani yechish rejasi, qadamlar ketma-ketligi — <span class="blank"></span>.</p>
+  <p>c) Dasturning Python tilida yozilgan matni — <span class="blank"></span>.</p>
+  <p>d) Kompyuter bajaradigan buyruqlar ketma-ketligi — <span class="blank"></span>.</p>
+</div>
+
+<div class="task">
+  <div class="ex" style="border:none; padding:0; margin:0; grid-template-columns: 1.2fr 0.8fr">
+    <div>
+      <div class="t">2-topshiriq. Blok-sxemani o‘qing.</div>
+      <p>Kirish: <span class="blank"></span> &nbsp; Hisoblash: <span class="blank"></span></p>
+      <p>Chiqish: <span class="blank"></span></p>
+      <table>
+        <tr><th>Kirish</th><th>Ekranda nima chiqadi?</th></tr>
+        <tr><td>2</td><td></td></tr>
+        <tr><td>5</td><td></td></tr>
+        <tr><td>24</td><td></td></tr>
+      </table>
+      <p>Dastur nima qiladi? <span class="blank" style="min-width:60mm"></span></p>
+    </div>
+    <div class="fc s" data-fc="soat"></div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="ex" style="border:none; padding:0; margin:0; grid-template-columns: 1.2fr 0.8fr">
+    <div>
+      <div class="t">3-topshiriq. Bir yilda 12 oy bor. Dastur yillar sonini oylarga aylantirishi kerak.
+        Kirish 3 bo‘lsa, ekranda nima chiqadi? Xato qayerda? Qanday tuzatasiz?</div>
+      <div class="lines"></div><div class="lines"></div>
+    </div>
+    <div class="fc s" data-fc="yil"></div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="t">4-topshiriq. Kitobxon har kuni 20 bet kitob o‘qiydi. Kunlar soni kiritiladi. Necha bet o‘qilganini chiqaring.
+    <span style="font-weight:400">(Masalan: 7 → 140 bet)</span></div>
+  <p>Kirish: <span class="blank"></span> &nbsp; Hisoblash: <span class="blank"></span> &nbsp; Chiqish: <span class="blank"></span></p>
+  <p>Blok-sxemani chizing:</p>
+  <div class="draw"></div>
+</div>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  avtobus: [S, D('Integer kun, jami'), O('"Necha kun?"'), I('kun'), A('jami = kun * 2 * 2000'), O('"Yo‘l haqi: " & jami & " so‘m"'), E],
+  oy: [S, D('Integer yosh, oy'), I('yosh'), A('oy = yosh * 12'), O('"Siz " & oy & " oy yashadingiz"'), E],
+  soat: [S, D('Integer soat, daqiqa'), I('soat'), A('daqiqa = soat * 60'), O('daqiqa & " daqiqa"'), E],
+  yil: [S, D('Integer yil, oy'), I('yil'), A('oy = yil * 10'), O('oy & " oy"'), E]
+};
+renderFlowcharts(1.1);
+</script>
+</body>
+</html>

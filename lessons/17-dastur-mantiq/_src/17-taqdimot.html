@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Dastur, buyruq va kod</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --ink: #1f2a37; --muted: #5b6776; --accent: #1d6fb8; --accent-soft: #e6f0fa;
+    --good: #1f8a4c; --good-soft: #e5f5ec; --bad: #c0392b; --bad-soft: #fbe9e7;
+    --warm: #e08a1e; --warm-soft: #fdf2e3; --line: #d7dee6;
+    --in: #1f8a4c; --in-soft: #e5f5ec; --pr: #5b6776; --pr-soft: #eef1f4; --out: #7a4fc1; --out-soft: #efe7fb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; }
+  .slide { width: 1280px; height: 720px; padding: 56px 80px 52px; position: relative; overflow: hidden;
+    break-after: page; display: flex; flex-direction: column; }
+  .slide:last-child { break-after: auto; }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--accent); }
+  h1 { font-size: 66px; line-height: 1.1; font-weight: 700; }
+  h2 { font-size: 44px; font-weight: 700; margin-bottom: 26px; color: var(--accent); }
+  p, li { font-size: 29px; line-height: 1.42; }
+  ul, ol { padding-left: 40px; }
+  li { margin-bottom: 12px; }
+  code, .c { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81;
+    background: var(--accent-soft); padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
+  .lead { font-size: 32px; margin-bottom: 22px; }
+  .note { margin-top: auto; font-size: 26px; color: var(--muted); border-left: 6px solid var(--line); padding-left: 20px; }
+  .note b { color: var(--ink); }
+  .tag { display: inline-block; font-size: 20px; font-weight: 700; padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 14px; text-transform: uppercase; }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .tag.good { background: var(--good-soft); color: var(--good); }
+  .tag.easy { background: var(--good-soft); color: var(--good); }
+  .tag.mid { background: var(--warm-soft); color: var(--warm); }
+  .tag.hard { background: var(--bad-soft); color: var(--bad); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .box { border-radius: 18px; padding: 24px 30px; }
+  .box.blue { background: var(--accent-soft); } .box.warm { background: var(--warm-soft); }
+  .box.good { background: var(--good-soft); } .box.bad { background: var(--bad-soft); }
+  .box p { font-size: 27px; }
+  .box h3 { font-size: 30px; margin-bottom: 10px; }
+
+  .title { justify-content: center; background: var(--accent-soft); }
+  .title h1 { font-size: 72px; max-width: 1050px; }
+  .title .sub { font-size: 34px; color: var(--muted); margin-top: 26px; }
+  .divider { justify-content: center; background: var(--warm-soft); }
+  .divider::before { background: var(--warm); }
+  .divider h1 { color: var(--ink); }
+  .divider .sub { font-size: 32px; color: var(--muted); margin-top: 22px; }
+
+  .def { font-size: 40px; line-height: 1.3; font-weight: 600; border-left: 10px solid var(--accent);
+    padding-left: 30px; margin: 4px 0 30px; }
+  .def b { color: var(--accent); }
+
+  table.t { border-collapse: collapse; width: 100%; }
+  table.t th, table.t td { border: 2px solid var(--line); padding: 10px 18px; font-size: 26px; text-align: left; vertical-align: middle; }
+  table.t th { background: var(--accent-soft); color: var(--accent); }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .card { background: var(--accent-soft); border-radius: 18px; padding: 24px 26px; display: flex; gap: 20px; align-items: center; }
+  .card .ic { font-size: 50px; line-height: 1; }
+  .card p { font-size: 26px; line-height: 1.35; }
+
+  /* example slide: text left, flowchart right */
+  .ex { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; flex: 1; min-height: 0; }
+  .ex .txt p { font-size: 25px; margin-bottom: 12px; }
+  .ex .txt table.t { margin-bottom: 14px; }
+  .ex .txt table.t th, .ex .txt table.t td { font-size: 22px; padding: 6px 14px; }
+  .fc { height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .fcbox { flex: 1; min-height: 0; }
+
+  /* Kirish / Hisoblash / Chiqish */
+  table.ipo { border-collapse: separate; border-spacing: 0 6px; width: 100%; margin-bottom: 10px; }
+  table.ipo td { font-size: 22px; padding: 6px 14px; vertical-align: middle; }
+  table.ipo td:first-child { font-weight: 700; width: 150px; border-radius: 10px 0 0 10px; }
+  table.ipo td:last-child { border-radius: 0 10px 10px 0; }
+  .ipo .k td { background: var(--in-soft); } .ipo .k td:first-child { color: var(--in); }
+  .ipo .h td { background: var(--pr-soft); } .ipo .h td:first-child { color: var(--pr); }
+  .ipo .ch td { background: var(--out-soft); } .ipo .ch td:first-child { color: var(--out); }
+
+  .flow3 { display: flex; align-items: stretch; gap: 0; margin: 10px 0 26px; }
+  .flow3 .st { flex: 1; border-radius: 20px; padding: 26px 24px; text-align: center; }
+  .flow3 .st .nm { font-size: 38px; font-weight: 700; }
+  .flow3 .st .en { font-size: 22px; color: var(--muted); margin-top: 2px; }
+  .flow3 .st p { font-size: 24px; margin-top: 12px; line-height: 1.35; }
+  .flow3 .ar { width: 70px; display: flex; align-items: center; justify-content: center; font-size: 52px; color: #7d8a97; }
+  .st.k { background: var(--in-soft); border: 3px solid var(--in); } .st.k .nm { color: var(--in); }
+  .st.h { background: var(--pr-soft); border: 3px solid var(--pr); } .st.h .nm { color: var(--pr); }
+  .st.ch { background: var(--out-soft); border: 3px solid var(--out); } .st.ch .nm { color: var(--out); }
+
+  .tasks { list-style: none; padding: 0; }
+  .tasks li { border: 2px solid var(--line); border-radius: 14px; padding: 12px 22px; margin-bottom: 14px; font-size: 25px; }
+  .tasks li b.n { color: var(--accent); margin-right: 8px; }
+  .tasks li .io { display: block; font-size: 21px; color: var(--muted); margin-top: 4px; }
+  .qs li { margin-bottom: 16px; font-size: 29px; }
+
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; flex: 1; min-height: 0; }
+  .three > div { border: 2px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; min-height: 0; }
+  .three h3 { font-size: 26px; color: var(--bad); margin-bottom: 6px; }
+
+  /* code panels */
+  .code { background: #f6f8fa; border: 2px solid #c9d1d9; border-radius: 12px; overflow: hidden; }
+  .code .bar { background: #e9edf1; padding: 6px 14px; font-size: 19px; font-weight: 700; color: var(--muted); border-bottom: 1px solid #c9d1d9; }
+  .code pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 20px; line-height: 1.45; padding: 12px 16px; white-space: pre; }
+  .code .kw { color: #7a4fc1; font-weight: 700; } .code .s { color: #1f8a4c; } .code .n { color: #c0392b; }
+
+  .chain { display: flex; align-items: stretch; margin-bottom: 24px; }
+  .chain .lk { flex: 1; border-radius: 18px; padding: 20px 22px; background: var(--accent-soft); }
+  .chain .lk .nm { font-size: 34px; font-weight: 700; color: var(--accent); }
+  .chain .lk p { font-size: 23px; line-height: 1.35; margin-top: 8px; }
+  .chain .ar { width: 60px; display: flex; align-items: center; justify-content: center; font-size: 46px; color: #7d8a97; }
+
+  .trace th, .trace td { text-align: center !important; }
+  .trace td.l { text-align: left !important; }
+  .trace .new { background: var(--warm-soft); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <h1>Dastur, buyruq va kod</h1>
+  <p class="sub">Dastur qanday ishlaydi: kirish → hisoblash → chiqish</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2>Bugun nimani o‘rganamiz?</h2>
+  <ol>
+    <li><b>Dastur</b>, <b>buyruq</b> va <b>kod</b> nima ekanini bilib olamiz.</li>
+    <li>Algoritm, dastur va kod qanday bog‘langanini ko‘ramiz.</li>
+    <li>Har bir dasturning mantig‘ini o‘rganamiz: <b>kirish → hisoblash → chiqish</b>.</li>
+    <li>Tayyor dasturni o‘qiymiz: u nima qilishini topamiz.</li>
+    <li>Dasturdagi xatolarni topamiz va tuzatamiz.</li>
+  </ol>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2>Dastur nima?</h2>
+  <p class="def"><b>Dastur</b> — kompyuter yoki telefon bajaradigan buyruqlar ketma-ketligi.</p>
+  <div class="cards">
+    <div class="card"><div class="ic">🧮</div><p><b>Kalkulyator</b> — sonlarni oladi, hisoblaydi, javobni ko‘rsatadi.</p></div>
+    <div class="card"><div class="ic">💳</div><p><b>To‘lov ilovasi</b> — summani oladi, pulni o‘tkazadi, chek ko‘rsatadi.</p></div>
+    <div class="card"><div class="ic">🏧</div><p><b>Bankomat</b> — kartani va summani oladi, pul beradi.</p></div>
+    <div class="card"><div class="ic">💬</div><p><b>Messenjer</b> — xabarni oladi va do‘stingizga yuboradi.</p></div>
+  </div>
+  <p class="note">Telefoningizdagi har bir ilova — dastur. Uni dasturchilar yozgan.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2>Buyruq nima?</h2>
+  <p class="def"><b>Buyruq</b> — bitta aniq ko‘rsatma. Kompyuter uni bajaradi.</p>
+  <table class="t">
+    <tr><th>Hayotda</th><th>Flowgorithmda</th><th>Buyruq ma’nosi</th></tr>
+    <tr><td>«Ismingni ayt»</td><td><code>Input ism</code></td><td>Qiymatni so‘ra va qutiga sol</td></tr>
+    <tr><td>«Narxni hisobla»</td><td><code>jami = kg * 12000</code></td><td>Hisobla va natijani saqla</td></tr>
+    <tr><td>«Doskaga yoz»</td><td><code>Output jami</code></td><td>Ekranga chiqar</td></tr>
+  </table>
+  <p class="note">Flowgorithmdagi har bir <b>blok</b> — bitta buyruq. Dastur — bloklar ketma-ketligi.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2>Kompyuter faqat aytilganini bajaradi</h2>
+  <div class="cols">
+    <div class="box bad">
+      <h3>❌ Noaniq</h3>
+      <p>«Choy tayyorla.»</p>
+      <p style="margin-top:12px">Qancha suv? Qaysi choy? Qachon? Kompyuter buni o‘zi bilmaydi.</p>
+    </div>
+    <div class="box good">
+      <h3>✅ Aniq</h3>
+      <p>1. Choynakka 1 litr suv quy.<br>2. Suvni qaynat.<br>3. 1 qoshiq ko‘k choy sol.<br>4. 5 daqiqa kut.</p>
+    </div>
+  </div>
+  <p class="note">Buyruqlar <b>aniq</b> va <b>to‘g‘ri tartibda</b> bo‘lishi kerak. Kompyuter o‘ylab topmaydi — faqat bajaradi.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2>Algoritm → dastur → kod</h2>
+  <div class="chain">
+    <div class="lk"><div class="nm">Algoritm</div><p>Masalani yechish <b>rejasi</b>: qadamlar ketma-ketligi.</p></div>
+    <div class="ar">→</div>
+    <div class="lk"><div class="nm">Dastur</div><p>Kompyuter <b>bajara oladigan</b> algoritm.</p></div>
+    <div class="ar">→</div>
+    <div class="lk"><div class="nm">Kod</div><p>Dasturning dasturlash tilida <b>yozilgan matni</b>.</p></div>
+  </div>
+  <table class="t">
+    <tr><th>Oshxonada</th><th>Kompyuterda</th></tr>
+    <tr><td>Palov tayyorlash qadamlari (reja)</td><td>Algoritm</td></tr>
+    <tr><td>Qadamlarni oshpaz bajaradi</td><td>Buyruqlarni kompyuter bajaradi — dastur</td></tr>
+    <tr><td>Retsept o‘zbek yoki rus tilida yozilgan</td><td>Dastur Python yoki C++ tilida yozilgan — kod</td></tr>
+  </table>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2>Bitta dastur — turli tillarda</h2>
+  <div class="ex" style="grid-template-columns: 0.8fr 1.2fr">
+    <div class="fc" data-fc="olma"></div>
+    <div style="display:flex; flex-direction:column; gap:16px; justify-content:center">
+      <div class="code"><div class="bar">Python</div><pre><span class="kw">print</span>(<span class="s">"Necha kg olma?"</span>)
+kg = <span class="kw">int</span>(<span class="kw">input</span>())
+jami = kg * <span class="n">12000</span>
+<span class="kw">print</span>(<span class="s">"Jami: "</span> + <span class="kw">str</span>(jami) + <span class="s">" so‘m"</span>)</pre></div>
+      <div class="code"><div class="bar">C++</div><pre><span class="kw">int</span> kg, jami;
+cout &lt;&lt; <span class="s">"Necha kg olma?"</span>;
+cin &gt;&gt; kg;
+jami = kg * <span class="n">12000</span>;
+cout &lt;&lt; <span class="s">"Jami: "</span> &lt;&lt; jami &lt;&lt; <span class="s">" so‘m"</span>;</pre></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px">Flowgorithmda: <b>Tools → Source Code Viewer</b>. Blok-sxemangiz kodini ko‘rasiz. Bu tillarni hozir o‘rganmaymiz — faqat ko‘ramiz.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2>Dastur mantig‘i</h2>
+  <p class="lead">Deyarli har bir dastur <b>uch qismdan</b> iborat:</p>
+  <div class="flow3">
+    <div class="st k"><div class="nm">Kirish</div><div class="en">Input</div><p>Dastur ma’lumot <b>oladi</b></p></div>
+    <div class="ar">→</div>
+    <div class="st h"><div class="nm">Hisoblash</div><div class="en">Processing</div><p>Ma’lumot bilan <b>ishlaydi</b></p></div>
+    <div class="ar">→</div>
+    <div class="st ch"><div class="nm">Chiqish</div><div class="en">Output</div><p>Natijani <b>ko‘rsatadi</b></p></div>
+  </div>
+  <p class="note">Yangi dastur tuzishdan oldin so‘rang: <b>Nima kiradi? Nima hisoblanadi? Nima chiqadi?</b></p>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2>Hayotda: kirish → hisoblash → chiqish</h2>
+  <table class="t">
+    <tr><th>Qayerda?</th><th style="color:var(--in)">Kirish</th><th style="color:var(--pr)">Hisoblash</th><th style="color:var(--out)">Chiqish</th></tr>
+    <tr><td><b>Do‘kon kassasi</b></td><td>Mahsulotlar shtrix-kodi</td><td>Narxlarni qo‘shadi</td><td>Chek</td></tr>
+    <tr><td><b>Kalkulyator</b></td><td>Sonlar va amal</td><td>Amalni bajaradi</td><td>Javob</td></tr>
+    <tr><td><b>Taksi ilovasi</b></td><td>Qayerdan, qayerga</td><td>Masofa va narxni topadi</td><td>Yo‘l haqi</td></tr>
+    <tr><td><b>Elektron kundalik</b></td><td>O‘quvchi baholari</td><td>O‘rtacha bahoni topadi</td><td>Chorak bahosi</td></tr>
+  </table>
+  <p class="note">Siz ham o‘ylab ko‘ring: <b>bankomat</b>da nima kiradi, nima hisoblanadi, nima chiqadi?</p>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2>Flowgorithm bloklari va uch qism</h2>
+  <table class="t">
+    <tr><th>Blok</th><th>Qism</th><th>Nima qiladi?</th></tr>
+    <tr><td><b>Declare</b></td><td>Tayyorgarlik</td><td>Qiymatlar uchun qutilar yaratadi</td></tr>
+    <tr><td><b>Input</b></td><td style="color:var(--in); font-weight:700">Kirish</td><td>Foydalanuvchidan qiymat oladi</td></tr>
+    <tr><td><b>Assign</b></td><td style="color:var(--pr); font-weight:700">Hisoblash</td><td>Formulani hisoblab, natijani saqlaydi</td></tr>
+    <tr><td><b>Output</b></td><td style="color:var(--out); font-weight:700">Chiqish</td><td>Natijani ekranga chiqaradi</td></tr>
+  </table>
+  <p class="note">Input oldidagi savol (<code>Output "Necha kg?"</code>) — foydalanuvchiga nimani kiritishni aytadi. U kirishga yordam beradi.</p>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2>1-misol: Bozordan olma</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>1 kg olma 12000 so‘m. Necha kg olinishi kiritiladi. Jami narx chiqadi.</p>
+      <table class="ipo">
+        <tr class="k"><td>Kirish</td><td>kg — necha kilogramm</td></tr>
+        <tr class="h"><td>Hisoblash</td><td><code>jami = kg * 12000</code></td></tr>
+        <tr class="ch"><td>Chiqish</td><td>jami narx</td></tr>
+      </table>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>2</td><td>Jami: 24000 so‘m</td></tr>
+        <tr><td>5</td><td>Jami: 60000 so‘m</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="olma"></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2>2-misol: Daqiqadan soniyaga</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>1 daqiqada 60 soniya bor. Daqiqalar soni kiritiladi. Necha soniya ekani chiqadi.</p>
+      <table class="ipo">
+        <tr class="k"><td>Kirish</td><td>daqiqa</td></tr>
+        <tr class="h"><td>Hisoblash</td><td><code>soniya = daqiqa * 60</code></td></tr>
+        <tr class="ch"><td>Chiqish</td><td>soniya</td></tr>
+      </table>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>3</td><td>3 daqiqa = 180 soniya</td></tr>
+        <tr><td>45</td><td>45 daqiqa = 2700 soniya</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="soniya"></div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2>3-misol: Avtobusda maktabga</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Avtobus chiptasi 2000 so‘m. O‘quvchi har kuni maktabga borib-keladi (2 marta). Necha kun kiritiladi. Yo‘l haqi chiqadi.</p>
+      <table class="ipo">
+        <tr class="k"><td>Kirish</td><td>kun</td></tr>
+        <tr class="h"><td>Hisoblash</td><td><code>jami = kun * 2 * 2000</code></td></tr>
+        <tr class="ch"><td>Chiqish</td><td>yo‘l haqi</td></tr>
+      </table>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>5</td><td>Yo‘l haqi: 20000 so‘m</td></tr>
+        <tr><td>24</td><td>Yo‘l haqi: 96000 so‘m</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="avtobus"></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2>4-misol: Tabriknoma</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Ism va familiya kiritiladi. Dastur ulardan tabrik gapini tuzadi.</p>
+      <table class="ipo">
+        <tr class="k"><td>Kirish</td><td>ism, familiya</td></tr>
+        <tr class="h"><td>Hisoblash</td><td>matnlarni <code>&amp;</code> bilan ulash</td></tr>
+        <tr class="ch"><td>Chiqish</td><td>tabrik gapi</td></tr>
+      </table>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>Aziz, Karimov</td><td>Hurmatli Karimov Aziz, tabriklaymiz!</td></tr>
+      </table>
+      <p>Hisoblash har doim son emas. Bu yerda dastur <b>matnlar</b> bilan ishlaydi.</p>
+    </div>
+    <div class="fc" data-fc="tabrik"></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2>5-misol: Sinfda nechta o‘quvchi?</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>O‘g‘il bolalar va qiz bolalar soni kiritiladi. Sinfdagi jami o‘quvchilar soni chiqadi.</p>
+      <table class="ipo">
+        <tr class="k"><td>Kirish</td><td>ogil, qiz — <b>ikkita</b> qiymat</td></tr>
+        <tr class="h"><td>Hisoblash</td><td><code>jami = ogil + qiz</code></td></tr>
+        <tr class="ch"><td>Chiqish</td><td>jami o‘quvchilar</td></tr>
+      </table>
+      <table class="t">
+        <tr><th>O‘g‘il</th><th>Qiz</th><th>Chiqish</th></tr>
+        <tr><td>14</td><td>16</td><td>Sinfda 30 o‘quvchi</td></tr>
+        <tr><td>12</td><td>13</td><td>Sinfda 25 o‘quvchi</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="sinf"></div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2>6-misol: Bayram uchun sharlar</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Har bir mehmonga 2 ta shar. Yana 10 ta shar xonani bezash uchun. Bitta shar 1500 so‘m. Mehmonlar soni kiritiladi.</p>
+      <table class="ipo">
+        <tr class="k"><td>Kirish</td><td>mehmon</td></tr>
+        <tr class="h"><td>Hisoblash</td><td>1) <code>shar = mehmon * 2 + 10</code><br>2) <code>narx = shar * 1500</code></td></tr>
+        <tr class="ch"><td>Chiqish</td><td>sharlar soni va narxi</td></tr>
+      </table>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>20</td><td>50 ta shar, 75000 so‘m</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="shar"></div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <h2>Dasturni o‘qiymiz: kuzatish jadvali</h2>
+  <div class="ex" style="grid-template-columns: 0.7fr 1.3fr">
+    <div class="fc" data-fc="oy"></div>
+    <div class="txt">
+      <p>Bloklarni bittadan bajarib, qutilarda nima borligini yozamiz. Kirish: <b>14</b></p>
+      <table class="t trace">
+        <tr><th>Qadam</th><th>Blok</th><th>yosh</th><th>oy</th><th>Ekranda</th></tr>
+        <tr><td>1</td><td class="l">Declare</td><td>—</td><td>—</td><td></td></tr>
+        <tr><td>2</td><td class="l">Input yosh</td><td class="new">14</td><td>—</td><td></td></tr>
+        <tr><td>3</td><td class="l">oy = yosh * 12</td><td>14</td><td class="new">168</td><td></td></tr>
+        <tr><td>4</td><td class="l">Output</td><td>14</td><td>168</td><td class="l">Siz 168 oy yashadingiz</td></tr>
+      </table>
+      <p style="margin-top:14px"><b>Xulosa:</b> dastur yoshni <b>oylarga</b> aylantiradi.</p>
+    </div>
+  </div>
+  <p class="note">Kuzatish jadvali dastur <b>qanday ishlashini</b> ko‘rsatadi. Uni kompyutersiz, daftarda tuzish mumkin.</p>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <h2>Mashq: Bu dastur nima qiladi?</h2>
+  <div class="ex" style="grid-template-columns: 0.7fr 1.3fr">
+    <div class="fc" data-fc="sirli"></div>
+    <div class="txt">
+      <p>1. Kirish, hisoblash va chiqishni toping.</p>
+      <p>2. Jadvalni to‘ldiring:</p>
+      <table class="t trace">
+        <tr><th>x</th><th>y</th><th>z</th><th>Ekranda</th></tr>
+        <tr><td>2</td><td></td><td></td><td></td></tr>
+        <tr><td>3</td><td></td><td></td><td></td></tr>
+        <tr><td>10</td><td></td><td></td><td></td></tr>
+      </table>
+      <p style="margin-top:14px">3. Ikkita Assign o‘rniga <b>bitta</b> Assign yozish mumkinmi?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <h2>Ikki xil xato</h2>
+  <div class="cols">
+    <div class="box warm">
+      <h3>1. Flowgorithm to‘xtaydi</h3>
+      <p>Declare yo‘q, nom xato yozilgan, matn qo‘shtirnoqsiz…</p>
+      <p style="margin-top:12px">Flowgorithm <b>xabar beradi</b> va xato blokni ko‘rsatadi.</p>
+    </div>
+    <div class="box bad">
+      <h3>2. Mantiqiy xato</h3>
+      <p>Dastur ishlaydi, lekin <b>javob noto‘g‘ri</b>.</p>
+      <p style="margin-top:12px"><code>soniya = daqiqa * 100</code><br>2 daqiqa → 200 soniya ❌</p>
+    </div>
+  </div>
+  <p class="note">Mantiqiy xatoni Flowgorithm sezmaydi! Uni topish uchun dasturni <b>test qiling</b>: javobni oldindan hisoblab, dastur javobi bilan solishtiring.</p>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <h2>Mashq: Xatoni toping</h2>
+  <div class="three">
+    <div><h3>A. Hafta → kun</h3><div class="fc fcbox" data-fc="xa"></div></div>
+    <div><h3>B. Ikki son yig‘indisi</h3><div class="fc fcbox" data-fc="xb"></div></div>
+    <div><h3>C. Olma narxi</h3><div class="fc fcbox" data-fc="xc"></div></div>
+  </div>
+  <p class="note" style="margin-top:20px">Har birida <b>bitta</b> xato bor. Kirish 3 bo‘lsa, ekranda nima chiqadi? Qanday tuzatamiz?</p>
+</section>
+
+<!-- 21 -->
+<section class="slide divider">
+  <h1>Amaliy mashg‘ulot</h1>
+  <p class="sub">Kirish → hisoblash → chiqishni yozing → Flowgorithmda tuzing → test qiling</p>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <h2><span class="tag easy">Oson</span> Topshiriqlar 1–3</h2>
+  <ol class="tasks">
+    <li><b class="n">1.</b> Haftalar soni kiritiladi. Necha kun ekanini chiqaring.
+      <span class="io">Kirish: hafta · Hisoblash: kun = hafta * 7 · Chiqish: kun &nbsp;|&nbsp; 3 → 21 kun &nbsp;·&nbsp; 10 → 70 kun</span></li>
+    <li><b class="n">2.</b> Ism va sinf kiritiladi. Bitta gap chiqaring.
+      <span class="io">Kirish: ism, sinf (matn) · Hisoblash: &amp; bilan ulash &nbsp;|&nbsp; Aziz, 8-B → Aziz 8-B sinfda o‘qiydi.</span></li>
+    <li><b class="n">3.</b> Har oy qancha pul yig‘ilishi va necha oy yig‘ilishi kiritiladi. Jami pulni chiqaring.
+      <span class="io">Kirish: oylik, oy · Chiqish: jami &nbsp;|&nbsp; 50000, 6 → 6 oyda 300000 so‘m yig‘asiz</span></li>
+  </ol>
+  <p class="note">Har bir ishni alohida faylga saqlang: <code>t1.fprg</code>, <code>t2.fprg</code>, …</p>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+  <h2><span class="tag mid">O‘rta</span> <span class="tag hard">Qiyin</span> Topshiriqlar 4–5</h2>
+  <ol class="tasks">
+    <li><b class="n">4.</b> Taksi: o‘tirish narxi 6000 so‘m, har 1 km uchun 2500 so‘m. Km kiritiladi. Yo‘l haqini chiqaring.
+      <span class="io">4 → Yo‘l haqi: 16000 so‘m &nbsp;·&nbsp; 10 → Yo‘l haqi: 31000 so‘m</span></li>
+    <li><b class="n">5.</b> Sinf ustozga sovg‘a oladi. O‘quvchilar soni, har biri beradigan pul va sovg‘a narxi kiritiladi. Yig‘ilgan va ortib qolgan pulni chiqaring.
+      <span class="io">25, 10000, 200000 → Yig‘ildi: 250000 so‘m. Qoldi: 50000 so‘m.</span></li>
+  </ol>
+  <p class="note">4 va 5 uchun kirish, hisoblash va chiqishni avval <b>daftarga</b> o‘zingiz yozing.</p>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <h2>Tekshiruv savollari</h2>
+  <ol class="qs">
+    <li>Dastur nima? Telefoningizdan uchta dastur ayting.</li>
+    <li>Buyruq nima? Flowgorithmda buyruq nima bilan ko‘rsatiladi?</li>
+    <li>Algoritm, dastur va kod qanday bog‘langan?</li>
+    <li>Dastur qaysi uch qismdan iborat? Har biriga qaysi blok mos?</li>
+    <li>Kuzatish jadvali nima uchun kerak?</li>
+    <li>Mantiqiy xato nima? Uni qanday topamiz?</li>
+  </ol>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <h2>Keyingi mavzu: O‘zgaruvchilar va ma’lumot turlari</h2>
+  <p class="lead">Qutilar haqida batafsil: <b>Integer</b>, <b>Real</b>, <b>String</b>, <b>Boolean</b>.</p>
+  <p>Kasr sonlar bilan qanday ishlaymiz? Qaysi qiymat uchun qaysi quti kerak? Keyingi darsda bilib olamiz.</p>
+</section>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  olma: [S, D('Integer kg, jami'), O('"Necha kg olma?"'), I('kg'), A('jami = kg * 12000'), O('"Jami: " & jami & " so‘m"'), E],
+  soniya: [S, D('Integer daqiqa, soniya'), O('"Necha daqiqa?"'), I('daqiqa'), A('soniya = daqiqa * 60'),
+    O('daqiqa & " daqiqa = " & soniya & " soniya"'), E],
+  avtobus: [S, D('Integer kun, jami'), O('"Necha kun?"'), I('kun'), A('jami = kun * 2 * 2000'), O('"Yo‘l haqi: " & jami & " so‘m"'), E],
+  tabrik: [S, D('String ism, familiya'), O('"Ismingiz?"'), I('ism'), O('"Familiyangiz?"'), I('familiya'),
+    O('"Hurmatli " & familiya & " " & ism & ", tabriklaymiz!"'), E],
+  sinf: [S, D('Integer ogil, qiz, jami'), O('"O‘g‘il bolalar soni?"'), I('ogil'), O('"Qiz bolalar soni?"'), I('qiz'),
+    A('jami = ogil + qiz'), O('"Sinfda " & jami & " o‘quvchi"'), E],
+  shar: [S, D('Integer mehmon, shar, narx'), O('"Nechta mehmon?"'), I('mehmon'), A('shar = mehmon * 2 + 10'),
+    A('narx = shar * 1500'), O('shar & " ta shar, " & narx & " so‘m"'), E],
+  oy: [S, D('Integer yosh, oy'), I('yosh'), A('oy = yosh * 12'), O('"Siz " & oy & " oy yashadingiz"'), E],
+  sirli: [S, D('Integer x, y, z'), I('x'), A('y = x + x'), A('z = y * 5'), O('"Javob: " & z'), E],
+  xa: [S, D('Integer hafta, kun'), I('hafta'), A('kun = hafta * 5'), O('kun & " kun"'), E],
+  xb: [S, D('Integer a, b, s'), I('a'), I('b'), A('s = a + b'), O('"s"'), E],
+  xc: [S, D('Integer kg, narx'), A('narx = kg * 12000'), I('kg'), O('narx'), E]
+};
+renderFlowcharts(1.4);
+// Preview helper: #s15 shows only slide 15 (ignored when printing without a hash)
+if (/^#s\d+$/.test(location.hash)) {
+  const k = +location.hash.slice(2);
+  document.querySelectorAll('.slide').forEach((s, i) => { if (i + 1 !== k) s.style.display = 'none'; });
+}
+</script>
+</body>
+</html>

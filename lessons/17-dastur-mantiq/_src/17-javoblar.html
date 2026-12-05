@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Dastur, buyruq va kod — javoblar</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: #1f2a37; font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.45; }
+  h1 { font-size: 18pt; color: #1d6fb8; margin-bottom: 5mm; padding-bottom: 2mm; border-bottom: 2px solid #1d6fb8; }
+  h2 { font-size: 13pt; color: #1d6fb8; margin: 6mm 0 2.5mm; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin-bottom: 1.5mm; }
+  p { margin-bottom: 2mm; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81; background: #e6f0fa;
+    padding: 0 1.5mm; border-radius: 3px; font-size: 10pt; white-space: nowrap; }
+  .ans { background: #e5f5ec; border-left: 4px solid #1f8a4c; padding: 2.5mm 4mm; margin: 1.5mm 0 3mm; break-inside: avoid; }
+  .hint { color: #5b6776; font-size: 10pt; }
+  .sol { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5mm; align-items: center; border: 1px solid #d7dee6;
+    border-radius: 8px; padding: 3mm 4mm; margin-bottom: 3mm; break-inside: avoid; }
+  .fc { height: 56mm; display: flex; align-items: center; justify-content: center; }
+  .fc.s { height: 56mm; }
+  .fc.l { height: 70mm; }
+  .fc.xl { height: 92mm; }
+  table { border-collapse: collapse; margin: 1mm 0 2mm; font-size: 10pt; }
+  th, td { border: 1px solid #d7dee6; padding: 1.2mm 2.5mm; text-align: left; }
+  th { background: #e6f0fa; color: #1d6fb8; }
+</style>
+</head>
+<body>
+
+<h1>17-mavzu. Javoblar (o‘qituvchi uchun)</h1>
+
+<h2>Taqdimot: «Bu dastur nima qiladi?» mashqi</h2>
+<div class="ans">
+<b>Kirish:</b> <code>x</code> &nbsp;·&nbsp; <b>Hisoblash:</b> <code>y = x + x</code>, <code>z = y * 5</code> &nbsp;·&nbsp; <b>Chiqish:</b> <code>z</code>
+<table style="margin-top:2mm">
+  <tr><th>x</th><th>y</th><th>z</th><th>Ekranda</th></tr>
+  <tr><td>2</td><td>4</td><td>20</td><td>Javob: 20</td></tr>
+  <tr><td>3</td><td>6</td><td>30</td><td>Javob: 30</td></tr>
+  <tr><td>10</td><td>20</td><td>100</td><td>Javob: 100</td></tr>
+</table>
+Dastur sonni <b>10 ga ko‘paytiradi</b>. Ha, bitta Assign yetadi: <code>z = x * 10</code> (y qutisi kerak bo‘lmaydi).
+</div>
+
+<h2>Taqdimot: «Xatoni toping» mashqi</h2>
+<div class="ans">
+<b>A.</b> Formula xato: haftada 7 kun bor. Kirish 3 → ekranda <i>15 kun</i> (to‘g‘risi 21). Bu <b>mantiqiy xato</b> — Flowgorithm sezmaydi.
+To‘g‘ri: <code>kun = hafta * 7</code><br>
+<b>B.</b> <code>Output "s"</code> qo‘shtirnoqda — ekranga yig‘indi emas, <i>s</i> harfi chiqadi. To‘g‘ri: <code>Output s</code> yoki <code>Output "Yig‘indi: " &amp; s</code><br>
+<b>C.</b> Tartib xato: hisoblash Input’dan oldin turibdi, <code>kg</code> qutisi hali bo‘sh. Flowgorithm xato beradi.
+<code>Input kg</code> ni <code>narx = kg * 12000</code> dan oldinga qo‘yish kerak.
+</div>
+
+<h2>Tekshiruv savollari</h2>
+<div class="ans">
+1. Kompyuter yoki telefon bajaradigan buyruqlar ketma-ketligi. Misol: kalkulyator, Telegram, to‘lov ilovasi (o‘quvchi javobi).<br>
+2. Bitta aniq ko‘rsatma. Flowgorithmda har bir blok — bitta buyruq.<br>
+3. Algoritm — reja (qadamlar); dastur — kompyuter bajara oladigan algoritm; kod — dasturning biror tilda yozilgan matni.<br>
+4. Kirish (Input) → hisoblash (Assign) → chiqish (Output).<br>
+5. Dastur qanday ishlashini, qutilarda qanday qiymat borligini qadamma-qadam ko‘rish uchun. Dastur nima qilishini bilish uchun.<br>
+6. Dastur ishlaydi, lekin javob noto‘g‘ri. Topish uchun javobni o‘zimiz hisoblab, dastur javobi bilan solishtiramiz (test qilamiz).
+</div>
+
+<h2>Amaliy topshiriqlar (namuna yechimlar)</h2>
+<p class="hint">Boshqa to‘g‘ri yechimlar ham qabul qilinadi: so‘rov matni, quti nomlari boshqacha bo‘lishi mumkin.
+Asosiysi — test qiymatlarida to‘g‘ri javob chiqsin. 4 va 5 da o‘quvchi kirish, hisoblash va chiqishni daftarga yozganini ham tekshiring.</p>
+
+<div class="sol">
+  <div><h3>1. Hafta → kun</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>3</td><td>21 kun</td></tr><tr><td>10</td><td>70 kun</td></tr></table></div>
+  <div class="fc" data-fc="t1"></div>
+</div>
+
+<div class="sol">
+  <div><h3>2. Ism va sinf</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>Aziz, 8-B</td><td>Aziz 8-B sinfda o‘qiydi.</td></tr><tr><td>Madina, 8-A</td><td>Madina 8-A sinfda o‘qiydi.</td></tr></table>
+    <p class="hint">Ikkala quti ham String: «8-B» — matn. Assign shart emas, matnlar Output’da ulanadi.</p></div>
+  <div class="fc l" data-fc="t2"></div>
+</div>
+
+<div class="sol">
+  <div><h3>3. Jamg‘arma</h3>
+    <table><tr><th>Oylik</th><th>Oy</th><th>Chiqish</th></tr><tr><td>50000</td><td>6</td><td>6 oyda 300000 so‘m yig‘asiz</td></tr><tr><td>20000</td><td>12</td><td>12 oyda 240000 so‘m yig‘asiz</td></tr></table></div>
+  <div class="fc l" data-fc="t3"></div>
+</div>
+
+<div class="sol">
+  <div><h3>4. Taksi</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>4</td><td>Yo‘l haqi: 16000 so‘m</td></tr><tr><td>10</td><td>Yo‘l haqi: 31000 so‘m</td></tr><tr><td>0</td><td>Yo‘l haqi: 6000 so‘m</td></tr></table>
+    <p class="hint">Kirish: km · Hisoblash: <code>narx = 6000 + km * 2500</code> · Chiqish: narx.
+    Ko‘p uchraydigan xato: <code>(6000 + km) * 2500</code> yoki 6000 ni unutish.</p></div>
+  <div class="fc" data-fc="t4"></div>
+</div>
+
+<div class="sol">
+  <div><h3>5. Ustozga sovg‘a</h3>
+    <table><tr><th>Soni</th><th>Pul</th><th>Sovg‘a</th><th>Chiqish</th></tr>
+      <tr><td>25</td><td>10000</td><td>200000</td><td>Yig‘ildi: 250000 so‘m. Qoldi: 50000 so‘m.</td></tr>
+      <tr><td>30</td><td>5000</td><td>120000</td><td>Yig‘ildi: 150000 so‘m. Qoldi: 30000 so‘m.</td></tr></table>
+    <p class="hint">Kirish: soni, pul, sovga · Hisoblash: <code>jami = soni * pul</code>, <code>qoldi = jami - sovga</code> · Chiqish: jami, qoldi.
+    Pul yetmasa, «Qoldi» manfiy chiqadi — buni shartlar mavzusida tekshirishni o‘rganamiz.</p></div>
+  <div class="fc xl" data-fc="t5"></div>
+</div>
+
+<h2>Ma’ruza matni — Mustaqil ish</h2>
+
+<h3>1-topshiriq</h3>
+<div class="ans">a) buyruq &nbsp;·&nbsp; b) algoritm &nbsp;·&nbsp; c) kod &nbsp;·&nbsp; d) dastur</div>
+
+<h3>2-topshiriq</h3>
+<div class="ans">Kirish: <code>soat</code> &nbsp;·&nbsp; Hisoblash: <code>daqiqa = soat * 60</code> &nbsp;·&nbsp; Chiqish: <code>daqiqa</code><br>
+2 → 120 daqiqa &nbsp;·&nbsp; 5 → 300 daqiqa &nbsp;·&nbsp; 24 → 1440 daqiqa<br>
+Dastur soatni daqiqaga aylantiradi.</div>
+
+<h3>3-topshiriq</h3>
+<div class="ans">Kirish 3 → ekranda <i>30 oy</i> (to‘g‘risi 36 oy). Formula xato — bu mantiqiy xato. To‘g‘ri: <code>oy = yil * 12</code></div>
+
+<div class="sol">
+  <div><h3>4-topshiriq</h3>
+    <p>Kirish: <code>kun</code> · Hisoblash: <code>bet = kun * 20</code> · Chiqish: <code>bet</code></p>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>7</td><td>140 bet</td></tr><tr><td>30</td><td>600 bet</td></tr></table>
+    <p class="hint">So‘rov uchun Output (masalan «Necha kun?») bo‘lmasa ham to‘g‘ri.</p></div>
+  <div class="fc" data-fc="m4"></div>
+</div>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  t1: [S, D('Integer hafta, kun'), O('"Necha hafta?"'), I('hafta'), A('kun = hafta * 7'), O('kun & " kun"'), E],
+  t2: [S, D('String ism, sinf'), O('"Ismingiz?"'), I('ism'), O('"Sinfingiz?"'), I('sinf'), O('ism & " " & sinf & " sinfda o‘qiydi."'), E],
+  t3: [S, D('Integer oylik, oy, jami'), O('"Har oy qancha yig‘asiz?"'), I('oylik'), O('"Necha oy?"'), I('oy'),
+    A('jami = oylik * oy'), O('oy & " oyda " & jami & " so‘m yig‘asiz"'), E],
+  t4: [S, D('Integer km, narx'), O('"Necha km?"'), I('km'), A('narx = 6000 + km * 2500'), O('"Yo‘l haqi: " & narx & " so‘m"'), E],
+  t5: [S, D('Integer soni, pul, sovga, jami, qoldi'), O('"O‘quvchilar soni?"'), I('soni'), O('"Har biri qancha beradi?"'), I('pul'),
+    O('"Sovg‘a narxi?"'), I('sovga'), A('jami = soni * pul'), A('qoldi = jami - sovga'),
+    O('"Yig‘ildi: " & jami & " so‘m. Qoldi: " & qoldi & " so‘m."'), E],
+  m4: [S, D('Integer kun, bet'), O('"Necha kun?"'), I('kun'), A('bet = kun * 20'), O('bet & " bet"'), E]
+};
+renderFlowcharts(1.1);
+</script>
+</body>
+</html>
