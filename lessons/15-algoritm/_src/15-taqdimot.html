@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Algoritm tushunchasi</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --ink: #1f2a37;
+    --muted: #5b6776;
+    --accent: #1d6fb8;
+    --accent-soft: #e6f0fa;
+    --good: #1f8a4c;
+    --good-soft: #e5f5ec;
+    --bad: #c0392b;
+    --bad-soft: #fbe9e7;
+    --warm: #e08a1e;
+    --warm-soft: #fdf2e3;
+    --line: #d7dee6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif; }
+  .slide {
+    width: 1280px; height: 720px; padding: 64px 80px;
+    position: relative; overflow: hidden;
+    page-break-after: always; break-after: page;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 14px; background: var(--accent); }
+  h1 { font-size: 64px; line-height: 1.1; font-weight: 700; }
+  h2 { font-size: 46px; font-weight: 700; margin-bottom: 36px; color: var(--accent); }
+  p, li { font-size: 30px; line-height: 1.45; }
+  ul, ol { padding-left: 40px; }
+  li { margin-bottom: 14px; }
+  .lead { font-size: 34px; margin-bottom: 28px; }
+  .note { margin-top: auto; font-size: 28px; color: var(--muted);
+    border-left: 6px solid var(--line); padding-left: 20px; }
+  .tag { display: inline-block; font-size: 22px; font-weight: 700; letter-spacing: .5px;
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 18px; text-transform: uppercase; }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .tag.good { background: var(--good-soft); color: var(--good); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .box { border-radius: 18px; padding: 28px 32px; }
+  .box.bad { background: var(--bad-soft); }
+  .box.good { background: var(--good-soft); }
+  .box.blue { background: var(--accent-soft); }
+  .box.warm { background: var(--warm-soft); }
+  .box p { font-size: 28px; margin-bottom: 8px; }
+  .box ol li, .box ul li { font-size: 28px; margin-bottom: 8px; }
+  .verdict { margin-top: 14px; font-weight: 700; font-size: 26px; }
+  .verdict.bad { color: var(--bad); }
+  .verdict.good { color: var(--good); }
+
+  /* title */
+  .title { justify-content: center; background: var(--accent-soft); }
+  .title h1 { font-size: 76px; max-width: 1000px; }
+  .title .sub { font-size: 34px; color: var(--muted); margin-top: 28px; }
+
+  /* definition */
+  .def { justify-content: center; }
+  .def blockquote { font-size: 52px; line-height: 1.3; font-weight: 600;
+    border-left: 10px solid var(--accent); padding-left: 36px; margin: 10px 0 40px; }
+  .def blockquote b { color: var(--accent); }
+
+  /* cards */
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 10px; }
+  .card { background: var(--accent-soft); border-radius: 18px; padding: 30px 20px;
+    text-align: center; }
+  .card .ic { font-size: 72px; line-height: 1; margin-bottom: 18px; }
+  .card p { font-size: 26px; font-weight: 600; line-height: 1.3; }
+
+  /* properties summary */
+  .props { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .prop { border-radius: 18px; padding: 32px 28px; background: var(--accent-soft); }
+  .prop .n { font-size: 26px; font-weight: 700; color: var(--accent); }
+  .prop h3 { font-size: 38px; margin: 8px 0 14px; }
+  .prop p { font-size: 26px; line-height: 1.4; }
+
+  /* decomposition diagram */
+  .tree { display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
+  .tree .big { background: var(--accent); color: #fff; font-size: 34px; font-weight: 700;
+    padding: 20px 44px; border-radius: 16px; }
+  .tree svg { display: block; }
+  .tree .small { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 100%; }
+  .tree .small div { background: var(--warm-soft); border: 2px solid var(--warm);
+    border-radius: 14px; padding: 20px 14px; text-align: center; font-size: 25px; font-weight: 600; line-height: 1.3; }
+
+  /* steps list */
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding-left: 64px; margin-bottom: 12px; font-size: 29px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 2px;
+    width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff;
+    font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .result { margin-top: 18px; display: inline-block; background: var(--good-soft); color: var(--good);
+    font-weight: 700; font-size: 29px; padding: 12px 24px; border-radius: 12px; }
+
+  /* exercise */
+  .task { font-size: 30px; margin-bottom: 24px; }
+  .letters { list-style: none; padding: 0; }
+  .letters li { font-size: 30px; padding: 14px 24px; margin-bottom: 12px; border: 2px solid var(--line);
+    border-radius: 12px; }
+  .letters li b { color: var(--accent); margin-right: 14px; }
+
+  .qs li { margin-bottom: 26px; font-size: 32px; }
+
+  /* flow preview */
+  .flow { display: flex; align-items: center; gap: 24px; margin: 20px 0 30px; }
+  .shape { font-size: 28px; font-weight: 700; padding: 22px 40px; }
+  .oval { border: 4px solid var(--accent); border-radius: 999px; }
+  .rect { border: 4px solid var(--warm); border-radius: 6px; }
+  .arrow { font-size: 40px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <h1>Algoritm tushunchasi va algoritmik fikrlash</h1>
+  <p class="sub">Har bir ish qadamlardan iborat</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2>Bugun nimani o‘rganamiz?</h2>
+  <ol>
+    <li>Algoritm nima ekanini bilamiz.</li>
+    <li>Algoritmning 3 ta xossasini o‘rganamiz.</li>
+    <li>Kundalik ishni qadamlarga bo‘lib yozamiz.</li>
+  </ol>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2>O‘yin: «Robot»</h2>
+  <div class="cols">
+    <div class="box blue">
+      <p style="font-size:56px">🤖</p>
+      <p><b>Robot</b> — bir o‘quvchi.</p>
+      <p>U faqat aytilgan buyruqni bajaradi.</p>
+    </div>
+    <div class="box warm">
+      <p style="font-size:56px">🧑‍💻</p>
+      <p><b>Dasturchi</b> — ikkinchi o‘quvchi.</p>
+      <p>U robotni eshikkacha olib boradi.</p>
+    </div>
+  </div>
+  <p class="note">Qoida: robot o‘zi o‘ylamaydi. U faqat buyruqni bajaradi.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2>Nima bo‘ldi?</h2>
+  <div class="cols">
+    <div class="box bad">
+      <span class="tag bad">Noaniq buyruq</span>
+      <p>«U yoqqa bor.»</p>
+      <p>«Biroz yur.»</p>
+      <p>«Eshikni och.»</p>
+      <p class="verdict bad">✗ Robot tushunmaydi</p>
+    </div>
+    <div class="box good">
+      <span class="tag good">Aniq buyruq</span>
+      <p>«3 qadam oldinga yur.»</p>
+      <p>«O‘ngga buril.»</p>
+      <p>«Eshik dastagini pastga bos.»</p>
+      <p class="verdict good">✓ Robot bajaradi</p>
+    </div>
+  </div>
+  <p class="note">Kompyuter ham robotga o‘xshaydi: u faqat aniq buyruqni tushunadi.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide def">
+  <h2>Algoritm nima?</h2>
+  <blockquote><b>Algoritm</b> — bu natijaga olib keladigan aniq qadamlar ketma-ketligi.</blockquote>
+  <p><b>Qadam</b> — bitta oddiy harakat. Masalan: «Suvni qaynat».</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2>«Algoritm» so‘zi qayerdan kelgan?</h2>
+  <ul>
+    <li><b>Muhammad ibn Muso al-Xorazmiy</b> — IX asrda yashagan buyuk olim.</li>
+    <li>U Xorazmda tug‘ilgan va Bag‘dodda ishlagan.</li>
+    <li>U hisoblash qoidalarini qadamma-qadam yozib qoldirgan.</li>
+    <li>Kitobi lotin tiliga tarjima qilinganda, ismi <b>«Algoritmi»</b> deb yozilgan.</li>
+  </ul>
+  <p class="note">«Algoritm» so‘zi al-Xorazmiy ismidan kelib chiqqan.</p>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2>Hayotdagi algoritmlar</h2>
+  <div class="cards">
+    <div class="card"><div class="ic">🍵</div><p>Choy damlash</p></div>
+    <div class="card"><div class="ic">🪥</div><p>Tish yuvish</p></div>
+    <div class="card"><div class="ic">🚌</div><p>Avtobusda maktabga borish</p></div>
+    <div class="card"><div class="ic">🔌</div><p>Telefonni zaryadlash</p></div>
+  </div>
+  <p class="note">Biz har kuni algoritmlarni bajaramiz, lekin buni sezmaymiz.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2>1-xossa: Aniqlik</h2>
+  <p class="lead">Har bir qadam aniq bo‘lishi kerak.</p>
+  <div class="cols">
+    <div class="box bad">
+      <span class="tag bad">Noto‘g‘ri</span>
+      <p>Choynakka <b>biroz</b> suv quy.</p>
+      <p><b>Ozgina</b> kut.</p>
+    </div>
+    <div class="box good">
+      <span class="tag good">To‘g‘ri</span>
+      <p>Choynakka <b>1 litr</b> suv quy.</p>
+      <p><b>5 daqiqa</b> kut.</p>
+    </div>
+  </div>
+  <p class="note">«Biroz» — qancha? Har kim buni har xil tushunadi.</p>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2>2-xossa: Ketma-ketlik</h2>
+  <p class="lead">Qadamlar to‘g‘ri tartibda bo‘lishi kerak.</p>
+  <div class="cols">
+    <div class="box bad">
+      <span class="tag bad">Noto‘g‘ri tartib</span>
+      <ol>
+        <li>Ustiga pishloq qo‘y.</li>
+        <li>Nonni kes.</li>
+        <li>Nonni ol.</li>
+      </ol>
+      <p class="verdict bad">✗ Pishloq nimaning ustiga?</p>
+    </div>
+    <div class="box good">
+      <span class="tag good">To‘g‘ri tartib</span>
+      <ol>
+        <li>Nonni ol.</li>
+        <li>Nonni kes.</li>
+        <li>Ustiga pishloq qo‘y.</li>
+      </ol>
+      <p class="verdict good">✓ Buterbrod tayyor</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2>3-xossa: Natijaviylik</h2>
+  <p class="lead">Algoritm tugashi va natija berishi kerak.</p>
+  <div class="cols">
+    <div class="box bad">
+      <span class="tag bad">Natija yo‘q</span>
+      <p>Suvni qaynat.</p>
+      <p>Suvni qaynat.</p>
+      <p>Suvni qaynat…</p>
+      <p class="verdict bad">✗ Hech qachon tugamaydi</p>
+    </div>
+    <div class="box good">
+      <span class="tag good">Natija bor</span>
+      <p>Choy damlash algoritmi</p>
+      <p style="font-size:44px">↓</p>
+      <p><b>Bir piyola tayyor choy</b></p>
+      <p class="verdict good">✓ Maqsadga yetdik</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2>Xulosa: algoritmning 3 ta xossasi</h2>
+  <div class="props">
+    <div class="prop"><div class="n">1</div><h3>Aniqlik</h3><p>Har bir qadam aniq va tushunarli.</p></div>
+    <div class="prop"><div class="n">2</div><h3>Ketma-ketlik</h3><p>Qadamlar to‘g‘ri tartibda.</p></div>
+    <div class="prop"><div class="n">3</div><h3>Natijaviylik</h3><p>Algoritm tugaydi va natija beradi.</p></div>
+  </div>
+  <p class="note">Bitta xossa buzilsa, algoritm to‘g‘ri ishlamaydi.</p>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2>Algoritmik fikrlash</h2>
+  <p class="lead">Katta ishni kichik, oddiy qadamlarga bo‘lish.</p>
+  <div class="tree">
+    <div class="big">Xonani yig‘ishtirish</div>
+    <svg width="1100" height="60" viewBox="0 0 1100 60">
+      <g stroke="#9aa6b2" stroke-width="3" fill="none">
+        <path d="M550 0 V25 M137 25 H963 M137 25 V60 M412 25 V60 M688 25 V60 M963 25 V60"/>
+      </g>
+    </svg>
+    <div class="small">
+      <div>Kiyimlarni joyiga il</div>
+      <div>Kitoblarni javonga qo‘y</div>
+      <div>Polni supur</div>
+      <div>Axlatni chiqar</div>
+    </div>
+  </div>
+  <p class="note">Kichik qadamni bajarish oson. Hammasi birga — katta ish bajarildi.</p>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2>Namuna: Maktabga tayyorlanish</h2>
+  <ol class="steps">
+    <li>Soat 7:00 da o‘rningdan tur.</li>
+    <li>Yuz-qo‘lingni yuv.</li>
+    <li>Maktab formasini kiy.</li>
+    <li>Nonushta qil.</li>
+    <li>Dars jadvaliga qarab sumkangni yig‘.</li>
+    <li>Soat 7:40 da uydan chiq.</li>
+  </ol>
+  <div><span class="result">Natija: maktabga o‘z vaqtida yetib borasan</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2>1-mashq: Tartibga soling</h2>
+  <p class="task">«Choy damlash» qadamlari aralashib ketgan. To‘g‘ri tartibni yozing.</p>
+  <ul class="letters">
+    <li><b>A</b> Choynakka qaynagan suv quy.</li>
+    <li><b>B</b> Choyni piyolaga quy.</li>
+    <li><b>C</b> Suvni qaynat.</li>
+    <li><b>D</b> Choynakni yopib, 5 daqiqa kut.</li>
+    <li><b>E</b> Choynakka 2 qoshiq quruq choy sol.</li>
+  </ul>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2>2-mashq: Xatoni toping</h2>
+  <p class="task">«Do‘kondan non olish» algoritmida <b>2 ta xato</b> bor. Ularni toping. Qaysi xossa buzilgan?</p>
+  <ol class="steps">
+    <li>Uydan chiq.</li>
+    <li>Sotuvchiga pul ber.</li>
+    <li>Do‘konga bor.</li>
+    <li>Sotuvchidan biroz non so‘ra.</li>
+    <li>Nonni olib, uyga qayt.</li>
+  </ol>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2>3-mashq: O‘zingiz yozing</h2>
+  <p class="task">Juftlikda ishlang. Bitta ishni tanlang va algoritmini yozing:</p>
+  <div class="cols" style="margin-bottom:28px">
+    <div class="box blue"><p style="font-size:30px">🔌 <b>Telefonni zaryadlash</b></p></div>
+    <div class="box blue"><p style="font-size:30px">📧 <b>Elektron pochta orqali xat yuborish</b></p></div>
+  </div>
+  <ul>
+    <li>Kamida 5 ta qadam yozing.</li>
+    <li>Har bir qadam aniq bo‘lsin.</li>
+    <li>Oxirida natija bo‘lsin.</li>
+  </ul>
+  <p class="note">Keyin qo‘shni juftlik bilan almashing va 3 ta xossani tekshiring.</p>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <h2>Tekshiruv savollari</h2>
+  <ol class="qs">
+    <li>Algoritm nima? O‘z so‘zingiz bilan ayting.</li>
+    <li>«Algoritm» so‘zi kimning ismidan kelib chiqqan?</li>
+    <li>«Ovqatga ozgina tuz sol.» Bu qadamda qaysi xossa buzilgan?</li>
+  </ol>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <h2>Keyingi darsda</h2>
+  <p class="lead">Algoritmni rasm qilib chizamiz — <b>Flowgorithm</b> dasturida.</p>
+  <div class="flow">
+    <div class="shape oval">Start</div>
+    <div class="arrow">→</div>
+    <div class="shape rect">Suvni qaynat</div>
+    <div class="arrow">→</div>
+    <div class="shape rect">Choy sol</div>
+    <div class="arrow">→</div>
+    <div class="shape oval">End</div>
+  </div>
+  <p class="note">Bunday rasm <b>blok-sxema</b> deb ataladi.</p>
+</section>
+
+</body>
+</html>

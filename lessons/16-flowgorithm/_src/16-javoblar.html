@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Flowgorithm bilan tanishuv — javoblar</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: #1f2a37; font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.45; }
+  h1 { font-size: 18pt; color: #1d6fb8; margin-bottom: 5mm; padding-bottom: 2mm; border-bottom: 2px solid #1d6fb8; }
+  h2 { font-size: 13pt; color: #1d6fb8; margin: 6mm 0 2.5mm; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin-bottom: 1.5mm; }
+  p { margin-bottom: 2mm; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81; background: #e6f0fa;
+    padding: 0 1.5mm; border-radius: 3px; font-size: 10pt; }
+  .ans { background: #e5f5ec; border-left: 4px solid #1f8a4c; padding: 2.5mm 4mm; margin: 1.5mm 0 3mm; break-inside: avoid; }
+  .hint { color: #5b6776; font-size: 10pt; }
+  .sol { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 5mm; align-items: center; border: 1px solid #d7dee6;
+    border-radius: 8px; padding: 3.5mm 4mm; margin-bottom: 4mm; break-inside: avoid; }
+  .fc { height: 70mm; display: flex; align-items: center; justify-content: center; }
+  .fc.s { height: 50mm; }
+  .fc.l { height: 92mm; }
+  table { border-collapse: collapse; margin: 1mm 0 2mm; font-size: 10pt; }
+  th, td { border: 1px solid #d7dee6; padding: 1.2mm 2.5mm; text-align: left; }
+  th { background: #e6f0fa; color: #1d6fb8; }
+</style>
+</head>
+<body>
+
+<h1>16-mavzu. Javoblar (o‘qituvchi uchun)</h1>
+
+<h2>Taqdimot: «Xatoni toping» mashqi</h2>
+<div class="ans">
+<b>A.</b> Matn qo‘shtirnoqsiz yozilgan. To‘g‘ri: <code>Output "Salom, dunyo!"</code><br>
+<b>B.</b> Declare bloki yo‘q — <code>ism</code> qutisi yaratilmagan. Main dan keyin <code>Declare String ism</code> qo‘shish kerak.<br>
+<b>C.</b> Tartib xato: <code>Output s</code> hisoblashdan oldin turibdi. <code>s = a + b</code> ni Output’dan oldinga qo‘yish kerak.
+</div>
+
+<h2>Tekshiruv savollari</h2>
+<div class="ans">
+1. Blok-sxema chizish va uni dastur kabi ishga tushirib, natijani ko‘rish uchun.<br>
+2. Input — foydalanuvchidan qiymat so‘raydi va qutiga soladi; Output — ekranga natija chiqaradi.<br>
+3. Qiymat saqlanadigan qutini (o‘zgaruvchini) yaratish uchun. Declare’siz Input va Assign ishlamaydi.<br>
+4. Matn qo‘shtirnoq ichida yoziladi. <code>&amp;</code> qismlarni bitta gapga ulaydi.<br>
+5. Run tugmasi yoki F5. Saqlash — File → Save (Ctrl+S), fayl <code>.fprg</code> bilan tugaydi.
+</div>
+
+<h2>Amaliy topshiriqlar (namuna yechimlar)</h2>
+<p class="hint">Boshqa to‘g‘ri yechimlar ham qabul qilinadi: so‘rov matni, quti nomlari boshqacha bo‘lishi mumkin.
+Asosiysi — test qiymatlarida to‘g‘ri javob chiqsin va fayl saqlangan bo‘lsin.</p>
+
+<div class="sol">
+  <div><h3>1. O‘zim haqimda</h3>
+    <p class="hint">Faqat Output bloklari. Gaplar o‘quvchining o‘zi haqida bo‘ladi.</p></div>
+  <div class="fc s" data-fc="t1"></div>
+</div>
+
+<div class="sol">
+  <div><h3>2. Shahar</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>Samarqand</td><td>Siz Samarqanddan ekansiz.</td></tr><tr><td>Termiz</td><td>Siz Termizdan ekansiz.</td></tr></table>
+    <p class="hint">Quti turi — String.</p></div>
+  <div class="fc" data-fc="t2"></div>
+</div>
+
+<div class="sol">
+  <div><h3>3. 5 yildan keyin</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>14</td><td>5 yildan keyin 19 yoshda bo‘lasiz</td></tr><tr><td>13</td><td>5 yildan keyin 18 yoshda bo‘lasiz</td></tr></table></div>
+  <div class="fc" data-fc="t3"></div>
+</div>
+
+<div class="sol">
+  <div><h3>4. Do‘kon</h3>
+    <table><tr><th>Non</th><th>Sut</th><th>Chiqish</th></tr><tr><td>2</td><td>1</td><td>Jami: 20000 so‘m</td></tr><tr><td>5</td><td>2</td><td>Jami: 44000 so‘m</td></tr><tr><td>0</td><td>3</td><td>Jami: 36000 so‘m</td></tr></table>
+    <p class="hint">Bitta Assign’da yozish mumkin. Ikki Assign (avval non narxi, keyin sut narxi) ham to‘g‘ri.</p></div>
+  <div class="fc l" data-fc="t4"></div>
+</div>
+
+<div class="sol">
+  <div><h3>5. Tug‘ilgan yil</h3>
+    <table><tr><th>Ism, yil</th><th>Chiqish</th></tr><tr><td>Bekzod, 2012</td><td>Bekzod, siz 2026-yilda 14 yoshdasiz.</td></tr><tr><td>Madina, 2013</td><td>Madina, siz 2026-yilda 13 yoshdasiz.</td></tr></table>
+    <p class="hint">Ikki Declare kerak: String (ism) va Integer (yil, yosh). Tug‘ilgan kun o‘tgan-o‘tmaganini hisobga olmaymiz.</p></div>
+  <div class="fc l" data-fc="t5"></div>
+</div>
+
+<h2>Ma’ruza matni — Mustaqil ish</h2>
+
+<h3>1-topshiriq</h3>
+<div class="ans">Output &nbsp;·&nbsp; Declare &nbsp;·&nbsp; Assign &nbsp;·&nbsp; Input</div>
+
+<h3>2-topshiriq (<code>y = x * 2 + 1</code>)</h3>
+<div class="ans">7 → Javob: 15 &nbsp;·&nbsp; 10 → Javob: 21 &nbsp;·&nbsp; 0 → Javob: 1</div>
+
+<h3>3-topshiriq</h3>
+<div class="ans">Oxirgi Output’da quti nomi xato yozilgan: <code>shaxar</code>. Declare’da <code>shahar</code>. To‘g‘ri: <code>"Siz " &amp; shahar &amp; "dansiz"</code></div>
+
+<div class="sol">
+  <div><h3>4-topshiriq (blok-sxema)</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>3</td><td>72 soat</td></tr><tr><td>7</td><td>168 soat</td></tr></table>
+    <p class="hint">So‘rov uchun Output (masalan «Necha kun?») bo‘lmasa ham to‘g‘ri.</p></div>
+  <div class="fc" data-fc="m4"></div>
+</div>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  t1: [S, O('"Mening ismim Aziza."'), O('"Men 8-sinfda o‘qiyman."'), O('"Sevimli fanim — informatika."'), E],
+  t2: [S, D('String shahar'), O('"Qaysi shahardansiz?"'), I('shahar'), O('"Siz " & shahar & "dan ekansiz."'), E],
+  t3: [S, D('Integer yosh, keyin'), O('"Yoshingiz nechada?"'), I('yosh'), A('keyin = yosh + 5'),
+    O('"5 yildan keyin " & keyin & " yoshda bo‘lasiz"'), E],
+  t4: [S, D('Integer non, sut, jami'), O('"Nechta non?"'), I('non'), O('"Nechta sut?"'), I('sut'),
+    A('jami = non * 4000 + sut * 12000'), O('"Jami: " & jami & " so‘m"'), E],
+  t5: [S, D('String ism'), D('Integer yil, yosh'), O('"Ismingiz?"'), I('ism'), O('"Tug‘ilgan yilingiz?"'), I('yil'),
+    A('yosh = 2026 - yil'), O('ism & ", siz 2026-yilda " & yosh & " yoshdasiz."'), E],
+  m4: [S, D('Integer kun, soat'), O('"Necha kun?"'), I('kun'), A('soat = kun * 24'), O('soat & " soat"'), E]
+};
+renderFlowcharts(1.1);
+</script>
+</body>
+</html>

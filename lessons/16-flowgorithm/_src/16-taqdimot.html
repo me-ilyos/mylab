@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Flowgorithm bilan tanishuv</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --ink: #1f2a37; --muted: #5b6776; --accent: #1d6fb8; --accent-soft: #e6f0fa;
+    --good: #1f8a4c; --good-soft: #e5f5ec; --bad: #c0392b; --bad-soft: #fbe9e7;
+    --warm: #e08a1e; --warm-soft: #fdf2e3; --line: #d7dee6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; }
+  .slide { width: 1280px; height: 720px; padding: 56px 80px 52px; position: relative; overflow: hidden;
+    break-after: page; display: flex; flex-direction: column; }
+  .slide:last-child { break-after: auto; }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--accent); }
+  h1 { font-size: 66px; line-height: 1.1; font-weight: 700; }
+  h2 { font-size: 44px; font-weight: 700; margin-bottom: 26px; color: var(--accent); }
+  p, li { font-size: 29px; line-height: 1.42; }
+  ul, ol { padding-left: 40px; }
+  li { margin-bottom: 12px; }
+  code, .c { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81;
+    background: var(--accent-soft); padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
+  .lead { font-size: 32px; margin-bottom: 22px; }
+  .note { margin-top: auto; font-size: 26px; color: var(--muted); border-left: 6px solid var(--line); padding-left: 20px; }
+  .note b { color: var(--ink); }
+  .tag { display: inline-block; font-size: 20px; font-weight: 700; padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 14px; text-transform: uppercase; }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .tag.good { background: var(--good-soft); color: var(--good); }
+  .tag.easy { background: var(--good-soft); color: var(--good); }
+  .tag.mid { background: var(--warm-soft); color: var(--warm); }
+  .tag.hard { background: var(--bad-soft); color: var(--bad); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .box { border-radius: 18px; padding: 24px 30px; }
+  .box.blue { background: var(--accent-soft); } .box.warm { background: var(--warm-soft); }
+  .box.good { background: var(--good-soft); } .box.bad { background: var(--bad-soft); }
+  .box p { font-size: 27px; }
+
+  .title { justify-content: center; background: var(--accent-soft); }
+  .title h1 { font-size: 72px; max-width: 1050px; }
+  .title .sub { font-size: 34px; color: var(--muted); margin-top: 26px; }
+  .divider { justify-content: center; background: var(--warm-soft); }
+  .divider::before { background: var(--warm); }
+  .divider h1 { color: var(--ink); }
+  .divider .sub { font-size: 32px; color: var(--muted); margin-top: 22px; }
+
+  .def { font-size: 40px; line-height: 1.3; font-weight: 600; border-left: 10px solid var(--accent);
+    padding-left: 30px; margin: 4px 0 30px; }
+  .def b { color: var(--accent); }
+
+  table.t { border-collapse: collapse; width: 100%; }
+  table.t th, table.t td { border: 2px solid var(--line); padding: 10px 18px; font-size: 26px; text-align: left; vertical-align: middle; }
+  table.t th { background: var(--accent-soft); color: var(--accent); }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .card { background: var(--accent-soft); border-radius: 18px; padding: 24px 26px; display: flex; gap: 20px; align-items: center; }
+  .card .ic { font-size: 50px; line-height: 1; }
+  .card p { font-size: 26px; line-height: 1.35; }
+
+  /* example slide: text left, flowchart right */
+  .ex { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 36px; flex: 1; min-height: 0; }
+  .ex .txt p { font-size: 26px; margin-bottom: 14px; }
+  .ex .txt table.t th, .ex .txt table.t td { font-size: 23px; padding: 7px 14px; }
+  .fc { height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .fcbox { flex: 1; min-height: 0; }
+
+  .tasks { list-style: none; padding: 0; }
+  .tasks li { border: 2px solid var(--line); border-radius: 14px; padding: 14px 22px; margin-bottom: 14px; font-size: 26px; }
+  .tasks li b.n { color: var(--accent); margin-right: 8px; }
+  .tasks li .io { display: block; font-size: 22px; color: var(--muted); margin-top: 4px; }
+  .qs li { margin-bottom: 18px; font-size: 30px; }
+
+  /* shapes table */
+  .shp td { padding: 6px 16px !important; }
+  .shp .sw { width: 250px; height: 58px; }
+
+  /* mock Flowgorithm window */
+  .win { border: 2px solid #9aa6b2; border-radius: 10px; overflow: hidden; background: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,.12); display: flex; flex-direction: column; }
+  .win .bar { background: #e9edf1; padding: 6px 14px; font-size: 18px; font-weight: 600; color: var(--muted);
+    border-bottom: 1px solid #c9d1d9; }
+  .win .menu { padding: 6px 14px; font-size: 18px; display: flex; gap: 22px; border-bottom: 1px solid #e1e6eb; }
+  .win .tools { padding: 8px 14px; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid #c9d1d9; background: #f6f8fa; }
+  .win .tools i { display: inline-block; width: 30px; height: 26px; border-radius: 5px; background: #dfe5eb; }
+  .win .tools .run { width: auto; padding: 0 12px; background: var(--good-soft); color: var(--good); font-style: normal;
+    font-weight: 700; font-size: 17px; line-height: 26px; border: 2px solid var(--good); }
+  .win .area { flex: 1; background: #fbfcfd; position: relative; min-height: 0; }
+  .mark { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--warm); color: #fff; font-weight: 700; font-size: 22px; flex: none; }
+  .win .mark { position: absolute; width: 32px; height: 32px; font-size: 19px; }
+  .legend-list { list-style: none; padding: 0; }
+  .legend-list li { display: flex; gap: 16px; align-items: center; font-size: 26px; margin-bottom: 16px; }
+
+  /* mock insert popup */
+  .pop { border: 2px solid #9aa6b2; border-radius: 10px; background: #fff; padding: 16px; display: grid;
+    grid-template-columns: repeat(3, 1fr); gap: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+  .pop span { font-size: 20px; font-weight: 600; padding: 8px 10px; border-radius: 6px; border: 2px solid; text-align: center; }
+  .pop .dim { color: #9aa6b2; border-color: #d7dee6; background: #f6f8fa; }
+
+  /* mock console */
+  .con { border: 2px solid #9aa6b2; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+  .con .bar { background: #e9edf1; padding: 6px 14px; font-size: 18px; font-weight: 600; color: var(--muted); }
+  .con .body { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .con .o, .con .i { font-size: 22px; padding: 8px 14px; border-radius: 10px; max-width: 80%; }
+  .con .o { background: #efe7fb; align-self: flex-start; }
+  .con .i { background: #e5f5ec; align-self: flex-end; }
+
+  .steps { list-style: none; padding: 0; }
+  .steps li { display: flex; gap: 16px; align-items: flex-start; font-size: 27px; margin-bottom: 18px; }
+
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; flex: 1; min-height: 0; }
+  .three > div { border: 2px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; min-height: 0; }
+  .three h3 { font-size: 26px; color: var(--bad); margin-bottom: 6px; }
+
+  .qbox { display: flex; gap: 40px; align-items: center; margin: 10px 0 30px; }
+  .crate { width: 220px; border: 4px solid #b8901a; background: #fff6d6; border-radius: 12px; text-align: center; padding: 18px 10px 14px; }
+  .crate .v { font-size: 34px; font-weight: 700; font-family: Consolas, monospace; }
+  .crate .nm { margin-top: 8px; font-size: 22px; color: #8a6a10; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <h1>Flowgorithm bilan tanishuv</h1>
+  <p class="sub">Blok-sxema chizamiz va uni ishga tushiramiz</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2>Bugun nimani o‘rganamiz?</h2>
+  <ol>
+    <li>Flowgorithm dasturini ochamiz va oynasi bilan tanishamiz.</li>
+    <li>Blok-sxema bloklarini o‘rganamiz: <b>Start/End</b>, <b>Declare</b>, <b>Input</b>, <b>Output</b>, <b>Assign</b>.</li>
+    <li>Blok qo‘shamiz, ulaymiz va ishga tushiramiz.</li>
+    <li>Ishimizni saqlaymiz va xatolarni topib tuzatamiz.</li>
+  </ol>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2>Algoritmdan blok-sxemaga</h2>
+  <div class="cols" style="flex:1; min-height:0">
+    <div>
+      <p class="lead"><b>Algoritm</b> — so‘z bilan:</p>
+      <ol>
+        <li>Choynakka suv quy.</li>
+        <li>Suvni qaynat.</li>
+        <li>Choynakka choy sol.</li>
+        <li>5 daqiqa kut.</li>
+      </ol>
+    </div>
+    <div style="display:flex; flex-direction:column; min-height:0">
+      <p class="lead"><b>Blok-sxema</b> — rasm bilan:</p>
+      <div class="fc fcbox" data-fc="choy"></div>
+    </div>
+  </div>
+  <p class="note"><b>Blok-sxema</b> — algoritmni shakllar va strelkalar bilan chizish. Strelka keyingi qadamni ko‘rsatadi.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2>Flowgorithm nima?</h2>
+  <p class="def"><b>Flowgorithm</b> — blok-sxema chizib, uni <b>dastur</b> kabi ishga tushiradigan bepul dastur.</p>
+  <div class="cards">
+    <div class="card"><div class="ic">✏️</div><p>Bloklarni sichqoncha bilan qo‘shamiz. Kod yozish shart emas.</p></div>
+    <div class="card"><div class="ic">▶️</div><p>Blok-sxemani ishga tushirib, natijani ko‘ramiz.</p></div>
+    <div class="card"><div class="ic">🔍</div><p>Xato bo‘lsa, Flowgorithm uni ko‘rsatadi.</p></div>
+    <div class="card"><div class="ic">💾</div><p>Ishni fayl qilib saqlaymiz va keyin ochamiz.</p></div>
+  </div>
+  <p class="note">Ochish: <b>Start</b> menyusi → <b>Flowgorithm</b> deb yozing → Enter.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2>Flowgorithm oynasi</h2>
+  <div class="ex" style="grid-template-columns: 1.15fr 0.85fr">
+    <div class="win">
+      <div class="bar">Flowgorithm</div>
+      <div class="menu" style="position:relative">File &nbsp; Edit &nbsp; Program &nbsp; Tools &nbsp; Help
+        <span class="mark" style="right:14px; top:2px">1</span></div>
+      <div class="tools" style="position:relative"><i></i><i></i><i></i><i></i><i class="run">▶ Run</i><i></i><i></i>
+        <span class="mark" style="right:14px; top:4px">2</span></div>
+      <div class="area">
+        <span class="mark" style="left:16px; top:16px">3</span>
+        <span class="mark" style="right:16px; top:60px">4</span>
+        <div class="fc" data-fc="empty" style="height:100%"></div>
+      </div>
+    </div>
+    <ul class="legend-list">
+      <li><span class="mark">1</span><span><b>Menyu</b> — fayl ochish, saqlash va boshqa buyruqlar.</span></li>
+      <li><span class="mark">2</span><span><b>Asboblar paneli</b>. Yashil <b>Run</b> tugmasi dasturni ishga tushiradi.</span></li>
+      <li><span class="mark">3</span><span><b>Ish maydoni</b> — blok-sxema shu yerda chiziladi.</span></li>
+      <li><span class="mark">4</span><span><b>Main</b> va <b>End</b> — boshlanish va tugash. Ular doim bor.</span></li>
+    </ul>
+  </div>
+  <p class="note">Rasm soddalashtirilgan. Kompyuteringizdagi oynani shu rasm bilan solishtiring.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2>Blok-sxema bloklari</h2>
+  <table class="t shp">
+    <tr><th>Shakl</th><th>Nomi</th><th>Vazifasi</th></tr>
+    <tr><td><div class="sw fc" data-fc="sh_term"></div></td><td><b>Start / End</b></td><td>Algoritm boshlanadi / tugaydi</td></tr>
+    <tr><td><div class="sw fc" data-fc="sh_decl"></div></td><td><b>Declare</b></td><td>O‘zgaruvchi (nomli quti) yaratadi</td></tr>
+    <tr><td><div class="sw fc" data-fc="sh_in"></div></td><td><b>Input</b></td><td>Foydalanuvchidan qiymat so‘raydi</td></tr>
+    <tr><td><div class="sw fc" data-fc="sh_out"></div></td><td><b>Output</b></td><td>Ekranga natija chiqaradi</td></tr>
+    <tr><td><div class="sw fc" data-fc="sh_set"></div></td><td><b>Assign</b></td><td>Hisoblaydi va natijani saqlaydi</td></tr>
+  </table>
+  <p class="note">Romb shaklidagi <b>If</b> blokini keyingi mavzularda o‘rganamiz.</p>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2>Blok qanday qo‘shiladi?</h2>
+  <div class="ex" style="grid-template-columns: 1.1fr 0.9fr">
+    <ol class="steps">
+      <li><span class="mark">1</span><span>Ikki blok orasidagi <b>strelkani</b> bosing.</span></li>
+      <li><span class="mark">2</span><span>Ochilgan oynadan kerakli blokni tanlang.</span></li>
+      <li><span class="mark">3</span><span>Blok ustiga <b>ikki marta</b> bosing va ichini yozing.</span></li>
+      <li><span class="mark">4</span><span><b>OK</b> ni bosing.</span></li>
+    </ol>
+    <div style="display:flex; flex-direction:column; justify-content:center; gap:16px">
+      <div class="pop">
+        <span style="background:#e5f5ec;border-color:#1f8a4c">Input</span>
+        <span style="background:#efe7fb;border-color:#7a4fc1">Output</span>
+        <span style="background:#fff6d6;border-color:#b8901a">Declare</span>
+        <span style="background:#eef1f4;border-color:#5b6776">Assign</span>
+        <span class="dim">If</span><span class="dim">While</span>
+        <span class="dim">For</span><span class="dim">Do</span><span class="dim">Call</span>
+      </div>
+      <p style="font-size:22px; color:var(--muted)">Kulrang bloklarni keyinroq o‘rganamiz.</p>
+    </div>
+  </div>
+  <p class="note">Blokni o‘chirish: blokni bosing → <b>Delete</b> tugmasi.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2>1-misol: «Salom, dunyo!»</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Eng birinchi dastur: ekranga bitta gap chiqaramiz.</p>
+      <p>Main va End orasiga <b>Output</b> blokini qo‘shing.</p>
+      <table class="t">
+        <tr><th>Chiqish</th></tr>
+        <tr><td>Salom, dunyo!</td></tr>
+      </table>
+      <p style="margin-top:14px"><b>Matn</b> doim qo‘shtirnoq ichida yoziladi: <code>"Salom, dunyo!"</code></p>
+    </div>
+    <div class="fc" data-fc="salom"></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2>Dasturni ishga tushirish</h2>
+  <div class="ex" style="grid-template-columns: 1fr 1fr">
+    <ol class="steps">
+      <li><span class="mark">1</span><span>Yashil <b>Run</b> tugmasini bosing yoki <b>F5</b> ni bosing.</span></li>
+      <li><span class="mark">2</span><span><b>Console</b> oynasi ochiladi. Natija shu yerda chiqadi.</span></li>
+      <li><span class="mark">3</span><span>Input bo‘lsa, Console’da qiymatni yozib, <b>Enter</b> ni bosing.</span></li>
+    </ol>
+    <div class="con" style="align-self:center">
+      <div class="bar">Console</div>
+      <div class="body">
+        <div class="o">Salom, dunyo!</div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Ishga tushganda bloklar <b>yuqoridan pastga</b>, bittadan bajariladi.</p>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2>2-misol: Mening kunim</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Bir nechta Output bloki ketma-ket qo‘yiladi.</p>
+      <table class="t">
+        <tr><th>Chiqish</th></tr>
+        <tr><td>Ertalab 7:00 da turaman.</td></tr>
+        <tr><td>8:00 da maktabga boraman.</td></tr>
+        <tr><td>15:00 da uyga qaytaman.</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="kun"></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2>Tartib muhim!</h2>
+  <div class="cols" style="flex:1; min-height:0">
+    <div style="display:flex; flex-direction:column; min-height:0">
+      <p><span class="tag good">To‘g‘ri</span></p>
+      <div class="fc fcbox" data-fc="tartib1"></div>
+    </div>
+    <div style="display:flex; flex-direction:column; min-height:0">
+      <p><span class="tag bad">Noto‘g‘ri</span></p>
+      <div class="fc fcbox" data-fc="tartib2"></div>
+    </div>
+  </div>
+  <p class="note">Bloklar faqat strelka ko‘rsatgan tartibda bajariladi. Tartib xato bo‘lsa, natija ham xato.</p>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2>O‘zgaruvchi — nomli quti</h2>
+  <div class="qbox">
+    <div class="crate"><div class="v">"Aziza"</div><div class="nm">ism</div></div>
+    <div class="crate"><div class="v">14</div><div class="nm">yosh</div></div>
+    <p style="font-size:27px; flex:1"><b>O‘zgaruvchi</b> — ichida qiymat saqlanadigan quti. Har bir qutining <b>nomi</b> bor.</p>
+  </div>
+  <p>Qutini ishlatishdan oldin uni <b>Declare</b> bloki bilan yaratamiz:</p>
+  <ul>
+    <li><code>String ism</code> — matn uchun quti</li>
+    <li><code>Integer yosh</code> — butun son uchun quti</li>
+  </ul>
+  <p class="note">Nom lotin harflarida, bo‘sh joysiz yoziladi. Ma’lumot turlarini <b>18-mavzuda</b> batafsil o‘rganamiz.</p>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2>3-misol: Ism so‘rab salomlashish</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Dastur ismni so‘raydi va salom beradi.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>Aziza</td><td>Salom, Aziza!</td></tr>
+        <tr><td>Bekzod</td><td>Salom, Bekzod!</td></tr>
+      </table>
+      <p style="margin-top:14px"><b>Input</b> kiritilgan qiymatni <code>ism</code> qutisiga soladi.</p>
+    </div>
+    <div class="fc" data-fc="ism"></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2>&amp; belgisi: matnlarni ulash</h2>
+  <p class="lead">Output’da <code>&amp;</code> ikki qismni bitta gapga ulaydi.</p>
+  <table class="t">
+    <tr><th>Output’da yozilgan</th><th>Ekranda chiqadi</th></tr>
+    <tr><td><code>"Salom, " &amp; ism</code> &nbsp;(ism = "Ali")</td><td>Salom, Ali</td></tr>
+    <tr><td><code>"Yoshim: " &amp; yosh</code> &nbsp;(yosh = 14)</td><td>Yoshim: 14</td></tr>
+    <tr><td><code>"Salom," &amp; ism</code> &nbsp;(ism = "Ali")</td><td>Salom,Ali &nbsp;← bo‘sh joy yo‘q!</td></tr>
+  </table>
+  <p class="note">Qo‘shtirnoq ichidagi matn <b>o‘zgarmaydi</b>. Qo‘shtirnoqsiz nom — qutidagi <b>qiymat</b>.</p>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2>Assign bloki: hisoblash</h2>
+  <p class="def"><b>Assign</b> — o‘ng tomonni hisoblaydi va natijani chap tomondagi qutiga soladi.</p>
+  <table class="t">
+    <tr><th>Assign</th><th>Nima bo‘ladi?</th></tr>
+    <tr><td><code>yosh = 14</code></td><td><code>yosh</code> qutisiga 14 tushadi</td></tr>
+    <tr><td><code>kelasi = yosh + 1</code></td><td>14 + 1 = 15, <code>kelasi</code> qutisiga 15 tushadi</td></tr>
+    <tr><td><code>jami = 3 * 5000</code></td><td>3 × 5000 = 15000, <code>jami</code> qutisiga tushadi</td></tr>
+  </table>
+  <p class="note">Ko‘paytirish belgisi — <code>*</code> (yulduzcha).</p>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2>4-misol: Kelasi yil necha yoshda?</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Yosh kiritiladi. Kelasi yildagi yosh chiqadi.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>13</td><td>Kelasi yil 14 yoshda bo‘lasiz</td></tr>
+        <tr><td>14</td><td>Kelasi yil 15 yoshda bo‘lasiz</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="yosh"></div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <h2>5-misol: Ikki son yig‘indisi</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Ikki son kiritiladi. Ularning yig‘indisi chiqadi.</p>
+      <table class="t">
+        <tr><th>a</th><th>b</th><th>Chiqish</th></tr>
+        <tr><td>3</td><td>5</td><td>Yig‘indi: 8</td></tr>
+        <tr><td>12</td><td>30</td><td>Yig‘indi: 42</td></tr>
+      </table>
+      <p style="margin-top:14px">Bitta Declare’da bir nechta quti: <code>Integer a, b, s</code></p>
+    </div>
+    <div class="fc" data-fc="yigindi"></div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <h2>6-misol: Somsa xarid qilamiz</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Bitta somsa 5000 so‘m. Nechta somsa olinishi kiritiladi. Jami narx chiqadi.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>3</td><td>Jami: 15000 so‘m</td></tr>
+        <tr><td>10</td><td>Jami: 50000 so‘m</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="somsa"></div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <h2>Saqlash va ochish</h2>
+  <table class="t">
+    <tr><th>Ish</th><th>Qanday?</th></tr>
+    <tr><td><b>Saqlash</b></td><td><b>File → Save</b> yoki <code>Ctrl+S</code></td></tr>
+    <tr><td><b>Ochish</b></td><td><b>File → Open</b> yoki <code>Ctrl+O</code></td></tr>
+    <tr><td><b>Yangi fayl</b></td><td><b>File → New</b> yoki <code>Ctrl+N</code></td></tr>
+  </table>
+  <p style="margin-top:26px">Flowgorithm fayli <code>.fprg</code> bilan tugaydi. Masalan: <code>salom.fprg</code>, <code>somsa.fprg</code></p>
+  <p class="note">Faylga ma’noli nom bering va o‘z papkangizga saqlang. Ishni tez-tez saqlang!</p>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <table class="t">
+    <tr><th>Xato</th><th>Nima bo‘ladi?</th><th>To‘g‘ri</th></tr>
+    <tr><td>Declare yo‘q</td><td>Flowgorithm «quti yo‘q» deb xato beradi</td><td>Avval Declare qo‘ying</td></tr>
+    <tr><td><code>Output Salom</code></td><td>Salom — quti nomi deb o‘ylanadi</td><td><code>Output "Salom"</code></td></tr>
+    <tr><td>Declare’da <code>ism</code>, Input’da <code>ims</code></td><td>Boshqa nom — bunday quti yo‘q</td><td>Nomni bir xil yozing</td></tr>
+    <tr><td>Output hisoblashdan oldin</td><td>Natija hali tayyor emas</td><td>Avval Assign, keyin Output</td></tr>
+  </table>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <h2>Mashq: Xatoni toping</h2>
+  <div class="three">
+    <div><h3>A</h3><div class="fc fcbox" data-fc="xa"></div></div>
+    <div><h3>B</h3><div class="fc fcbox" data-fc="xb"></div></div>
+    <div><h3>C</h3><div class="fc fcbox" data-fc="xc"></div></div>
+  </div>
+  <p class="note" style="margin-top:20px">Har bir blok-sxemada <b>bitta</b> xato bor. Topib, qanday tuzatishni ayting.</p>
+</section>
+
+<!-- 22 -->
+<section class="slide divider">
+  <h1>Amaliy mashg‘ulot</h1>
+  <p class="sub">Flowgorithmda tuzing → ishga tushiring → saqlang</p>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+  <h2><span class="tag easy">Oson</span> Topshiriqlar 1–3</h2>
+  <ol class="tasks">
+    <li><b class="n">1.</b> O‘zingiz haqingizda 3 ta gap chiqaring: ismingiz, sinfingiz, sevimli fan.
+      <span class="io">Mening ismim Aziza. &nbsp;·&nbsp; Men 8-sinfda o‘qiyman. &nbsp;·&nbsp; Sevimli fanim — informatika.</span></li>
+    <li><b class="n">2.</b> Shahar nomini so‘rang va javob bering.
+      <span class="io">Samarqand → Siz Samarqanddan ekansiz. &nbsp;·&nbsp; Termiz → Siz Termizdan ekansiz.</span></li>
+    <li><b class="n">3.</b> Yoshni so‘rang. 5 yildan keyin necha yoshda bo‘lishini chiqaring.
+      <span class="io">14 → 5 yildan keyin 19 yoshda bo‘lasiz</span></li>
+  </ol>
+  <p class="note">Har bir ishni alohida faylga saqlang: <code>t1.fprg</code>, <code>t2.fprg</code>, …</p>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <h2><span class="tag mid">O‘rta</span> <span class="tag hard">Qiyin</span> Topshiriqlar 4–5</h2>
+  <ol class="tasks">
+    <li><b class="n">4.</b> Do‘konda non 4000 so‘m, sut 12000 so‘m. Non soni va sut soni kiritiladi. Jami narxni chiqaring.
+      <span class="io">2 ta non, 1 ta sut → Jami: 20000 so‘m &nbsp;·&nbsp; 5 ta non, 2 ta sut → Jami: 44000 so‘m</span></li>
+    <li><b class="n">5.</b> Ism va tug‘ilgan yil kiritiladi. 2026-yilda necha yoshda ekanini chiqaring.
+      <span class="io">Bekzod, 2012 → Bekzod, siz 2026-yilda 14 yoshdasiz.</span></li>
+  </ol>
+  <p class="note">Maslahat: avval qaysi qutilar kerakligini daftarga yozing, keyin blok-sxemani tuzing.</p>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <h2>Tekshiruv savollari</h2>
+  <ol class="qs">
+    <li>Flowgorithm nima uchun kerak?</li>
+    <li>Input va Output bloklarining farqi nima?</li>
+    <li>Nega Declare bloki kerak?</li>
+    <li>Output’da matn qanday yoziladi? <code>&amp;</code> nima qiladi?</li>
+    <li>Dastur qanday ishga tushiriladi va saqlanadi?</li>
+  </ol>
+</section>
+
+<!-- 26 -->
+<section class="slide">
+  <h2>Keyingi mavzu: Dastur, buyruq va kod</h2>
+  <p class="lead">Dastur qanday ishlaydi: <b>kirish → hisoblash → chiqish</b>.</p>
+  <p>Bugungi blok-sxemalarimiz — haqiqiy dasturlar. Keyingi darsda buni batafsil ko‘ramiz.</p>
+</section>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  choy: [S, A('Choynakka suv quy'), A('Suvni qaynat'), A('Choynakka choy sol'), A('5 daqiqa kut'), E],
+  empty: [S, E],
+  sh_term: [S], sh_decl: [D('Integer son')], sh_in: [I('son')], sh_out: [O('son')], sh_set: [A('s = son + 1')],
+  salom: [S, O('"Salom, dunyo!"'), E],
+  kun: [S, O('"Ertalab 7:00 da turaman."'), O('"8:00 da maktabga boraman."'), O('"15:00 da uyga qaytaman."'), E],
+  tartib1: [S, O('"Suvni qaynat"'), O('"Choy sol"'), O('"Choy ich"'), E],
+  tartib2: [S, O('"Choy ich"'), O('"Suvni qaynat"'), O('"Choy sol"'), E],
+  ism: [S, D('String ism'), O('"Ismingiz nima?"'), I('ism'), O('"Salom, " & ism & "!"'), E],
+  yosh: [S, D('Integer yosh, kelasi'), O('"Yoshingiz nechada?"'), I('yosh'), A('kelasi = yosh + 1'),
+    O('"Kelasi yil " & kelasi & " yoshda bo‘lasiz"'), E],
+  yigindi: [S, D('Integer a, b, s'), I('a'), I('b'), A('s = a + b'), O('"Yig‘indi: " & s'), E],
+  somsa: [S, D('Integer soni, jami'), O('"Nechta somsa?"'), I('soni'), A('jami = soni * 5000'), O('"Jami: " & jami & " so‘m"'), E],
+  xa: [S, O('Salom, dunyo!'), E],
+  xb: [S, O('"Ismingiz?"'), I('ism'), O('"Salom, " & ism'), E],
+  xc: [S, D('Integer a, b, s'), I('a'), I('b'), O('s'), A('s = a + b'), E]
+};
+renderFlowcharts(1.5);
+// Preview helper: #s15 shows only slide 15 (ignored when printing without a hash)
+if (/^#s\d+$/.test(location.hash)) {
+  const k = +location.hash.slice(2);
+  document.querySelectorAll('.slide').forEach((s, i) => { if (i + 1 !== k) s.style.display = 'none'; });
+}
+</script>
+</body>
+</html>

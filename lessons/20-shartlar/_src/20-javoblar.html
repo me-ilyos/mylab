@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Tarmoqlanuvchi algoritmlar — javoblar</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: #1f2a37; font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.45; }
+  h1 { font-size: 18pt; color: #1d6fb8; margin-bottom: 5mm; padding-bottom: 2mm; border-bottom: 2px solid #1d6fb8; }
+  h2 { font-size: 13pt; color: #1d6fb8; margin: 6mm 0 2.5mm; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin-bottom: 1.5mm; }
+  p { margin-bottom: 2mm; }
+  ol { padding-left: 7mm; margin-bottom: 2mm; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81; background: #e6f0fa;
+    padding: 0 1.5mm; border-radius: 3px; font-size: 10pt; }
+  .ans { background: #e5f5ec; border-left: 4px solid #1f8a4c; padding: 2.5mm 4mm; margin: 1.5mm 0 3mm; break-inside: avoid; }
+  .hint { color: #5b6776; font-size: 10pt; }
+  .sol { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 5mm; align-items: center; border: 1px solid #d7dee6;
+    border-radius: 8px; padding: 3.5mm 4mm; margin-bottom: 4mm; break-inside: avoid; }
+  .fc { height: 70mm; display: flex; align-items: center; justify-content: center; }
+  .fc.l { height: 95mm; }
+  table { border-collapse: collapse; margin: 1mm 0 2mm; font-size: 10pt; }
+  th, td { border: 1px solid #d7dee6; padding: 1.2mm 2.5mm; text-align: left; }
+  th { background: #e6f0fa; color: #1d6fb8; }
+</style>
+</head>
+<body>
+
+<h1>20-mavzu. Javoblar (o‘qituvchi uchun)</h1>
+
+<h2>Taqdimot: «True yoki False?» mashqi</h2>
+<div class="ans">
+1) <code>7 &gt; 10</code> — False &nbsp; 2) <code>15 &gt;= 15</code> — True &nbsp; 3) <code>x &lt; 12</code> — False (12 &lt; 12 emas)<br>
+4) <code>x != 10</code> — True &nbsp; 5) <code>x * 2 == 24</code> — True &nbsp; 6) <code>ism == "Vali"</code> — False
+</div>
+
+<h2>Tekshiruv savollari</h2>
+<div class="ans">
+1. Shart — javobi faqat True yoki False bo‘ladigan savol.<br>
+2. O‘ng tomonda.<br>
+3. True — <code>&gt;=</code> «katta yoki teng» degani.<br>
+4. <code>and</code> — ikkala shart ham True bo‘lishi kerak; <code>or</code> — bittasi True bo‘lsa yetadi.<br>
+5. Bir son bir vaqtda 12 dan kichik va 16 dan katta bo‘lolmaydi, shuning uchun shart hech qachon True bo‘lmaydi. <code>or</code> kerak.
+</div>
+
+<h2>Amaliy topshiriqlar (namuna yechimlar)</h2>
+<p class="hint">Boshqa to‘g‘ri yechimlar ham qabul qilinadi. Masalan, shartni teskari yozib, True va False yo‘llarini almashtirish mumkin.
+Asosiysi — barcha test qiymatlarida to‘g‘ri javob chiqsin.</p>
+
+<div class="sol">
+  <div><h3>1. Son 3 ga bo‘linadimi?</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>9</td><td>Bo‘linadi</td></tr><tr><td>10</td><td>Bo‘linmaydi</td></tr><tr><td>0</td><td>Bo‘linadi</td></tr></table></div>
+  <div class="fc" data-fc="t1"></div>
+</div>
+
+<div class="sol">
+  <div><h3>2. Ikki sondan kichigi</h3>
+    <table><tr><th>a</th><th>b</th><th>Chiqish</th></tr><tr><td>4</td><td>9</td><td>4</td></tr><tr><td>7</td><td>2</td><td>2</td></tr><tr><td>5</td><td>5</td><td>5</td></tr></table></div>
+  <div class="fc" data-fc="t2"></div>
+</div>
+
+<div class="sol">
+  <div><h3>3. Kinoteatr chiptasi</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>8</td><td>Chipta narxi: 15000 so‘m</td></tr><tr><td>12</td><td>Chipta narxi: 25000 so‘m</td></tr></table>
+    <p class="hint">12 yosh — chegara: «12 dan kichik» emas, shuning uchun 25 000.</p></div>
+  <div class="fc" data-fc="t3"></div>
+</div>
+
+<div class="sol">
+  <div><h3>4. Havo harorati</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>-5</td><td>Muzlash</td></tr><tr><td>0</td><td>Salqin</td></tr><tr><td>20</td><td>Salqin</td></tr><tr><td>28</td><td>Issiq</td></tr></table></div>
+  <div class="fc" data-fc="t4"></div>
+</div>
+
+<div class="sol">
+  <div><h3>5. Svetofor</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>qizil</td><td>To‘xtang</td></tr><tr><td>sariq</td><td>Tayyorlaning</td></tr><tr><td>yashil</td><td>Yuring</td></tr><tr><td>ko‘k</td><td>Noto‘g‘ri rang</td></tr></table>
+    <p class="hint">Matnni aynan shartdagidek kiritish kerak (kichik harflar bilan).</p></div>
+  <div class="fc l" data-fc="t5"></div>
+</div>
+
+<div class="sol">
+  <div><h3>6. Son 1–100 oraliqdami?</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>50</td><td>Oraliqda</td></tr><tr><td>1</td><td>Oraliqda</td></tr><tr><td>100</td><td>Oraliqda</td></tr><tr><td>0</td><td>Oraliqda emas</td></tr><tr><td>101</td><td>Oraliqda emas</td></tr></table></div>
+  <div class="fc" data-fc="t6"></div>
+</div>
+
+<div class="sol">
+  <div><h3>7. Uchta sondan eng kattasi</h3>
+    <table><tr><th>a, b, c</th><th>Chiqish</th></tr><tr><td>3, 9, 5</td><td>9</td></tr><tr><td>7, 7, 2</td><td>7</td></tr><tr><td>1, 2, 8</td><td>8</td></tr></table>
+    <p class="hint">Agar <code>a</code> eng katta bo‘lmasa, kattasi <code>b</code> yoki <code>c</code> — ularni solishtirish yetadi.</p></div>
+  <div class="fc" data-fc="t7"></div>
+</div>
+
+<div class="sol">
+  <div><h3>8. Kabisa yil</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>2024</td><td>Kabisa</td></tr><tr><td>2026</td><td>Oddiy</td></tr><tr><td>1900</td><td>Oddiy</td></tr><tr><td>2000</td><td>Kabisa</td></tr></table>
+    <p class="hint">Qavslar muhim. Ichma-ich If bilan yozilgan yechim ham to‘g‘ri.</p></div>
+  <div class="fc" data-fc="t8"></div>
+</div>
+
+<h2>Ma’ruza matni — Mustaqil ish</h2>
+
+<h3>1-topshiriq (a = 5, b = 8)</h3>
+<div class="ans">
+<code>a &gt; b</code> — False &nbsp; · &nbsp; <code>a + 3 == b</code> — True &nbsp; · &nbsp; <code>b % 2 == 0</code> — True<br>
+<code>a &gt;= 5 and b &lt; 8</code> — False (True and False) &nbsp; · &nbsp; <code>a &gt; 10 or b &gt; 7</code> — True (False or True) &nbsp; · &nbsp; <code>not (a == 5)</code> — False
+</div>
+
+<h3>2-topshiriq (blok-sxemani o‘qish)</h3>
+<div class="ans">12 → A &nbsp; · &nbsp; 10 → B (10 &gt; 10 False, 10 &gt; 5 True) &nbsp; · &nbsp; 6 → B &nbsp; · &nbsp; 5 → C &nbsp; · &nbsp; -1 → C</div>
+
+<h3>3-topshiriq (xatoni toping)</h3>
+<div class="ans"><code>yosh &gt; 18</code> shartida 18 yoshli fuqaro «ovoz bera olmaydi» bo‘lib qoladi, chunki 18 &gt; 18 — False.
+To‘g‘ri shart: <code>yosh &gt;= 18</code>.</div>
+
+<div class="sol">
+  <div><h3>4-topshiriq (blok-sxema)</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>-5</td><td>Xato</td></tr><tr><td>45</td><td>O‘tmadi</td></tr><tr><td>60</td><td>O‘tdi</td></tr><tr><td>150</td><td>Xato</td></tr></table>
+    <p class="hint">Birinchi shartni <code>not (ball &gt;= 0 and ball &lt;= 100)</code> deb yozsa ham to‘g‘ri.</p></div>
+  <div class="fc" data-fc="n4"></div>
+</div>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  t1: [S, D('Integer son'), I('son'), IF('son % 3 == 0', [O('"Bo‘linadi"')], [O('"Bo‘linmaydi"')]), E],
+  t2: [S, D('Integer a, b'), I('a'), I('b'), IF('a < b', [O('a')], [O('b')]), E],
+  t3: [S, D('Integer yosh, narx'), I('yosh'), IF('yosh < 12', [A('narx = 15000')], [A('narx = 25000')]), O('"Chipta narxi: " & narx & " so‘m"'), E],
+  t4: [S, D('Integer harorat'), I('harorat'), IF('harorat < 0', [O('"Muzlash"')], [IF('harorat <= 20', [O('"Salqin"')], [O('"Issiq"')])]), E],
+  t5: [S, D('String rang'), I('rang'), IF('rang == "qizil"', [O('"To‘xtang"')],
+        [IF('rang == "sariq"', [O('"Tayyorlaning"')], [IF('rang == "yashil"', [O('"Yuring"')], [O('"Noto‘g‘ri rang"')])])]), E],
+  t6: [S, D('Integer son'), I('son'), IF('son >= 1 and son <= 100', [O('"Oraliqda"')], [O('"Oraliqda emas"')]), E],
+  t7: [S, D('Integer a, b, c'), I('a'), I('b'), I('c'), IF('a >= b and a >= c', [O('a')], [IF('b >= c', [O('b')], [O('c')])]), E],
+  t8: [S, D('Integer yil'), I('yil'), IF('(yil % 4 == 0 and yil % 100 != 0) or yil % 400 == 0', [O('"Kabisa"')], [O('"Oddiy"')]), E],
+  n4: [S, D('Integer ball'), I('ball'), IF('ball < 0 or ball > 100', [O('"Xato"')], [IF('ball >= 60', [O('"O‘tdi"')], [O('"O‘tmadi"')])]), E]
+};
+renderFlowcharts(1.1);
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Flowgorithm bilan tanishuv — ma’ruza</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  :root {
+    --ink: #1f2a37; --muted: #5b6776; --accent: #1d6fb8; --accent-soft: #e6f0fa;
+    --good: #1f8a4c; --good-soft: #e5f5ec; --bad: #c0392b; --bad-soft: #fbe9e7;
+    --warm: #e08a1e; --warm-soft: #fdf2e3; --line: #d7dee6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11.5pt; line-height: 1.5; }
+  h1 { font-size: 21pt; line-height: 1.2; color: var(--accent); margin-bottom: 5mm;
+    padding-bottom: 3mm; border-bottom: 2px solid var(--accent); }
+  h2 { font-size: 15pt; color: var(--accent); margin: 6mm 0 3mm; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 4mm 0 2mm; break-after: avoid; }
+  p { margin-bottom: 2.5mm; }
+  ol, ul { padding-left: 7mm; margin-bottom: 3mm; }
+  li { margin-bottom: 1mm; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81;
+    background: var(--accent-soft); padding: 0 1.5mm; border-radius: 3px; white-space: nowrap; font-size: 10.5pt; }
+  .box { border-radius: 8px; padding: 3.5mm 5mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .def { background: var(--accent-soft); border-left: 5px solid var(--accent); font-size: 12.5pt; }
+  .know { background: var(--warm-soft); border-left: 5px solid var(--warm); }
+  .know .t { font-weight: 700; color: var(--warm); margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; break-inside: avoid; font-size: 10.5pt; }
+  th, td { border: 1px solid var(--line); padding: 1.8mm 3mm; text-align: left; vertical-align: middle; }
+  th { background: var(--accent-soft); color: var(--accent); }
+  .ex { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 6mm; align-items: center;
+    border: 1px solid var(--line); border-radius: 8px; padding: 4mm; margin: 3mm 0 5mm; break-inside: avoid; }
+  .ex .t { font-weight: 700; margin-bottom: 1.5mm; }
+  .ex table { margin-bottom: 0; }
+  .fc { height: 78mm; display: flex; align-items: center; justify-content: center; }
+  .fc.s { height: 62mm; }
+  .fc.xs { height: 58mm; }
+  .sw { width: 38mm; height: 9mm; display: flex; align-items: center; justify-content: center; }
+  .shp td { padding: 0.6mm 3mm; }
+  .task { break-inside: avoid; margin-bottom: 5mm; }
+  .task .t { font-weight: 700; margin-bottom: 1.5mm; }
+  .lines { border-bottom: 1px solid var(--line); height: 8mm; }
+  .draw { border: 1px dashed #b5c0cc; border-radius: 8px; height: 72mm; }
+</style>
+</head>
+<body>
+
+<h1>Flowgorithm bilan tanishuv</h1>
+
+<h2>1. Flowgorithm nima?</h2>
+<p>Oldingi mavzuda algoritmni so‘z bilan, qadamma-qadam yozdik. Algoritmni <b>rasm</b> bilan ham ko‘rsatish mumkin.
+Buning uchun shakllar va strelkalar ishlatiladi.</p>
+<div class="box def"><b>Blok-sxema</b> — algoritmni shakllar (bloklar) va strelkalar bilan chizish.<br>
+<b>Flowgorithm</b> — blok-sxema chizib, uni dastur kabi ishga tushiradigan bepul dastur.</div>
+<p>Flowgorithmni ochish: <b>Start</b> menyusi → «Flowgorithm» deb yozing → <b>Enter</b>.
+Oyna ochilganda ish maydonida ikkita blok bo‘ladi: <b>Main</b> (boshlanish) va <b>End</b> (tugash).
+Barcha bloklar shu ikkisining orasiga qo‘yiladi.</p>
+
+<h2>2. Bloklar</h2>
+<table class="shp">
+  <tr><th>Shakl</th><th>Nomi</th><th>Vazifasi</th></tr>
+  <tr><td><div class="sw" data-fc="sh_term"></div></td><td><b>Start / End</b></td><td>Algoritm boshlanadi / tugaydi</td></tr>
+  <tr><td><div class="sw" data-fc="sh_decl"></div></td><td><b>Declare</b></td><td>O‘zgaruvchi (nomli quti) yaratadi</td></tr>
+  <tr><td><div class="sw" data-fc="sh_in"></div></td><td><b>Input</b></td><td>Foydalanuvchidan qiymat so‘raydi va qutiga soladi</td></tr>
+  <tr><td><div class="sw" data-fc="sh_out"></div></td><td><b>Output</b></td><td>Ekranga matn yoki qiymat chiqaradi</td></tr>
+  <tr><td><div class="sw" data-fc="sh_set"></div></td><td><b>Assign</b></td><td>Hisoblaydi va natijani qutiga soladi</td></tr>
+</table>
+
+<h2>3. Flowgorithmda ishlash</h2>
+<ul>
+  <li><b>Blok qo‘shish:</b> strelkani bosing → kerakli blokni tanlang → blokni ikki marta bosib, ichini yozing → <b>OK</b>.</li>
+  <li><b>Blokni o‘chirish:</b> blokni bosing → <b>Delete</b>.</li>
+  <li><b>Ishga tushirish:</b> yashil <b>Run</b> tugmasi yoki <b>F5</b>. Natija <b>Console</b> oynasida chiqadi.
+    Input bo‘lsa, qiymatni Console’da yozib, <b>Enter</b> ni bosing.</li>
+  <li><b>Saqlash:</b> <b>File → Save</b> (<code>Ctrl+S</code>). Fayl <code>.fprg</code> bilan tugaydi, masalan <code>salom.fprg</code>.
+    <b>Ochish:</b> <b>File → Open</b> (<code>Ctrl+O</code>).</li>
+</ul>
+<p>Bloklar <b>yuqoridan pastga</b>, strelka ko‘rsatgan tartibda bittadan bajariladi. Tartib xato bo‘lsa, natija ham xato chiqadi.</p>
+
+<h2>4. O‘zgaruvchi va Output</h2>
+<p><b>O‘zgaruvchi</b> — ichida qiymat saqlanadigan nomli quti. Qutini ishlatishdan oldin <b>Declare</b> bloki bilan yaratamiz:</p>
+<ul>
+  <li><code>String ism</code> — matn uchun quti;</li>
+  <li><code>Integer yosh</code> — butun son uchun quti. (Ma’lumot turlarini 18-mavzuda batafsil o‘rganamiz.)</li>
+</ul>
+<p>Output’da <b>matn</b> qo‘shtirnoq ichida yoziladi: <code>"Salom"</code>. Qo‘shtirnoqsiz nom — qutidagi <b>qiymat</b>.
+<code>&amp;</code> belgisi qismlarni bitta gapga ulaydi: <code>"Salom, " &amp; ism</code> → <i>Salom, Ali</i>.</p>
+
+<div class="ex">
+  <div>
+    <div class="t">Namuna 1. Salomlashish</div>
+    <p>Dastur ismni so‘raydi va salom beradi.</p>
+    <table>
+      <tr><th>Kirish</th><th>Chiqish</th></tr>
+      <tr><td>Madina</td><td>Salom, Madina!</td></tr>
+      <tr><td>Jasur</td><td>Salom, Jasur!</td></tr>
+    </table>
+  </div>
+  <div class="fc s" data-fc="ism"></div>
+</div>
+
+<div class="ex">
+  <div>
+    <div class="t">Namuna 2. Daftar xarid qilamiz</div>
+    <p>Bitta daftar 3000 so‘m. Daftarlar soni kiritiladi, jami narx chiqadi.</p>
+    <table>
+      <tr><th>Kirish</th><th>Chiqish</th></tr>
+      <tr><td>4</td><td>Jami: 12000 so‘m</td></tr>
+      <tr><td>10</td><td>Jami: 30000 so‘m</td></tr>
+    </table>
+    <p style="margin-top:2mm; font-size:10pt"><b>Assign</b> <code>jami = soni * 3000</code> — ko‘paytmani hisoblab, <code>jami</code> qutisiga soladi.</p>
+  </div>
+  <div class="fc" data-fc="daftar"></div>
+</div>
+
+<h2>5. Ko‘p uchraydigan xatolar</h2>
+<table>
+  <tr><th>Xato</th><th>Nima bo‘ladi?</th><th>To‘g‘ri</th></tr>
+  <tr><td>Declare yo‘q</td><td>Flowgorithm «bunday quti yo‘q» deb xato beradi</td><td>Avval Declare qo‘ying</td></tr>
+  <tr><td><code>Output Salom</code></td><td>Salom — quti nomi deb o‘ylanadi</td><td><code>Output "Salom"</code></td></tr>
+  <tr><td>Declare’da <code>ism</code>, Input’da <code>ims</code></td><td>Nom boshqa — bunday quti yo‘q</td><td>Nomni bir xil yozing</td></tr>
+  <tr><td>Output hisoblashdan oldin turibdi</td><td>Natija hali tayyor emas</td><td>Avval Assign, keyin Output</td></tr>
+</table>
+
+<h2 style="break-before: page; margin-top: 0">6. Mustaqil ish</h2>
+
+<div class="task">
+  <div class="t">1-topshiriq. Har bir blokning nomini yozing.</div>
+  <table class="shp">
+    <tr><th>Shakl</th><td><div class="sw" data-fc="m_out"></div></td><td><div class="sw" data-fc="m_decl"></div></td><td><div class="sw" data-fc="m_set"></div></td><td><div class="sw" data-fc="m_in"></div></td></tr>
+    <tr><th>Nomi</th><td style="height:10mm"></td><td></td><td></td><td></td></tr>
+  </table>
+</div>
+
+<div class="task">
+  <div class="ex" style="border:none; padding:0; margin:0">
+    <div>
+      <div class="t">2-topshiriq. Blok-sxemani o‘qing. Har bir kirish uchun nima chiqadi?</div>
+      <table>
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>7</td><td></td></tr>
+        <tr><td>10</td><td></td></tr>
+        <tr><td>0</td><td></td></tr>
+      </table>
+    </div>
+    <div class="fc xs" data-fc="oqish"></div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="ex" style="border:none; padding:0; margin:0">
+    <div>
+      <div class="t">3-topshiriq. Xatoni toping va qanday tuzatishni yozing.</div>
+      <div class="lines"></div><div class="lines"></div>
+    </div>
+    <div class="fc xs" data-fc="xato"></div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="t">4-topshiriq. Bir kunda 24 soat bor. Kunlar soni kiritiladi. Shu kunlarda necha soat borligini chiqaradigan blok-sxemani chizing.
+    <span style="font-weight:400">(Masalan: 3 → 72 soat)</span></div>
+  <div class="draw"></div>
+</div>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  sh_term: [S], sh_decl: [D('Integer son')], sh_in: [I('son')], sh_out: [O('son')], sh_set: [A('s = son + 1')],
+  m_out: [O('"Salom"')], m_decl: [D('String ism')], m_set: [A('jami = a * 2')], m_in: [I('yosh')],
+  ism: [S, D('String ism'), O('"Ismingiz nima?"'), I('ism'), O('"Salom, " & ism & "!"'), E],
+  daftar: [S, D('Integer soni, jami'), O('"Nechta daftar?"'), I('soni'), A('jami = soni * 3000'), O('"Jami: " & jami & " so‘m"'), E],
+  oqish: [S, D('Integer x, y'), I('x'), A('y = x * 2 + 1'), O('"Javob: " & y'), E],
+  xato: [S, D('String shahar'), O('"Qaysi shahardansiz?"'), I('shahar'), O('"Siz " & shaxar & "dansiz"'), E]
+};
+renderFlowcharts(1.1);
+</script>
+</body>
+</html>

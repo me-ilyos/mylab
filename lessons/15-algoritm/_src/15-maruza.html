@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Algoritm tushunchasi — ma’ruza</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 18mm 18mm; }
+  :root {
+    --ink: #1f2a37; --muted: #5b6776; --accent: #1d6fb8; --accent-soft: #e6f0fa;
+    --good: #1f8a4c; --good-soft: #e5f5ec; --bad: #c0392b; --bad-soft: #fbe9e7;
+    --warm: #e08a1e; --warm-soft: #fdf2e3; --line: #d7dee6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif; font-size: 11.5pt; line-height: 1.5; }
+  h1 { font-size: 22pt; line-height: 1.2; color: var(--accent); margin-bottom: 6mm;
+    padding-bottom: 3mm; border-bottom: 2px solid var(--accent); }
+  h2 { font-size: 15pt; color: var(--accent); margin: 7mm 0 3mm; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 4mm 0 2mm; break-after: avoid; }
+  p { margin-bottom: 2.5mm; }
+  ol, ul { padding-left: 7mm; margin-bottom: 3mm; }
+  li { margin-bottom: 1mm; }
+  b { font-weight: 700; }
+  .box { border-radius: 8px; padding: 4mm 5mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .def { background: var(--accent-soft); border-left: 5px solid var(--accent); font-size: 13pt; }
+  .know { background: var(--warm-soft); border-left: 5px solid var(--warm); }
+  .know .t { font-weight: 700; color: var(--warm); margin-bottom: 1.5mm; }
+  .sum { background: var(--good-soft); border-left: 5px solid var(--good); }
+  .sum .t { font-weight: 700; color: var(--good); margin-bottom: 1.5mm; }
+  .example { border: 1px solid var(--line); }
+  .example .t { font-weight: 700; margin-bottom: 1.5mm; }
+  .result { color: var(--good); font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; break-inside: avoid; font-size: 10.5pt; }
+  th, td { border: 1px solid var(--line); padding: 2.5mm 3mm; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); color: var(--accent); }
+  td.bad { background: var(--bad-soft); }
+  td.good { background: var(--good-soft); }
+  .task { break-inside: avoid; margin-bottom: 4mm; }
+  .task .t { font-weight: 700; margin-bottom: 1.5mm; }
+  .lines { border-bottom: 1px solid var(--line); height: 8mm; }
+  .letters { list-style: none; padding-left: 0; }
+  .letters li { padding: 1mm 0; }
+  .letters li b { color: var(--accent); display: inline-block; width: 6mm; }
+</style>
+</head>
+<body>
+
+<h1>Algoritm tushunchasi va algoritmik fikrlash</h1>
+
+<h2>1. Algoritm nima?</h2>
+<p>Biz har kuni ko‘p ishlarni bajaramiz: choy damlaymiz, tish yuvamiz, maktabga boramiz.
+Har bir ish kichik qadamlardan iborat. Qadamlarni to‘g‘ri tartibda bajarsak, natijaga erishamiz.</p>
+
+<div class="box def"><b>Algoritm</b> — bu natijaga olib keladigan aniq qadamlar ketma-ketligi.</div>
+
+<p><b>Qadam</b> — bitta oddiy harakat. Masalan: «Jo‘mrakni och» yoki «Suvni qaynat».</p>
+
+<div class="box example">
+  <div class="t">Namuna: «Qo‘l yuvish» algoritmi</div>
+  <ol>
+    <li>Jo‘mrakni och.</li>
+    <li>Qo‘lingni suv bilan ho‘lla.</li>
+    <li>Qo‘lingga sovun surt.</li>
+    <li>Qo‘lingni 20 soniya ishqala.</li>
+    <li>Sovunni suv bilan yuvib tashla.</li>
+    <li>Jo‘mrakni yop.</li>
+    <li>Qo‘lingni sochiq bilan art.</li>
+  </ol>
+  <p class="result">Natija: qo‘ling toza.</p>
+</div>
+
+<p>Kompyuter o‘zi o‘ylamaydi. U faqat aniq buyruqlarni bajaradi.
+Shuning uchun kompyuter bilan ishlashda algoritm juda muhim.</p>
+
+<div class="box know">
+  <div class="t">Bilasizmi?</div>
+  <p>«Algoritm» so‘zi buyuk olim <b>Muhammad ibn Muso al-Xorazmiy</b> ismidan kelib chiqqan.
+  U IX asrda yashagan. Xorazmda tug‘ilgan va Bag‘dodda ishlagan.
+  U hisoblash qoidalarini qadamma-qadam yozib qoldirgan.
+  Kitobi lotin tiliga tarjima qilinganda, ismi «Algoritmi» deb yozilgan.</p>
+</div>
+
+<h2 style="break-before: page; margin-top: 0">2. Algoritmning 3 ta xossasi</h2>
+<p>Yaxshi algoritmda 3 ta xossa bo‘lishi kerak. Bitta xossa buzilsa, algoritm to‘g‘ri ishlamaydi.</p>
+
+<table>
+  <tr><th style="width:22%">Xossa</th><th style="width:28%">Ma’nosi</th><th>Noto‘g‘ri</th><th>To‘g‘ri</th></tr>
+  <tr>
+    <td><b>1. Aniqlik</b></td>
+    <td>Har bir qadam aniq va tushunarli bo‘ladi.</td>
+    <td class="bad">«Biroz kut.»<br>(Biroz — qancha?)</td>
+    <td class="good">«5 daqiqa kut.»</td>
+  </tr>
+  <tr>
+    <td><b>2. Ketma-ketlik</b></td>
+    <td>Qadamlar to‘g‘ri tartibda bo‘ladi.</td>
+    <td class="bad">1. Oyoq kiyimni kiy.<br>2. Paypoqni kiy.</td>
+    <td class="good">1. Paypoqni kiy.<br>2. Oyoq kiyimni kiy.</td>
+  </tr>
+  <tr>
+    <td><b>3. Natijaviylik</b></td>
+    <td>Algoritm tugaydi va natija beradi.</td>
+    <td class="bad">«Suvni qaynat. Suvni qaynat. Suvni qaynat…» — hech qachon tugamaydi.</td>
+    <td class="good">Choy damlash algoritmi → bir piyola tayyor choy.</td>
+  </tr>
+</table>
+
+<h2>3. Algoritmik fikrlash</h2>
+<p><b>Algoritmik fikrlash</b> — katta ishni kichik, oddiy qadamlarga bo‘lib, ularni to‘g‘ri tartibda bajarish.
+Katta ishni birdaniga qilish qiyin. Kichik qadamni bajarish esa oson.</p>
+
+<h3>Algoritm qanday tuziladi?</h3>
+<ol>
+  <li><b>Maqsadni aniqla.</b> Oxirida qanday natija kerak?</li>
+  <li><b>Ishni kichik qismlarga bo‘l.</b></li>
+  <li><b>Qismlarni to‘g‘ri tartibga qo‘y.</b></li>
+  <li><b>Har bir qadamni aniq yoz.</b></li>
+  <li><b>Tekshir.</b> 3 ta xossa bajarildimi?</li>
+</ol>
+
+<div class="box example">
+  <div class="t">Namuna: «Uy vazifasini bajarish»</div>
+  <p>Maqsad: uy vazifasi tayyor bo‘lsin.</p>
+  <ol>
+    <li>Kundalikdan bugungi vazifani o‘qi.</li>
+    <li>Daftar va darslikni stolga qo‘y.</li>
+    <li>Mavzuni darslikdan o‘qi.</li>
+    <li>Mashqlarni daftarga yech.</li>
+    <li>Javoblarni yana bir marta tekshir.</li>
+    <li>Daftar va darslikni sumkaga sol.</li>
+  </ol>
+  <p class="result">Natija: uy vazifasi tayyor va sumkada.</p>
+</div>
+
+<h2>4. Mustaqil ish</h2>
+
+<div class="task">
+  <div class="t">1-topshiriq. «Tish yuvish» qadamlari aralashib ketgan. To‘g‘ri tartibni yozing.</div>
+  <ul class="letters">
+    <li><b>A</b> Tishingni 2 daqiqa cho‘tkala.</li>
+    <li><b>B</b> Cho‘tkaga tish pastasini sur.</li>
+    <li><b>C</b> Og‘zingni suv bilan chay.</li>
+    <li><b>D</b> Tish cho‘tkasini ol.</li>
+    <li><b>E</b> Cho‘tkani yuvib, joyiga qo‘y.</li>
+  </ul>
+  <p>Javob: ____ , ____ , ____ , ____ , ____</p>
+</div>
+
+<div class="task">
+  <div class="t">2-topshiriq. Har bir misolda qaysi xossa buzilgan?</div>
+  <ol type="a">
+    <li>«Gulga biroz suv quy.» — ______________________</li>
+    <li>1. Eshikni yop. 2. Xonaga kir. — ______________________</li>
+    <li>«Bir qadam tashla. Bir qadam tashla. Bir qadam tashla…» (to‘xtamaydi) — ______________________</li>
+  </ol>
+</div>
+
+<div class="task">
+  <div class="t">3-topshiriq. «Gulni sug‘orish» algoritmini yozing. Kamida 5 ta qadam bo‘lsin. Oxirida natijani yozing.</div>
+  <div class="lines"></div><div class="lines"></div><div class="lines"></div>
+  <div class="lines"></div><div class="lines"></div><div class="lines"></div>
+</div>
+
+<div class="box sum">
+  <div class="t">Eslab qoling</div>
+  <ul>
+    <li><b>Algoritm</b> — natijaga olib keladigan aniq qadamlar ketma-ketligi.</li>
+    <li>«Algoritm» so‘zi <b>al-Xorazmiy</b> ismidan kelib chiqqan.</li>
+    <li>Algoritmning 3 ta xossasi: <b>aniqlik</b>, <b>ketma-ketlik</b>, <b>natijaviylik</b>.</li>
+    <li><b>Algoritmik fikrlash</b> — katta ishni kichik qadamlarga bo‘lish.</li>
+    <li>Kompyuter faqat aniq buyruqlarni bajaradi.</li>
+  </ul>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Tarmoqlanuvchi algoritmlar</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --ink: #1f2a37; --muted: #5b6776; --accent: #1d6fb8; --accent-soft: #e6f0fa;
+    --good: #1f8a4c; --good-soft: #e5f5ec; --bad: #c0392b; --bad-soft: #fbe9e7;
+    --warm: #e08a1e; --warm-soft: #fdf2e3; --line: #d7dee6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; }
+  .slide { width: 1280px; height: 720px; padding: 56px 80px 52px; position: relative; overflow: hidden;
+    break-after: page; display: flex; flex-direction: column; }
+  .slide:last-child { break-after: auto; }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--accent); }
+  h1 { font-size: 66px; line-height: 1.1; font-weight: 700; }
+  h2 { font-size: 44px; font-weight: 700; margin-bottom: 26px; color: var(--accent); }
+  p, li { font-size: 29px; line-height: 1.42; }
+  ul, ol { padding-left: 40px; }
+  li { margin-bottom: 12px; }
+  code, .c { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81;
+    background: var(--accent-soft); padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
+  .lead { font-size: 32px; margin-bottom: 22px; }
+  .note { margin-top: auto; font-size: 26px; color: var(--muted); border-left: 6px solid var(--line); padding-left: 20px; }
+  .note b { color: var(--ink); }
+  .tag { display: inline-block; font-size: 20px; font-weight: 700; padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 14px; text-transform: uppercase; }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .tag.good { background: var(--good-soft); color: var(--good); }
+  .tag.easy { background: var(--good-soft); color: var(--good); }
+  .tag.mid { background: var(--warm-soft); color: var(--warm); }
+  .tag.hard { background: var(--bad-soft); color: var(--bad); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .box { border-radius: 18px; padding: 24px 30px; }
+  .box.blue { background: var(--accent-soft); } .box.warm { background: var(--warm-soft); }
+  .box.good { background: var(--good-soft); } .box.bad { background: var(--bad-soft); }
+  .box p { font-size: 27px; }
+
+  .title { justify-content: center; background: var(--accent-soft); }
+  .title h1 { font-size: 72px; max-width: 1050px; }
+  .title .sub { font-size: 34px; color: var(--muted); margin-top: 26px; }
+  .divider { justify-content: center; background: var(--warm-soft); }
+  .divider::before { background: var(--warm); }
+  .divider h1 { color: var(--ink); }
+  .divider .sub { font-size: 32px; color: var(--muted); margin-top: 22px; }
+
+  .def { font-size: 40px; line-height: 1.3; font-weight: 600; border-left: 10px solid var(--accent);
+    padding-left: 30px; margin: 4px 0 30px; }
+  .def b { color: var(--accent); }
+
+  table.t { border-collapse: collapse; width: 100%; }
+  table.t th, table.t td { border: 2px solid var(--line); padding: 10px 18px; font-size: 26px; text-align: left; }
+  table.t th { background: var(--accent-soft); color: var(--accent); }
+  .T { color: var(--good); font-weight: 700; }
+  .F { color: var(--bad); font-weight: 700; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: var(--accent-soft); border-radius: 18px; padding: 26px 24px; }
+  .card .ic { font-size: 56px; line-height: 1; margin-bottom: 14px; }
+  .card p { font-size: 25px; line-height: 1.4; }
+
+  /* example slide: text left, flowchart right */
+  .ex { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 36px; flex: 1; min-height: 0; }
+  .ex.wide { grid-template-columns: auto 1fr; }
+  .ex.wide td, .ex.wide th { white-space: nowrap; }
+  .ex .txt p { font-size: 26px; margin-bottom: 14px; }
+  .ex .txt table.t th, .ex .txt table.t td { font-size: 23px; padding: 7px 14px; }
+  .fc { height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .fcbox { flex: 1; min-height: 0; }
+
+  .tasks { list-style: none; padding: 0; }
+  .tasks li { border: 2px solid var(--line); border-radius: 14px; padding: 14px 22px; margin-bottom: 14px; font-size: 26px; }
+  .tasks li b.n { color: var(--accent); margin-right: 8px; }
+  .tasks li .io { display: block; font-size: 22px; color: var(--muted); margin-top: 4px; }
+  .qs li { margin-bottom: 18px; font-size: 30px; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; }
+  .legend span { font-size: 21px; padding: 4px 12px; border-radius: 6px; border: 2px solid; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <h1>Tarmoqlanuvchi algoritmlar va shartlar</h1>
+  <p class="sub">Algoritm tanlov qilishni o‘rganadi</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2>Bugun nimani o‘rganamiz?</h2>
+  <ol>
+    <li>Shart nima ekanini bilamiz.</li>
+    <li>Taqqoslash operatorlarini ishlatamiz: <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code> <code>==</code> <code>!=</code></li>
+    <li>Flowgorithmda <b>If</b> blokini qo‘llaymiz.</li>
+    <li><b>and</b>, <b>or</b>, <b>not</b> bilan murakkab shart tuzamiz.</li>
+  </ol>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2>Hayotda har kuni tanlov qilamiz</h2>
+  <div class="cards">
+    <div class="card"><div class="ic">☔</div>
+      <p><b>Agar</b> yomg‘ir yog‘sa → soyabon ol.</p><p><b>Aks holda</b> → soyabonsiz chiq.</p></div>
+    <div class="card"><div class="ic">🚦</div>
+      <p><b>Agar</b> chiroq yashil bo‘lsa → yo‘lni kes.</p><p><b>Aks holda</b> → kut.</p></div>
+    <div class="card"><div class="ic">🔋</div>
+      <p><b>Agar</b> zaryad 20% dan kam bo‘lsa → telefonni zaryadla.</p></div>
+  </div>
+  <p class="note">«Agar» dan keyingi savol — <b>shart</b>. Javobga qarab bitta yo‘l tanlanadi.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2>Chiziqli va tarmoqlanuvchi algoritm</h2>
+  <div class="cols" style="flex:1; min-height:0">
+    <div style="display:flex; flex-direction:column; min-height:0">
+      <p><b>Chiziqli:</b> barcha qadamlar har doim, ketma-ket bajariladi.</p>
+      <div class="fc fcbox" data-fc="lin"></div>
+    </div>
+    <div style="display:flex; flex-direction:column; min-height:0">
+      <p><b>Tarmoqlanuvchi:</b> shartga qarab ikki yo‘ldan <b>bittasi</b> bajariladi.</p>
+      <div class="fc fcbox" data-fc="br"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2>Shart nima?</h2>
+  <p class="def"><b>Shart</b> — javobi faqat <span class="T">True</span> (ha) yoki <span class="F">False</span> (yo‘q) bo‘ladigan savol.</p>
+  <table class="t">
+    <tr><th>Shart</th><th>Qiymat</th><th>Javob</th></tr>
+    <tr><td><code>yosh &gt;= 14</code></td><td>yosh = 15</td><td class="T">True</td></tr>
+    <tr><td><code>ball &lt; 60</code></td><td>ball = 75</td><td class="F">False</td></tr>
+    <tr><td><code>kun == "Juma"</code></td><td>kun = "Juma"</td><td class="T">True</td></tr>
+  </table>
+  <p class="note">Shartning javobi — <b>Boolean</b> qiymat. Bu turni 18-mavzuda o‘rgangansiz.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2>Taqqoslash operatorlari</h2>
+  <table class="t">
+    <tr><th>Operator</th><th>Ma’nosi</th><th>Misol</th><th>Javob</th></tr>
+    <tr><td><code>&gt;</code></td><td>katta</td><td><code>9 &gt; 4</code></td><td class="T">True</td></tr>
+    <tr><td><code>&lt;</code></td><td>kichik</td><td><code>9 &lt; 4</code></td><td class="F">False</td></tr>
+    <tr><td><code>&gt;=</code></td><td>katta yoki teng</td><td><code>5 &gt;= 5</code></td><td class="T">True</td></tr>
+    <tr><td><code>&lt;=</code></td><td>kichik yoki teng</td><td><code>6 &lt;= 3</code></td><td class="F">False</td></tr>
+    <tr><td><code>==</code></td><td>teng</td><td><code>7 == 7</code></td><td class="T">True</td></tr>
+    <tr><td><code>!=</code></td><td>teng emas</td><td><code>7 != 7</code></td><td class="F">False</td></tr>
+  </table>
+  <p class="note">Assign blokidagi <code>=</code> qiymat beradi. Shartda tenglikni <code>==</code> bilan tekshiramiz.</p>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2>Mashq: True yoki False?</h2>
+  <p class="lead">Berilgan: <code>x = 12</code>, <code>ism = "Ali"</code></p>
+  <div class="cols">
+    <ol>
+      <li><code>7 &gt; 10</code></li>
+      <li><code>15 &gt;= 15</code></li>
+      <li><code>x &lt; 12</code></li>
+    </ol>
+    <ol start="4">
+      <li><code>x != 10</code></li>
+      <li><code>x * 2 == 24</code></li>
+      <li><code>ism == "Vali"</code></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2>Flowgorithmda If bloki</h2>
+  <div class="ex">
+    <div class="txt">
+      <ul>
+        <li>Romb (olmos) shaklida.</li>
+        <li>Ichiga <b>shart</b> yoziladi.</li>
+        <li><span class="T">True</span> — o‘ng tomon.</li>
+        <li><span class="F">False</span> — chap tomon.</li>
+        <li>Ikki yo‘l pastda yana birlashadi.</li>
+      </ul>
+      <div class="legend">
+        <span style="background:#e5f5ec;border-color:#1f8a4c">Input</span>
+        <span style="background:#efe7fb;border-color:#7a4fc1">Output</span>
+        <span style="background:#eef1f4;border-color:#5b6776">Assign</span>
+        <span style="background:#fff6d6;border-color:#b8901a">Declare</span>
+        <span style="background:#fdf2e3;border-color:#e08a1e">If</span>
+      </div>
+    </div>
+    <div class="fc" data-fc="generic"></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2>1-misol: Son musbatmi?</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Son kiritiladi. Son 0 dan katta bo‘lsa — «Musbat», aks holda — «Musbat emas».</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>5</td><td>Musbat</td></tr>
+        <tr><td>-3</td><td>Musbat emas</td></tr>
+        <tr><td>0</td><td>Musbat emas</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="musbat"></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2>2-misol: Juft yoki toq?</h2>
+  <div class="ex">
+    <div class="txt">
+      <p><code>%</code> — bo‘lishdagi <b>qoldiq</b>:<br><code>8 % 2 = 0</code> &nbsp; <code>7 % 2 = 1</code></p>
+      <p>Juft sonni 2 ga bo‘lsak, qoldiq 0 bo‘ladi.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>8</td><td>Juft</td></tr>
+        <tr><td>13</td><td>Toq</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="juft"></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2>3-misol: Imtihondan o‘tdimi?</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>O‘tish uchun kamida <b>60 ball</b> kerak.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>85</td><td>O‘tdingiz!</td></tr>
+        <tr><td><b>60</b></td><td>O‘tdingiz!</td></tr>
+        <tr><td>59</td><td>Qayta topshiring</td></tr>
+      </table>
+      <p style="margin-top:14px">60 ball ham o‘tadi, shuning uchun <code>&gt;=</code> ishlatamiz.</p>
+    </div>
+    <div class="fc" data-fc="imtihon"></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2>4-misol: Ikki sondan kattasi</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Ikki son kiritiladi. Kattasini chiqaring.</p>
+      <table class="t">
+        <tr><th>a</th><th>b</th><th>Chiqish</th></tr>
+        <tr><td>3</td><td>8</td><td>8</td></tr>
+        <tr><td>10</td><td>2</td><td>10</td></tr>
+        <tr><td>5</td><td>5</td><td>5</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="katta"></div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2>5-misol: Do‘kon chegirmasi</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Xarid 100 000 so‘m va undan ko‘p bo‘lsa — 10% chegirma.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>150000</td><td>To‘lov: 135000</td></tr>
+        <tr><td>80000</td><td>To‘lov: 80000</td></tr>
+      </table>
+      <p style="margin-top:14px"><b>Qisqa If:</b> False tomoni bo‘sh. Shart bajarilmasa, hech narsa o‘zgarmaydi.</p>
+    </div>
+    <div class="fc" data-fc="chegirma"></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2>Ichma-ich If: musbat, manfiy yoki nol?</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Javob <b>uchta</b>. Bitta If faqat ikki yo‘l beradi.</p>
+      <p>Yechim: False tomoniga <b>yana bitta If</b> qo‘yamiz.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>7</td><td>Musbat</td></tr>
+        <tr><td>-2</td><td>Manfiy</td></tr>
+        <tr><td>0</td><td>Nol</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="mmn"></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2>6-misol: Ballga qarab baho</h2>
+  <div class="ex wide">
+    <div class="txt">
+      <table class="t">
+        <tr><th>Ball</th><th>Baho</th></tr>
+        <tr><td>86–100</td><td>5 (a’lo)</td></tr>
+        <tr><td>71–85</td><td>4 (yaxshi)</td></tr>
+        <tr><td>56–70</td><td>3 (qoniqarli)</td></tr>
+        <tr><td>0–55</td><td>2 (qoniqarsiz)</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="baho"></div>
+  </div>
+  <p class="note">Nega <code>ball &lt;= 85</code> ni tekshirmaymiz? Chunki False yo‘liga faqat 86 dan kichik ball keladi.</p>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2>Murakkab shartlar: and, or, not</h2>
+  <table class="t">
+    <tr><th>Operator</th><th>Qachon True?</th><th>Hayotiy misol</th></tr>
+    <tr><td><code>and</code> (va)</td><td>Ikkala shart ham True bo‘lsa</td><td>Pulim bor <b>va</b> do‘kon ochiq → non olaman</td></tr>
+    <tr><td><code>or</code> (yoki)</td><td>Kamida bittasi True bo‘lsa</td><td>Shanba <b>yoki</b> yakshanba → dam olish kuni</td></tr>
+    <tr><td><code>not</code> (emas)</td><td>Javobni teskarisiga aylantiradi</td><td>Yomg‘ir yog‘<b>may</b>apti → sayrga chiqaman</td></tr>
+  </table>
+  <p class="note">Flowgorithmda <code>and</code> o‘rniga <code>&amp;&amp;</code>, <code>or</code> o‘rniga <code>||</code>, <code>not</code> o‘rniga <code>!</code> ham yozish mumkin.</p>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <h2>and va or jadvali</h2>
+  <table class="t" style="text-align:center">
+    <tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th></tr>
+    <tr><td class="T">True</td><td class="T">True</td><td class="T">True</td><td class="T">True</td></tr>
+    <tr><td class="T">True</td><td class="F">False</td><td class="F">False</td><td class="T">True</td></tr>
+    <tr><td class="F">False</td><td class="T">True</td><td class="F">False</td><td class="T">True</td></tr>
+    <tr><td class="F">False</td><td class="F">False</td><td class="F">False</td><td class="F">False</td></tr>
+  </table>
+  <p class="note"><b>and</b> — qattiqqo‘l: bitta False bo‘lsa, javob False. <b>or</b> — yumshoq: bitta True yetadi.</p>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <h2>7-misol (and): Sport to‘garagi</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>To‘garakka 12 yoshdan 16 yoshgacha bolalar qabul qilinadi.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>14</td><td>Qabul qilindingiz</td></tr>
+        <tr><td>12</td><td>Qabul qilindingiz</td></tr>
+        <tr><td>17</td><td>Yoshingiz to‘g‘ri kelmaydi</td></tr>
+        <tr><td>10</td><td>Yoshingiz to‘g‘ri kelmaydi</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="sport"></div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <h2>8-misol (or): Dam olish kunimi?</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Hafta kuni kiritiladi. Shanba yoki yakshanba bo‘lsa — dam olish kuni.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>Shanba</td><td>Dam olish kuni</td></tr>
+        <tr><td>Seshanba</td><td>Ish kuni</td></tr>
+      </table>
+      <p style="margin-top:14px">Matn qo‘shtirnoq ichida yoziladi: <code>"Shanba"</code></p>
+    </div>
+    <div class="fc" data-fc="dam"></div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <h2>9-misol (not): Ball to‘g‘rimi?</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Ball 0 dan 100 gacha bo‘lishi kerak. Boshqa son — xato.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>50</td><td>Ball qabul qilindi</td></tr>
+        <tr><td>120</td><td>Xato</td></tr>
+        <tr><td>-5</td><td>Xato</td></tr>
+      </table>
+      <p style="margin-top:14px; font-size:23px">Xuddi shu shart: <code>ball &lt; 0 or ball &gt; 100</code></p>
+    </div>
+    <div class="fc" data-fc="notb"></div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <table class="t">
+    <tr><th>Xato</th><th>Nima bo‘ladi?</th><th>To‘g‘ri</th></tr>
+    <tr><td><code>ball &gt; 60</code></td><td>60 ball «o‘tmadi» bo‘ladi</td><td><code>ball &gt;= 60</code></td></tr>
+    <tr><td><code>kun == Shanba</code></td><td>Qo‘shtirnoq yo‘q — xato</td><td><code>kun == "Shanba"</code></td></tr>
+    <tr><td><code>yosh &lt; 12 and yosh &gt; 16</code></td><td>Hech qachon True bo‘lmaydi</td><td><code>yosh &lt; 12 or yosh &gt; 16</code></td></tr>
+    <tr><td>True va False almashgan</td><td>Javoblar teskari chiqadi</td><td>Shartni o‘qing: «True bo‘lsa — nima?»</td></tr>
+  </table>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <h2>Algoritmni qanday tekshiramiz?</h2>
+  <p class="lead">Chegaradagi sonlarni albatta sinab ko‘ring. Shart: <code>ball &gt;= 60</code></p>
+  <table class="t" style="width:70%">
+    <tr><th>Kirish</th><th>Kutilgan javob</th></tr>
+    <tr><td>59</td><td>Qayta topshiring</td></tr>
+    <tr><td><b>60</b></td><td>O‘tdingiz!</td></tr>
+    <tr><td>61</td><td>O‘tdingiz!</td></tr>
+  </table>
+  <p class="note">Qoida: har bir yo‘l (True va False) kamida bir marta ishlashi kerak.</p>
+</section>
+
+<!-- 23 -->
+<section class="slide divider">
+  <h1>Amaliy mashg‘ulot</h1>
+  <p class="sub">Flowgorithmda tuzing → ishga tushiring → har bir yo‘lni test qiling</p>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <h2><span class="tag easy">Oson</span> Topshiriqlar 1–3</h2>
+  <ol class="tasks">
+    <li><b class="n">1.</b> Son kiritiladi. U 3 ga bo‘linadimi?
+      <span class="io">9 → Bo‘linadi &nbsp;·&nbsp; 10 → Bo‘linmaydi</span></li>
+    <li><b class="n">2.</b> Ikki son kiritiladi. Kichigini chiqaring.
+      <span class="io">4 va 9 → 4 &nbsp;·&nbsp; 7 va 2 → 2</span></li>
+    <li><b class="n">3.</b> Kinoteatr: 12 yoshdan kichiklarga chipta 15 000 so‘m, qolganlarga 25 000 so‘m. Narxni <b>Assign</b> bilan hisoblang.
+      <span class="io">8 → Chipta narxi: 15000 so‘m &nbsp;·&nbsp; 12 → Chipta narxi: 25000 so‘m</span></li>
+  </ol>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <h2><span class="tag mid">O‘rta</span> Topshiriqlar 4–6</h2>
+  <ol class="tasks">
+    <li><b class="n">4.</b> Havo harorati: 0 dan past — «Muzlash», 0–20 — «Salqin», 20 dan yuqori — «Issiq».
+      <span class="io">-5 → Muzlash &nbsp;·&nbsp; 20 → Salqin &nbsp;·&nbsp; 28 → Issiq</span></li>
+    <li><b class="n">5.</b> Svetofor: «qizil» → «To‘xtang», «sariq» → «Tayyorlaning», «yashil» → «Yuring», boshqa so‘z → «Noto‘g‘ri rang».
+      <span class="io">sariq → Tayyorlaning &nbsp;·&nbsp; ko‘k → Noto‘g‘ri rang</span></li>
+    <li><b class="n">6.</b> Son 1 dan 100 gacha oraliqdami? <b>and</b> ishlating.
+      <span class="io">50 → Oraliqda &nbsp;·&nbsp; 100 → Oraliqda &nbsp;·&nbsp; 101 → Oraliqda emas</span></li>
+  </ol>
+</section>
+
+<!-- 26 -->
+<section class="slide">
+  <h2><span class="tag hard">Qiyin</span> Topshiriqlar 7–8</h2>
+  <ol class="tasks">
+    <li><b class="n">7.</b> Uchta son kiritiladi. Eng kattasini chiqaring.
+      <span class="io">3, 9, 5 → 9 &nbsp;·&nbsp; 7, 7, 2 → 7</span></li>
+    <li><b class="n">8.</b> Yil kiritiladi. Kabisa yilmi?<br>
+      Qoida: yil 4 ga bo‘linsa va 100 ga bo‘linmasa — kabisa. 400 ga bo‘linsa ham — kabisa.
+      <span class="io">2024 → Kabisa &nbsp;·&nbsp; 2026 → Oddiy &nbsp;·&nbsp; 1900 → Oddiy &nbsp;·&nbsp; 2000 → Kabisa</span></li>
+  </ol>
+  <p class="note">Maslahat: avval qoidani daftarga yozing, keyin Flowgorithmda tuzing.</p>
+</section>
+
+<!-- 27 -->
+<section class="slide">
+  <h2>Tekshiruv savollari</h2>
+  <ol class="qs">
+    <li>Shart nima? Uning javobi qanday bo‘ladi?</li>
+    <li>If blokida True yo‘li qaysi tomonda?</li>
+    <li><code>10 &gt;= 10</code> — True yoki False?</li>
+    <li><code>and</code> va <code>or</code> ning farqi nima?</li>
+    <li><code>yosh &lt; 12 and yosh &gt; 16</code> sharti nega ishlamaydi?</li>
+  </ol>
+</section>
+
+<!-- 28 -->
+<section class="slide">
+  <h2>Keyingi mavzu: Sikllar</h2>
+  <p class="lead">Bir ishni ko‘p marta takrorlash: <b>For</b> va <b>While</b>.</p>
+  <p>Masalan: 1 dan 100 gacha sonlarni chiqarish. 100 ta Output blokisiz!</p>
+</section>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  lin: [I('a'), A('b = a * 2'), O('b')],
+  br: [I('a'), IF('a > 0', [O('"Musbat"')], [O('"Musbat emas"')])],
+  generic: [IF('shart', [A('True bo‘lsa — shu')], [A('False bo‘lsa — shu')])],
+  musbat: [S, D('Integer son'), I('son'), IF('son > 0', [O('"Musbat"')], [O('"Musbat emas"')]), E],
+  juft: [S, D('Integer son'), I('son'), IF('son % 2 == 0', [O('"Juft"')], [O('"Toq"')]), E],
+  imtihon: [S, D('Integer ball'), I('ball'), IF('ball >= 60', [O('"O‘tdingiz!"')], [O('"Qayta topshiring"')]), E],
+  katta: [S, D('Integer a, b'), I('a'), I('b'), IF('a > b', [O('a')], [O('b')]), E],
+  chegirma: [S, D('Real summa'), I('summa'), IF('summa >= 100000', [A('summa = summa - summa * 10 / 100')], []), O('"To‘lov: " & summa'), E],
+  mmn: [S, D('Integer son'), I('son'), IF('son > 0', [O('"Musbat"')], [IF('son < 0', [O('"Manfiy"')], [O('"Nol"')])]), E],
+  baho: [S, D('Integer ball'), I('ball'),
+    IF('ball >= 86', [O('"5 (a’lo)"')], [IF('ball >= 71', [O('"4 (yaxshi)"')], [IF('ball >= 56', [O('"3 (qoniqarli)"')], [O('"2 (qoniqarsiz)"')])])]), E],
+  sport: [S, D('Integer yosh'), I('yosh'), IF('yosh >= 12 and yosh <= 16', [O('"Qabul qilindingiz"')], [O('"Yoshingiz to‘g‘ri kelmaydi"')]), E],
+  dam: [S, D('String kun'), I('kun'), IF('kun == "Shanba" or kun == "Yakshanba"', [O('"Dam olish kuni"')], [O('"Ish kuni"')]), E],
+  notb: [S, D('Integer ball'), I('ball'), IF('not (ball >= 0 and ball <= 100)', [O('"Xato"')], [O('"Ball qabul qilindi"')]), E]
+};
+renderFlowcharts(1.5);
+// Preview helper: #s15 shows only slide 15 (ignored when printing without a hash)
+if (/^#s\d+$/.test(location.hash)) {
+  const k = +location.hash.slice(2);
+  document.querySelectorAll('.slide').forEach((s, i) => { if (i + 1 !== k) s.style.display = 'none'; });
+}
+</script>
+</body>
+</html>
