@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>F2 masalalar — yechimlar</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: #1f2a37; font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.45; }
+  h1 { font-size: 18pt; color: #1d6fb8; margin-bottom: 4mm; padding-bottom: 2mm; border-bottom: 2px solid #1d6fb8; }
+  h3 { font-size: 12pt; color: #1d6fb8; margin-bottom: 1.5mm; }
+  p { margin-bottom: 2mm; }
+  ul { padding-left: 6mm; margin-bottom: 2mm; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81; background: #e6f0fa;
+    padding: 0 1.5mm; border-radius: 3px; font-size: 10pt; }
+  .intro { background: #e6f0fa; border-left: 4px solid #1d6fb8; padding: 3mm 4mm; margin-bottom: 5mm; }
+  .hint { color: #5b6776; font-size: 10pt; }
+  .sol { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 5mm; align-items: center; border: 1px solid #d7dee6;
+    border-radius: 8px; padding: 3.5mm 4mm; margin-bottom: 4mm; break-inside: avoid; }
+  .sol.wide { grid-template-columns: 1fr; }
+  .fc { height: 70mm; display: flex; align-items: center; justify-content: center; }
+  .fc.l { height: 95mm; }
+  .fc.xl { height: 120mm; }
+  table { border-collapse: collapse; margin: 1mm 0 2mm; font-size: 10pt; }
+  th, td { border: 1px solid #d7dee6; padding: 1.2mm 2.5mm; text-align: left; }
+  th { background: #e6f0fa; color: #1d6fb8; }
+</style>
+</head>
+<body>
+
+<h1>F2 masalalar to‘plami — yechimlar</h1>
+
+<div class="intro">
+<p><b>Qanday foydalanish kerak:</b> avval masalani o‘zingiz yeching. Keyin yechimingizni shu yerdagi blok-sxema bilan solishtiring.</p>
+<ul>
+  <li>Romb (If) — shart. <b>True</b> yo‘li o‘ngda, <b>False</b> yo‘li chapda.</li>
+  <li>Jadvalda — sinab ko‘rish uchun qiymatlar. Ularni o‘z dasturingizga kiritib, javob bir xil chiqishini tekshiring.</li>
+  <li>Boshqa to‘g‘ri yechimlar ham bo‘lishi mumkin. Asosiysi — barcha qiymatlarda to‘g‘ri javob chiqsin.</li>
+</ul>
+</div>
+
+<div class="sol">
+  <div><h3>F2-5. Sonning moduli</h3>
+    <p>Son musbat bo‘lsa, o‘zgarmaydi. Aks holda uni <code>-1</code> ga ko‘paytiramiz va manfiy son musbatga aylanadi.
+    True yo‘lida hech narsa yo‘q — bu ham mumkin.</p>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>12</td><td>12</td></tr><tr><td>-7</td><td>7</td></tr><tr><td>0</td><td>0</td></tr></table></div>
+  <div class="fc" data-fc="f2_5"></div>
+</div>
+
+<div class="sol">
+  <div><h3>F2-6. Kechikish uchun jarima</h3>
+    <p>Kechikkan kunlar 0 dan ko‘p bo‘lsa, jarima = kunlar × 1000 so‘m. Kechikish bo‘lmasa, «Rahmat!» chiqadi.
+    <code>&amp;</code> belgisi matn va sonni birlashtiradi.</p>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>3</td><td>Jarima: 3000</td></tr><tr><td>0</td><td>Rahmat!</td></tr></table></div>
+  <div class="fc" data-fc="f2_6"></div>
+</div>
+
+<div class="sol">
+  <div><h3>F2-7. Ikki son farqi</h3>
+    <p>Har doim kattasidan kichigini ayiramiz, shuning uchun farq hech qachon manfiy bo‘lmaydi.</p>
+    <table><tr><th>r1, r2</th><th>Chiqish</th></tr><tr><td>8, 3</td><td>5</td></tr><tr><td>2, 9</td><td>7</td></tr><tr><td>4, 4</td><td>0</td></tr></table></div>
+  <div class="fc" data-fc="f2_7"></div>
+</div>
+
+<div class="sol">
+  <div><h3>F2-8. Yetkazib berish narxi</h3>
+    <p>Buyurtma 100 000 so‘mdan ko‘p bo‘lsa, yetkazib berish bepul. Aks holda summaga 15 000 so‘m qo‘shiladi.</p>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>120000</td><td>120000</td></tr><tr><td>80000</td><td>95000</td></tr><tr><td>100000</td><td>115000</td></tr></table>
+    <p class="hint">100 000 — chegara: <code>&gt;</code> «katta» degani, «teng» emas.</p></div>
+  <div class="fc" data-fc="f2_8"></div>
+</div>
+
+<div class="sol">
+  <div><h3>F2-9. Hafta kuni</h3>
+    <p>1–5 — ish kunlari, 6–7 — dam olish kunlari. Boshqa son kiritilsa, bunday kun yo‘q.
+    Ikkinchi If birinchisining False yo‘li ichida turibdi.</p>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>3</td><td>Ish kuni</td></tr><tr><td>7</td><td>Dam olish kuni</td></tr><tr><td>9</td><td>Bunday kun yo'q</td></tr></table></div>
+  <div class="fc l" data-fc="f2_9"></div>
+</div>
+
+<div class="sol">
+  <div><h3>F2-10. Ikki xonali sonmi?</h3>
+    <p>Ikki xonali sonlar 10 dan 99 gacha. Ikkala shart ham bajarilishi kerak, shuning uchun <code>and</code>.</p>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>45</td><td>Ikki xonali</td></tr><tr><td>7</td><td>Ikki xonali emas</td></tr><tr><td>100</td><td>Ikki xonali emas</td></tr></table></div>
+  <div class="fc" data-fc="f2_10"></div>
+</div>
+
+<div class="sol wide">
+  <div><h3>F2-11. Oy raqami bo‘yicha fasl</h3>
+    <p>Qish uchun oylar ketma-ket emas (12, 1, 2), shuning uchun <code>or</code> ishlatilgan. Qolgan fasllar — oraliq, shuning uchun <code>and</code>.
+    Uchta shart ham False bo‘lsa — kuz.</p>
+    <table><tr><th>Kirish</th><th>1</th><th>4</th><th>7</th><th>10</th></tr><tr><th>Chiqish</th><td>Qish</td><td>Bahor</td><td>Yoz</td><td>Kuz</td></tr></table></div>
+  <div class="fc xl" data-fc="f2_11"></div>
+</div>
+
+<div class="sol">
+  <div><h3>F2-12. Internet tarifi</h3>
+    <p>10 GB gacha — 50 000 so‘m. Har bir ortiqcha GB uchun yana 5 000 so‘m. Ortiqcha GB soni: <code>gb - 10</code>.</p>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>8</td><td>50000</td></tr><tr><td>10</td><td>50000</td></tr><tr><td>13</td><td>65000</td></tr></table></div>
+  <div class="fc" data-fc="f2_12"></div>
+</div>
+
+<div class="sol">
+  <div><h3>F2-13. Uyqu soati</h3>
+    <p>8 soatdan kam — kam. 8 dan 10 gacha — yetarli. Undan ko‘p — ko‘p.</p>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>6</td><td>Kam uxladingiz</td></tr><tr><td>8</td><td>Yetarli</td></tr><tr><td>10</td><td>Yetarli</td></tr><tr><td>11</td><td>Ko'p uxladingiz</td></tr></table></div>
+  <div class="fc l" data-fc="f2_13"></div>
+</div>
+
+<div class="sol">
+  <div><h3>F2-14. O‘sish tartibi</h3>
+    <p>Uchta son o‘sish tartibida bo‘lishi uchun r1 &lt; r2 <b>va</b> r2 &lt; r3 bo‘lishi kerak.</p>
+    <table><tr><th>r1, r2, r3</th><th>Chiqish</th></tr><tr><td>1, 4, 9</td><td>O'sish tartibida</td></tr><tr><td>5, 2, 8</td><td>Tartibsiz</td></tr><tr><td>3, 3, 5</td><td>Tartibsiz</td></tr></table>
+    <p class="hint">3, 3, 5 — teng sonlar «o‘sish» emas, chunki 3 &lt; 3 — False.</p></div>
+  <div class="fc" data-fc="f2_14"></div>
+</div>
+
+<div class="sol">
+  <div><h3>F2-15. Elektr energiyasi to‘lovi</h3>
+    <p>Birinchi 100 kVt·soat — 600 so‘mdan. 100 dan ortig‘i — 900 so‘mdan.
+    Ko‘p ishlatilsa, ikki qismni alohida hisoblab qo‘shamiz.</p>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>80</td><td>48000</td></tr><tr><td>100</td><td>60000</td></tr><tr><td>150</td><td>105000</td></tr></table>
+    <p class="hint">150: 100 × 600 + 50 × 900 = 60 000 + 45 000 = 105 000.</p></div>
+  <div class="fc" data-fc="f2_15"></div>
+</div>
+
+<div class="sol wide">
+  <div><h3>F2-17. Nuqta qaysi chorakda?</h3>
+    <p>x va y ishoralariga qarab chorakni aniqlaymiz. Har bir shartda ikkita shart <code>and</code> bilan bog‘langan.
+    Birinchi uchtasi False bo‘lsa, qolgani — 4-chorak.</p>
+    <table><tr><th>x, y</th><th>3, 5</th><th>-2, 4</th><th>-1, -6</th><th>4, -3</th></tr><tr><th>Chiqish</th><td>1-chorak</td><td>2-chorak</td><td>3-chorak</td><td>4-chorak</td></tr></table></div>
+  <div class="fc xl" data-fc="f2_17"></div>
+</div>
+
+<div class="sol">
+  <div><h3>F2-18. Qaysi son 10 ga yaqinroq?</h3>
+    <p>Har bir sonning 10 dan uzoqligini topamiz. <code>Abs()</code> — sonning modulini beradi (manfiy bo‘lsa, musbatga aylantiradi).
+    Uzoqligi kichik son — yaqinroq.</p>
+    <table><tr><th>son1, son2</th><th>Chiqish</th></tr><tr><td>7, 14</td><td>7</td></tr><tr><td>20, 11</td><td>11</td></tr><tr><td>12, 8</td><td>Teng uzoqlikda</td></tr></table></div>
+  <div class="fc l" data-fc="f2_18"></div>
+</div>
+
+<div class="sol">
+  <div><h3>F2-19. Ikki xonali sonning raqamlari</h3>
+    <p><code>son % 10</code> — oxirgi raqam (birlar). <code>son / 10</code> — birinchi raqam (o‘nlar).
+    Keyin ikkala raqamni solishtiramiz.</p>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>33</td><td>Raqamlar teng</td></tr><tr><td>52</td><td>Raqamlar har xil</td></tr></table></div>
+  <div class="fc" data-fc="f2_19"></div>
+</div>
+
+<div class="sol">
+  <div><h3>F2-20. Uch xonali palindrom</h3>
+    <p>Uch xonali son palindrom bo‘lishi uchun birinchi va oxirgi raqami teng bo‘lishi kerak.
+    <code>son % 10</code> — oxirgi raqam, <code>son / 100</code> — birinchi raqam.</p>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>121</td><td>Palindrom</td></tr><tr><td>123</td><td>Palindrom emas</td></tr></table></div>
+  <div class="fc" data-fc="f2_20"></div>
+</div>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  f2_5: [{"t": "start"}, {"t": "decl", "x": "Integer son"}, {"t": "in", "x": "son"}, {"t": "if", "x": "son > 0", "y": [], "n": [{"t": "set", "x": "son = son * -1"}]}, {"t": "out", "x": "son"}, {"t": "end"}],
+  f2_6: [{"t": "start"}, {"t": "decl", "x": "Integer kunlar"}, {"t": "decl", "x": "Integer jarima"}, {"t": "in", "x": "kunlar"}, {"t": "if", "x": "kunlar > 0", "y": [{"t": "set", "x": "jarima = kunlar * 1000"}, {"t": "out", "x": "\"Jarima: \" & jarima"}], "n": [{"t": "out", "x": "\"Rahmat!\""}]}, {"t": "end"}],
+  f2_7: [{"t": "start"}, {"t": "decl", "x": "Integer r1, r2, farqi"}, {"t": "in", "x": "r1"}, {"t": "in", "x": "r2"}, {"t": "if", "x": "r1 > r2", "y": [{"t": "set", "x": "farqi = r1 - r2"}], "n": [{"t": "set", "x": "farqi = r2 - r1"}]}, {"t": "out", "x": "farqi"}, {"t": "end"}],
+  f2_8: [{"t": "start"}, {"t": "decl", "x": "Integer buyurtma, summa"}, {"t": "in", "x": "buyurtma"}, {"t": "if", "x": "buyurtma > 100000", "y": [{"t": "set", "x": "summa = buyurtma"}], "n": [{"t": "set", "x": "summa = buyurtma + 15000"}]}, {"t": "out", "x": "summa"}, {"t": "end"}],
+  f2_9: [{"t": "start"}, {"t": "decl", "x": "Integer kun"}, {"t": "in", "x": "kun"}, {"t": "if", "x": "kun >= 1 and kun <= 5", "y": [{"t": "out", "x": "\"Ish kuni\""}], "n": [{"t": "if", "x": "kun >= 6 and kun <= 7", "y": [{"t": "out", "x": "\"Dam olish kuni\""}], "n": [{"t": "out", "x": "\"Bunday kun yo'q\""}]}]}, {"t": "end"}],
+  f2_10: [{"t": "start"}, {"t": "decl", "x": "Integer son"}, {"t": "in", "x": "son"}, {"t": "if", "x": "son >= 10 and son <= 99", "y": [{"t": "out", "x": "\"Ikki xonali\""}], "n": [{"t": "out", "x": "\"Ikki xonali emas\""}]}, {"t": "end"}],
+  f2_11: [{"t": "start"}, {"t": "decl", "x": "Integer fasl"}, {"t": "in", "x": "fasl"}, {"t": "if", "x": "fasl == 12 or fasl == 1 or fasl == 2", "y": [{"t": "out", "x": "\"Qish\""}], "n": [{"t": "if", "x": "fasl >= 3 and fasl <= 5", "y": [{"t": "out", "x": "\"Bahor\""}], "n": [{"t": "if", "x": "fasl >=6 and fasl <= 8", "y": [{"t": "out", "x": "\"Yoz\""}], "n": [{"t": "out", "x": "\"Kuz\""}]}]}]}, {"t": "end"}],
+  f2_12: [{"t": "start"}, {"t": "decl", "x": "Integer gb, narx"}, {"t": "in", "x": "gb"}, {"t": "if", "x": "gb > 10", "y": [{"t": "set", "x": "narx = 50000 + 5000 * (gb - 10)"}], "n": [{"t": "set", "x": "narx = 50000"}]}, {"t": "out", "x": "narx"}, {"t": "end"}],
+  f2_13: [{"t": "start"}, {"t": "decl", "x": "Integer soat"}, {"t": "in", "x": "soat"}, {"t": "if", "x": "soat < 8", "y": [{"t": "out", "x": "\"Kam uxladingiz\""}], "n": [{"t": "if", "x": "soat >= 8 and soat <= 10", "y": [{"t": "out", "x": "\"Yetarli\""}], "n": [{"t": "out", "x": "\"Ko'p uxladingiz\""}]}]}, {"t": "end"}],
+  f2_14: [{"t": "start"}, {"t": "decl", "x": "Integer r1, r2, r3"}, {"t": "in", "x": "r1"}, {"t": "in", "x": "r2"}, {"t": "in", "x": "r3"}, {"t": "if", "x": "r1 < r2 and r2 < r3", "y": [{"t": "out", "x": "\"O'sish tartibida\""}], "n": [{"t": "out", "x": "\"Tartibsiz\""}]}, {"t": "end"}],
+  f2_15: [{"t": "start"}, {"t": "decl", "x": "Integer kvt, narx"}, {"t": "in", "x": "kvt"}, {"t": "if", "x": "kvt <= 100", "y": [{"t": "set", "x": "narx = kvt*600"}], "n": [{"t": "set", "x": "narx = 100*600 + (kvt - 100)*900"}]}, {"t": "out", "x": "narx"}, {"t": "end"}],
+  f2_17: [{"t": "start"}, {"t": "decl", "x": "Integer x, y"}, {"t": "in", "x": "x"}, {"t": "in", "x": "y"}, {"t": "if", "x": "x >= 0 and y >= 0", "y": [{"t": "out", "x": "\"1-chorak\""}], "n": [{"t": "if", "x": "x < 0 and y >= 0", "y": [{"t": "out", "x": "\"2-chorak\""}], "n": [{"t": "if", "x": "x < 0 and y < 0", "y": [{"t": "out", "x": "\"3-chorak\""}], "n": [{"t": "out", "x": "\"4-chorak\""}]}]}]}, {"t": "end"}],
+  f2_18: [{"t": "start"}, {"t": "decl", "x": "Integer son1, son2, farq1, farq2"}, {"t": "in", "x": "son1"}, {"t": "in", "x": "son2"}, {"t": "set", "x": "farq1 = Abs(10 - son1)"}, {"t": "set", "x": "farq2 = Abs(10 - son2)"}, {"t": "if", "x": "farq1 == farq2", "y": [{"t": "out", "x": "\"Teng uzoqlikda\""}], "n": [{"t": "if", "x": "farq1 < farq2", "y": [{"t": "out", "x": "son1"}], "n": [{"t": "out", "x": "son2"}]}]}, {"t": "end"}],
+  f2_19: [{"t": "start"}, {"t": "decl", "x": "Integer son, raqam1, raqam2"}, {"t": "in", "x": "son"}, {"t": "set", "x": "raqam2 = son % 10"}, {"t": "set", "x": "raqam1 = son / 10"}, {"t": "if", "x": "raqam1 != raqam2", "y": [{"t": "out", "x": "\"Raqamlar har xil\""}], "n": [{"t": "out", "x": "\"Raqamlar teng\""}]}, {"t": "end"}],
+  f2_20: [{"t": "start"}, {"t": "decl", "x": "Integer son, r1, r3"}, {"t": "in", "x": "son"}, {"t": "set", "x": "r3 = son % 10"}, {"t": "set", "x": "r1 = son / 100"}, {"t": "if", "x": "r1 == r3", "y": [{"t": "out", "x": "\"Palindrom\""}], "n": [{"t": "out", "x": "\"Palindrom emas\""}]}, {"t": "end"}],
+};
+renderFlowcharts(1.1);
+</script>
+</body>
+</html>

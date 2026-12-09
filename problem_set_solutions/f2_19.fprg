@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="f2_19"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-07 02:22:15 "/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDI6MTk6NTAgIjsyNzA5"/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDI6MjI6MTUgIjsxOzI4MTI="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="son, raqam1, raqam2" type="Integer" array="False" size=""/>
+            <input variable="son"/>
+            <assign variable="raqam2" expression="son % 10"/>
+            <assign variable="raqam1" expression="son / 10"/>
+            <if expression="raqam1 != raqam2">
+                <then>
+                    <output expression="&quot;Raqamlar har xil&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Raqamlar teng&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

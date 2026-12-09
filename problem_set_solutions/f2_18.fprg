@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="f2_18"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-07 02:16:25 "/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDI6MTE6MTggIjsyNzA1"/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDI6MTY6MjUgIjsxOzI4MTY="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="son1, son2, farq1, farq2" type="Integer" array="False" size=""/>
+            <input variable="son1"/>
+            <input variable="son2"/>
+            <assign variable="farq1" expression="Abs(10 - son1)"/>
+            <assign variable="farq2" expression="Abs(10 - son2)"/>
+            <if expression="farq1 == farq2">
+                <then>
+                    <output expression="&quot;Teng uzoqlikda&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="farq1 &lt; farq2">
+                        <then>
+                            <output expression="son1" newline="True"/>
+                        </then>
+                        <else>
+                            <output expression="son2" newline="True"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

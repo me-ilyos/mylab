@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="f2_9"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-07 01:33:58 "/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6MzA6NTMgIjsyNzA0"/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6MzM6NTggIjsxOzI4MjA="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="kun" type="Integer" array="False" size=""/>
+            <input variable="kun"/>
+            <if expression="kun &gt;= 1 and kun &lt;= 5">
+                <then>
+                    <output expression="&quot;Ish kuni&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="kun &gt;= 6 and kun &lt;= 7">
+                        <then>
+                            <output expression="&quot;Dam olish kuni&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <output expression="&quot;Bunday kun yo'q&quot;" newline="True"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

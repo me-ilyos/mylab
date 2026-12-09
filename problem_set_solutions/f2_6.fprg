@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="f2_6"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-07 01:22:09 "/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6MTg6MDUgIjsyNzA3"/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6MjI6MDkgIjsyOzI4MTU="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="kunlar" type="Integer" array="False" size=""/>
+            <declare name="jarima" type="Integer" array="False" size=""/>
+            <input variable="kunlar"/>
+            <if expression="kunlar &gt; 0">
+                <then>
+                    <assign variable="jarima" expression="kunlar * 1000"/>
+                    <output expression="&quot;Jarima: &quot; &amp; jarima" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Rahmat!&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

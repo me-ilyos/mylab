@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="f2_16"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-07 02:10:20 "/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDI6MDY6MzQgIjsyNzA3"/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDI6MTA6MjAgIjsyOzI4MDY="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="x, y" type="Integer" array="False" size=""/>
+            <input variable="x"/>
+            <input variable="y"/>
+            <if expression="x &gt;= 0 and y &gt;= 0">
+                <then>
+                    <output expression="&quot;1-chorak&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="x &lt; 0 and y &gt;= 0">
+                        <then>
+                            <output expression="&quot;2-chorak&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="x &lt; 0 and y &lt; 0">
+                                <then>
+                                    <output expression="&quot;3-chorak&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;4-chorak&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

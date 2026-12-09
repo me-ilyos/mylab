@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="f2"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-07 01:56:32 "/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6NTM6NDYgIjsyNzEx"/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6NTY6MzIgIjsyOzI4MTg="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="r1, r2, r3" type="Integer" array="False" size=""/>
+            <input variable="r1"/>
+            <input variable="r2"/>
+            <input variable="r3"/>
+            <if expression="r1 &lt; r2 and r2 &lt; r3">
+                <then>
+                    <output expression="&quot;O'sish tartibida&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Tartibsiz&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

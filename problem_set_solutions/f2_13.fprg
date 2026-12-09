@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="f2_13"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-07 01:52:33 "/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6NDc6NTQgIjsyNzEz"/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6NTI6MzMgIjsxOzI4MTQ="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="soat" type="Integer" array="False" size=""/>
+            <input variable="soat"/>
+            <if expression="soat &lt; 8">
+                <then>
+                    <output expression="&quot;Kam uxladingiz&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="soat &gt;= 8 and soat &lt;= 10">
+                        <then>
+                            <output expression="&quot;Yetarli&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <output expression="&quot;Ko'p uxladingiz&quot;" newline="True"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

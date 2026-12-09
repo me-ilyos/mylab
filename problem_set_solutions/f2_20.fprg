@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="f2_20"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-07 02:25:45 "/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDI6MjM6MDQgIjsyNzAz"/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDI6MjU6NDUgIjsxOzI4MTg="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="son, r1, r3" type="Integer" array="False" size=""/>
+            <input variable="son"/>
+            <assign variable="r3" expression="son % 10"/>
+            <assign variable="r1" expression="son / 100"/>
+            <if expression="r1 == r3">
+                <then>
+                    <output expression="&quot;Palindrom&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Palindrom emas&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

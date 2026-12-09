@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="f2_8"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-07 01:29:55 "/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6Mjc6MzUgIjsyNzEw"/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6Mjk6NTUgIjsyOzI4MjM="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="buyurtma, summa" type="Integer" array="False" size=""/>
+            <input variable="buyurtma"/>
+            <if expression="buyurtma &gt; 100000">
+                <then>
+                    <assign variable="summa" expression="buyurtma"/>
+                </then>
+                <else>
+                    <assign variable="summa" expression="buyurtma + 15000"/>
+                </else>
+            </if>
+            <output expression="summa" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

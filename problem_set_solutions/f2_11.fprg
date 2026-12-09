@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="f2_10"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-07 01:42:12 "/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6MzQ6NTMgIjsyNzA4"/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6NDI6MTIgIjszOzI4MTI="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="fasl" type="Integer" array="False" size=""/>
+            <input variable="fasl"/>
+            <if expression="fasl == 12 or fasl == 1 or fasl == 2">
+                <then>
+                    <output expression="&quot;Qish&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="fasl &gt;= 3 and fasl &lt;= 5">
+                        <then>
+                            <output expression="&quot;Bahor&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="fasl &gt;=6 and fasl &lt;= 8">
+                                <then>
+                                    <output expression="&quot;Yoz&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;Kuz&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

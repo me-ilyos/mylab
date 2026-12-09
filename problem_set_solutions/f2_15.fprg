@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="f2_15"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-07 02:00:34 "/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDE6NTY6NTEgIjsyNzEw"/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLUxPOUFWUEw7MjAyNi0xMi0wNzsiMDI6MDA6MzQgIjsxOzI4MDk="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="kvt, narx" type="Integer" array="False" size=""/>
+            <input variable="kvt"/>
+            <if expression="kvt &lt;= 100">
+                <then>
+                    <assign variable="narx" expression="kvt*600"/>
+                </then>
+                <else>
+                    <assign variable="narx" expression="100*600 + (kvt - 100)*900"/>
+                </else>
+            </if>
+            <output expression="narx" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
