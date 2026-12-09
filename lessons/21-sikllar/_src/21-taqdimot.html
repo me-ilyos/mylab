@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Takrorlanuvchi algoritmlar: While</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --ink: #1f2a37; --muted: #5b6776; --accent: #1d6fb8; --accent-soft: #e6f0fa;
+    --good: #1f8a4c; --good-soft: #e5f5ec; --bad: #c0392b; --bad-soft: #fbe9e7;
+    --warm: #e08a1e; --warm-soft: #fdf2e3; --line: #d7dee6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; }
+  .slide { width: 1280px; height: 720px; padding: 56px 80px 52px; position: relative; overflow: hidden;
+    break-after: page; display: flex; flex-direction: column; }
+  .slide:last-child { break-after: auto; }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--accent); }
+  h1 { font-size: 66px; line-height: 1.1; font-weight: 700; }
+  h2 { font-size: 44px; font-weight: 700; margin-bottom: 26px; color: var(--accent); }
+  p, li { font-size: 29px; line-height: 1.42; }
+  ul, ol { padding-left: 40px; }
+  li { margin-bottom: 12px; }
+  code, .c { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81;
+    background: var(--accent-soft); padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
+  .lead { font-size: 32px; margin-bottom: 22px; }
+  .note { margin-top: auto; font-size: 26px; color: var(--muted); border-left: 6px solid var(--line); padding-left: 20px; }
+  .note b { color: var(--ink); }
+  .tag { display: inline-block; font-size: 20px; font-weight: 700; padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 14px; text-transform: uppercase; }
+  .tag.easy { background: var(--good-soft); color: var(--good); }
+  .tag.mid { background: var(--warm-soft); color: var(--warm); }
+  .tag.hard { background: var(--bad-soft); color: var(--bad); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .box { border-radius: 18px; padding: 24px 30px; }
+  .box.blue { background: var(--accent-soft); } .box.warm { background: var(--warm-soft); }
+  .box.good { background: var(--good-soft); } .box.bad { background: var(--bad-soft); }
+  .box p { font-size: 27px; }
+
+  .title { justify-content: center; background: var(--accent-soft); }
+  .title h1 { font-size: 72px; max-width: 1050px; }
+  .title .sub { font-size: 34px; color: var(--muted); margin-top: 26px; }
+  .divider { justify-content: center; background: var(--warm-soft); }
+  .divider::before { background: var(--warm); }
+  .divider h1 { color: var(--ink); }
+  .divider .sub { font-size: 32px; color: var(--muted); margin-top: 22px; }
+
+  .def { font-size: 40px; line-height: 1.3; font-weight: 600; border-left: 10px solid var(--accent);
+    padding-left: 30px; margin: 4px 0 30px; }
+  .def b { color: var(--accent); }
+
+  table.t { border-collapse: collapse; width: 100%; }
+  table.t th, table.t td { border: 2px solid var(--line); padding: 10px 18px; font-size: 26px; text-align: left; }
+  table.t th { background: var(--accent-soft); color: var(--accent); }
+  .T { color: var(--good); font-weight: 700; }
+  .F { color: var(--bad); font-weight: 700; }
+  tr.stop td { background: var(--bad-soft); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: var(--accent-soft); border-radius: 18px; padding: 26px 24px; }
+  .card .ic { font-size: 56px; line-height: 1; margin-bottom: 14px; }
+  .card p { font-size: 25px; line-height: 1.4; }
+
+  /* example slide: text left, flowchart right */
+  .ex { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 36px; flex: 1; min-height: 0; }
+  .ex .txt p { font-size: 26px; margin-bottom: 14px; }
+  .ex .txt li { font-size: 27px; }
+  .ex .txt table.t th, .ex .txt table.t td { font-size: 23px; padding: 7px 14px; }
+  .fc { height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .fcbox { flex: 1; min-height: 0; }
+
+  .tasks { list-style: none; padding: 0; }
+  .tasks li { border: 2px solid var(--line); border-radius: 14px; padding: 14px 22px; margin-bottom: 14px; font-size: 26px; }
+  .tasks li b.n { color: var(--accent); margin-right: 8px; }
+  .tasks li .io { display: block; font-size: 22px; color: var(--muted); margin-top: 4px; }
+  .qs li { margin-bottom: 18px; font-size: 30px; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; }
+  .legend span { font-size: 21px; padding: 4px 12px; border-radius: 6px; border: 2px solid; }
+  .parts li { margin-bottom: 18px; }
+  .parts .k { display: block; font-size: 22px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <h1>Takrorlanuvchi algoritmlar: While sikli</h1>
+  <p class="sub">Bir ishni ko‘p marta bajarish, bitta blok bilan</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2>Bugun nimani o‘rganamiz?</h2>
+  <ol>
+    <li>Sikl nima ekanini bilamiz.</li>
+    <li>Flowgorithmda <b>While</b> blokini qo‘llaymiz.</li>
+    <li>Siklning uch qismini o‘rganamiz: boshlanish, shart, o‘zgarish.</li>
+    <li>Siklni jadvalda qadamma-qadam kuzatamiz.</li>
+    <li><b>Hisoblagich</b> va <b>yig‘uvchi</b> bilan masala yechamiz.</li>
+    <li>Cheksiz sikldan qochishni o‘rganamiz.</li>
+  </ol>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2>Muammo: 1 dan 5 gacha sonlar</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Vazifa: 1, 2, 3, 4, 5 sonlarini chiqaring.</p>
+      <p><b>5 ta Output</b> qo‘yamiz. Oson!</p>
+      <p>1 dan <b>100</b> gacha bo‘lsa-chi? 100 ta Output kerak.</p>
+      <p>1 dan <b>N</b> gacha bo‘lsa-chi? N ni foydalanuvchi kiritadi. Nechta blok qo‘yamiz? <b>Bilmaymiz!</b></p>
+    </div>
+    <div class="fc" data-fc="besh"></div>
+  </div>
+  <p class="note">Bir xil ish ko‘p marta takrorlansa, bizga <b>sikl</b> kerak.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2>Hayotda ham ishni takrorlaymiz</h2>
+  <div class="cards">
+    <div class="card"><div class="ic">🪜</div>
+      <p>Qavatingizga <b>yetmagan ekan</b> → yana bitta zina chiq.</p></div>
+    <div class="card"><div class="ic">🍞</div>
+      <p>Patnisda xamir <b>bor ekan</b> → bittasini tandirga yop.</p></div>
+    <div class="card"><div class="ic">🍵</div>
+      <p>Piyola <b>to‘lmagan ekan</b> → choy quyishda davom et.</p></div>
+  </div>
+  <p class="note">«ekan» dan oldingi savol — <b>shart</b>. True bo‘lsa, ish takrorlanadi. False bo‘lsa, to‘xtaymiz.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2>Sikl nima?</h2>
+  <p class="def"><b>Sikl</b> — shart <span class="T">True</span> ekan, qayta-qayta bajariladigan qadamlar.</p>
+  <table class="t">
+    <tr><th>Algoritm turi</th><th>Qadamlar qanday bajariladi?</th></tr>
+    <tr><td>Chiziqli</td><td>Hammasi bir martadan, ketma-ket</td></tr>
+    <tr><td>Tarmoqlanuvchi</td><td>Shartga qarab ikki yo‘ldan bittasi</td></tr>
+    <tr><td><b>Takrorlanuvchi</b></td><td>Shart True ekan, qayta-qayta</td></tr>
+  </table>
+  <p class="note">Siklning har bir takrorlanishi — <b>aylanish</b> deyiladi.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2>Flowgorithmda While bloki</h2>
+  <div class="ex">
+    <div class="txt">
+      <ul>
+        <li>Olti burchak shaklida.</li>
+        <li>Ichiga <b>shart</b> yoziladi.</li>
+        <li><span class="T">True</span> — pastga, sikl ichiga.</li>
+        <li>Ichki qadamlar tugagach, strelka yana <b>shartga qaytadi</b>.</li>
+        <li><span class="F">False</span> — sikldan chiqish.</li>
+      </ul>
+      <div class="legend">
+        <span style="background:#eef1f4;border-color:#5b6776">Assign</span>
+        <span style="background:#fdf2e3;border-color:#e08a1e">If</span>
+        <span style="background:#fce8f0;border-color:#c2417a">While</span>
+      </div>
+    </div>
+    <div class="fc" data-fc="generic"></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2>If va While: farqi nimada?</h2>
+  <div class="cols" style="flex:1; min-height:0">
+    <div style="display:flex; flex-direction:column; min-height:0">
+      <p><b>If:</b> shart <b>bir marta</b> tekshiriladi.</p>
+      <div class="fc fcbox" data-fc="ifone"></div>
+    </div>
+    <div style="display:flex; flex-direction:column; min-height:0">
+      <p><b>While:</b> shart <b>har aylanishda</b> qayta tekshiriladi.</p>
+      <div class="fc fcbox" data-fc="whmany"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2>Siklning uch qismi</h2>
+  <div class="ex">
+    <div class="txt">
+      <ol class="parts">
+        <li><b>Boshlanish:</b> <code>i = 1</code>
+          <span class="k">Hisoblagich qaysi sondan boshlanadi?</span></li>
+        <li><b>Shart:</b> <code>i &lt;= 5</code>
+          <span class="k">Sikl qachongacha davom etadi?</span></li>
+        <li><b>O‘zgarish:</b> <code>i = i + 1</code>
+          <span class="k">Har aylanishda hisoblagich 1 ga oshadi.</span></li>
+      </ol>
+      <p><b>Hisoblagich</b> — aylanishlarni sanaydigan o‘zgaruvchi. Odatda <code>i</code> deb nomlanadi.</p>
+    </div>
+    <div class="fc" data-fc="uch"></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2>1-misol: 1 dan 5 gacha, While bilan</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Endi 5 ta Output emas, <b>bitta</b> Output yetadi.</p>
+      <p>100 gacha kerak bo‘lsa-chi? Faqat shartni o‘zgartiramiz: <code>i &lt;= 100</code></p>
+      <table class="t">
+        <tr><th>Chiqish</th></tr>
+        <tr><td>1 2 3 4 5</td></tr>
+      </table>
+    </div>
+    <div class="fc" data-fc="besh2"></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2>Siklni qadamma-qadam kuzatamiz</h2>
+  <table class="t" style="width:80%">
+    <tr><th>Aylanish</th><th>i</th><th>i &lt;= 5 ?</th><th>Output</th></tr>
+    <tr><td>1</td><td>1</td><td class="T">True</td><td>1</td></tr>
+    <tr><td>2</td><td>2</td><td class="T">True</td><td>2</td></tr>
+    <tr><td>3</td><td>3</td><td class="T">True</td><td>3</td></tr>
+    <tr><td>4</td><td>4</td><td class="T">True</td><td>4</td></tr>
+    <tr><td>5</td><td>5</td><td class="T">True</td><td>5</td></tr>
+    <tr class="stop"><td>—</td><td>6</td><td class="F">False</td><td>Sikl tugadi</td></tr>
+  </table>
+  <p class="note">Shart <b>6 marta</b> tekshirildi, lekin sikl <b>5 marta</b> aylandi. Oxirgi tekshiruv — chiqish uchun.</p>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2>2-misol: 1 dan N gacha</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>N ni foydalanuvchi kiritadi. Endi shartda son emas, <code>n</code> turadi.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>3</td><td>1 2 3</td></tr>
+        <tr><td>7</td><td>1 2 3 4 5 6 7</td></tr>
+        <tr><td>0</td><td>(hech narsa)</td></tr>
+      </table>
+      <p style="margin-top:14px">N = 0 bo‘lsa, shart darhol False. Sikl bir marta ham aylanmaydi.</p>
+    </div>
+    <div class="fc" data-fc="ngacha"></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2>Cheksiz sikl</h2>
+  <div class="ex">
+    <div class="txt">
+      <p><code>i = i + 1</code> ni unutdik. Nima bo‘ladi?</p>
+      <table class="t">
+        <tr><th>i</th><th>i &lt;= 5 ?</th><th>Output</th></tr>
+        <tr><td>1</td><td class="T">True</td><td>1</td></tr>
+        <tr><td>1</td><td class="T">True</td><td>1</td></tr>
+        <tr><td>1</td><td class="T">True</td><td>1</td></tr>
+        <tr><td>…</td><td class="T">True</td><td>… to‘xtamaydi!</td></tr>
+      </table>
+      <p style="margin-top:14px"><code>i</code> o‘zgarmaydi, shart doim True. To‘xtatish uchun Flowgorithmda <b>Stop</b> tugmasini bosing.</p>
+    </div>
+    <div class="fc" data-fc="cheksiz"></div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2>3-misol: Teskari sanoq</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Raketa uchishidan oldin: 5, 4, 3, 2, 1, keyin «Start!».</p>
+      <p>Hisoblagich <b>kamayishi</b> ham mumkin: <code>i = i - 1</code></p>
+      <table class="t">
+        <tr><th>Chiqish</th></tr>
+        <tr><td>5 4 3 2 1 Start!</td></tr>
+      </table>
+      <p style="margin-top:14px">«Start!» sikldan <b>keyin</b> turadi, shuning uchun bir marta chiqadi.</p>
+    </div>
+    <div class="fc" data-fc="raketa"></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2>Yig‘uvchi: sonlarni qo‘shib boramiz</h2>
+  <p class="def"><b>Yig‘uvchi</b> — har aylanishda unga yangi son qo‘shiladigan o‘zgaruvchi.</p>
+  <div class="cols">
+    <div class="box blue">
+      <p>🪙 Sandiqcha: har kuni unga pul solasiz.</p>
+      <p><code>sandiq = sandiq + pul</code></p>
+    </div>
+    <div class="box warm">
+      <p><b>Qoida:</b> yig‘uvchi sikldan <b>oldin</b> 0 ga teng qilinadi.</p>
+      <p><code>summa = 0</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2>4-misol: 1 dan N gacha yig‘indi</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>N kiritiladi. 1 + 2 + … + N ni toping.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>4</td><td>Yig‘indi: 10</td></tr>
+        <tr><td>10</td><td>Yig‘indi: 55</td></tr>
+      </table>
+      <p style="margin-top:14px">Natija sikldan <b>keyin</b> chiqariladi. Aks holda har aylanishda chiqadi.</p>
+    </div>
+    <div class="fc" data-fc="yigindi"></div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2>Yig‘indini kuzatamiz (N = 4)</h2>
+  <table class="t" style="width:85%">
+    <tr><th>Aylanish</th><th>i</th><th>summa = summa + i</th><th>summa</th></tr>
+    <tr><td>boshida</td><td>1</td><td>—</td><td>0</td></tr>
+    <tr><td>1</td><td>1</td><td>0 + 1</td><td>1</td></tr>
+    <tr><td>2</td><td>2</td><td>1 + 2</td><td>3</td></tr>
+    <tr><td>3</td><td>3</td><td>3 + 3</td><td>6</td></tr>
+    <tr><td>4</td><td>4</td><td>6 + 4</td><td>10</td></tr>
+    <tr class="stop"><td>—</td><td>5</td><td><code>5 &lt;= 4</code> → <span class="F">False</span></td><td><b>10</b></td></tr>
+  </table>
+  <p class="note">Jadval tuzish — xatoni topishning eng yaxshi usuli.</p>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <h2>5-misol: Do‘kon kassasi</h2>
+  <div class="ex">
+    <div class="txt">
+      <p>Kassir narxlarni kiritadi. <b>0</b> kiritilsa, hisob tugaydi va jami chiqadi.</p>
+      <table class="t">
+        <tr><th>Kirish</th><th>Chiqish</th></tr>
+        <tr><td>5000, 12000, 3000, 0</td><td>Jami: 20000</td></tr>
+        <tr><td>0</td><td>Jami: 0</td></tr>
+      </table>
+      <p style="margin-top:14px">Bu yerda hisoblagich yo‘q. Necha marta aylanishini <b>foydalanuvchi</b> hal qiladi.</p>
+    </div>
+    <div class="fc" data-fc="kassa"></div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <table class="t">
+    <tr><th>Xato</th><th>Nima bo‘ladi?</th><th>To‘g‘ri</th></tr>
+    <tr><td><code>i = i + 1</code> yo‘q</td><td>Cheksiz sikl</td><td>Sikl ichiga qo‘shing</td></tr>
+    <tr><td><code>i &lt; 5</code></td><td>5 chiqmaydi</td><td><code>i &lt;= 5</code></td></tr>
+    <tr><td><code>i = 0</code> dan boshlash</td><td>0 ham chiqadi</td><td><code>i = 1</code></td></tr>
+    <tr><td><code>summa = 0</code> sikl ichida</td><td>Har aylanishda 0 bo‘lib qoladi</td><td>Sikldan oldin yozing</td></tr>
+    <tr><td>Natija Output sikl ichida</td><td>Har aylanishda chiqadi</td><td>Sikldan keyin yozing</td></tr>
+  </table>
+</section>
+
+<!-- 19 -->
+<section class="slide divider">
+  <h1>Amaliy mashg‘ulot</h1>
+  <p class="sub">Flowgorithmda tuzing → ishga tushiring → jadval bilan tekshiring</p>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <h2><span class="tag easy">Oson</span> Topshiriqlar 1–3</h2>
+  <ol class="tasks">
+    <li><b class="n">1.</b> Ismingiz kiritiladi. Uni 5 marta chiqaring.
+      <span class="io">Ali → Ali Ali Ali Ali Ali</span></li>
+    <li><b class="n">2.</b> N kiritiladi. 1 dan N gacha <b>juft</b> sonlarni chiqaring. Maslahat: <code>i = 2</code> dan boshlang.
+      <span class="io">10 → 2 4 6 8 10 &nbsp;·&nbsp; 7 → 2 4 6</span></li>
+    <li><b class="n">3.</b> Son kiritiladi. Uning karra jadvalini chiqaring (1 dan 10 gacha).
+      <span class="io">7 → 7 x 1 = 7, &nbsp;7 x 2 = 14, &nbsp;…, &nbsp;7 x 10 = 70</span></li>
+  </ol>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <h2><span class="tag mid">O‘rta</span> Topshiriqlar 4–6</h2>
+  <ol class="tasks">
+    <li><b class="n">4.</b> N kiritiladi. 1 × 2 × … × N ko‘paytmani toping. Ko‘paytma qaysi sondan boshlanishi kerak?
+      <span class="io">4 → 24 &nbsp;·&nbsp; 5 → 120</span></li>
+    <li><b class="n">5.</b> N kiritiladi. 1 dan N gacha nechta son 3 ga bo‘linadi? (hisoblagich + If)
+      <span class="io">10 → 3 &nbsp;·&nbsp; 20 → 6</span></li>
+    <li><b class="n">6.</b> Avval baholar soni, keyin baholar kiritiladi. O‘rtacha bahoni chiqaring.
+      <span class="io">3 ta baho: 5, 4, 3 → 4 &nbsp;·&nbsp; 2 ta baho: 5, 4 → 4.5</span></li>
+  </ol>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <h2><span class="tag hard">Qiyin</span> Topshiriqlar 7–8</h2>
+  <ol class="tasks">
+    <li><b class="n">7.</b> To‘g‘ri parol — <code>"1234"</code>. To‘g‘ri parol kiritilmaguncha «Noto‘g‘ri» deb qayta so‘rang. Oxirida «Xush kelibsiz!».
+      <span class="io">1111 → Noto‘g‘ri &nbsp;·&nbsp; 0000 → Noto‘g‘ri &nbsp;·&nbsp; 1234 → Xush kelibsiz!</span></li>
+    <li><b class="n">8.</b> Aziz har oy bir xil pul yig‘adi. Velosiped 1 000 000 so‘m turadi. Necha oyda pul yetadi?
+      <span class="io">150000 → 7 oy &nbsp;·&nbsp; 200000 → 5 oy &nbsp;·&nbsp; 300000 → 4 oy</span></li>
+  </ol>
+  <p class="note">Maslahat: avval siklning uch qismini daftarga yozing, keyin Flowgorithmda tuzing.</p>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+  <h2>Tekshiruv savollari</h2>
+  <ol class="qs">
+    <li>Sikl nima? Hayotdan bitta misol keltiring.</li>
+    <li>If va While ning farqi nima?</li>
+    <li>Siklning uch qismini ayting.</li>
+    <li><code>i = i + 1</code> ni unutsak nima bo‘ladi?</li>
+    <li>Nega <code>summa = 0</code> sikldan <b>oldin</b> yoziladi?</li>
+  </ol>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <h2>Keyingi dars: For sikli</h2>
+  <p class="lead">Siklning uch qismi — <b>bitta blokda</b>.</p>
+  <p>1 dan N gacha sonlarni yanada qisqa yozamiz.</p>
+</section>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  besh: [S, O('1'), O('2'), O('3'), O('4'), O('5'), E],
+  generic: [WH('shart', [A('takrorlanadigan qadamlar')]), A('sikldan keyingi qadam')],
+  ifone: [IF('shart', [A('bir marta')], [])],
+  whmany: [WH('shart', [A('qayta-qayta')])],
+  uch: [A('i = 1'), WH('i <= 5', [O('i'), A('i = i + 1')])],
+  besh2: [S, D('Integer i'), A('i = 1'), WH('i <= 5', [O('i'), A('i = i + 1')]), E],
+  ngacha: [S, D('Integer n, i'), I('n'), A('i = 1'), WH('i <= n', [O('i'), A('i = i + 1')]), E],
+  cheksiz: [S, D('Integer i'), A('i = 1'), WH('i <= 5', [O('i')]), E],
+  raketa: [S, D('Integer i'), A('i = 5'), WH('i >= 1', [O('i'), A('i = i - 1')]), O('"Start!"'), E],
+  yigindi: [S, D('Integer n, i, summa'), I('n'), A('summa = 0'), A('i = 1'),
+    WH('i <= n', [A('summa = summa + i'), A('i = i + 1')]), O('"Yig‘indi: " & summa'), E],
+  kassa: [S, D('Integer narx, jami'), A('jami = 0'), I('narx'),
+    WH('narx != 0', [A('jami = jami + narx'), I('narx')]), O('"Jami: " & jami'), E]
+};
+renderFlowcharts(1.5);
+// Preview helper: #s15 shows only slide 15 (ignored when printing without a hash)
+if (/^#s\d+$/.test(location.hash)) {
+  const k = +location.hash.slice(2);
+  document.querySelectorAll('.slide').forEach((s, i) => { if (i + 1 !== k) s.style.display = 'none'; });
+}
+</script>
+</body>
+</html>

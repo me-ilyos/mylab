@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Takrorlanuvchi algoritmlar — javoblar</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: #1f2a37; font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.45; }
+  h1 { font-size: 18pt; color: #1d6fb8; margin-bottom: 5mm; padding-bottom: 2mm; border-bottom: 2px solid #1d6fb8; }
+  h2 { font-size: 13pt; color: #1d6fb8; margin: 6mm 0 2.5mm; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin-bottom: 1.5mm; }
+  p { margin-bottom: 2mm; }
+  ol { padding-left: 7mm; margin-bottom: 2mm; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81; background: #e6f0fa;
+    padding: 0 1.5mm; border-radius: 3px; font-size: 10pt; }
+  .ans { background: #e5f5ec; border-left: 4px solid #1f8a4c; padding: 2.5mm 4mm; margin: 1.5mm 0 3mm; break-inside: avoid; }
+  .hint { color: #5b6776; font-size: 10pt; }
+  .sol { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 5mm; align-items: center; border: 1px solid #d7dee6;
+    border-radius: 8px; padding: 3.5mm 4mm; margin-bottom: 4mm; break-inside: avoid; }
+  .fc { height: 70mm; display: flex; align-items: center; justify-content: center; }
+  .fc.l { height: 95mm; }
+  table { border-collapse: collapse; margin: 1mm 0 2mm; font-size: 10pt; }
+  th, td { border: 1px solid #d7dee6; padding: 1.2mm 2.5mm; text-align: left; }
+  th { background: #e6f0fa; color: #1d6fb8; }
+</style>
+</head>
+<body>
+
+<h1>21-mavzu. Javoblar (o‘qituvchi uchun)</h1>
+
+<h2>Tekshiruv savollari</h2>
+<div class="ans">
+1. Sikl — shart True ekan, qayta-qayta bajariladigan qadamlar. Misol: qavatga yetmagan ekan — zina chiqamiz.<br>
+2. If shartni bir marta tekshiradi. While shartni har aylanishda qayta tekshiradi.<br>
+3. Boshlanish (<code>i = 1</code>), shart (<code>i &lt;= 5</code>), o‘zgarish (<code>i = i + 1</code>).<br>
+4. <code>i</code> o‘zgarmaydi, shart doim True bo‘ladi — cheksiz sikl.<br>
+5. Sikl ichida yozilsa, yig‘indi har aylanishda 0 bo‘lib qoladi va oxirgi son chiqadi xolos.
+</div>
+
+<h2>Amaliy topshiriqlar (namuna yechimlar)</h2>
+<p class="hint">Boshqa to‘g‘ri yechimlar ham qabul qilinadi. Masalan, hisoblagichni boshqa nom bilan atash yoki boshqa qadam bilan yurish mumkin.
+Asosiysi — barcha test qiymatlarida to‘g‘ri javob chiqsin va sikl to‘xtasin.</p>
+
+<div class="sol">
+  <div><h3>1. Ismni 5 marta chiqarish</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>Ali</td><td>Ali (5 marta, har biri yangi qatorda)</td></tr></table></div>
+  <div class="fc" data-fc="t1"></div>
+</div>
+
+<div class="sol">
+  <div><h3>2. 1 dan N gacha juft sonlar</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>10</td><td>2 4 6 8 10</td></tr><tr><td>7</td><td>2 4 6</td></tr><tr><td>1</td><td>(hech narsa)</td></tr></table>
+    <p class="hint">Boshqa yechim: <code>i = 1</code> dan 1 qadam bilan yurib, sikl ichida <code>If i % 2 == 0</code> bilan tekshirish.</p></div>
+  <div class="fc" data-fc="t2"></div>
+</div>
+
+<div class="sol">
+  <div><h3>3. Karra jadvali</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>7</td><td>7 x 1 = 7<br>7 x 2 = 14<br>…<br>7 x 10 = 70</td></tr></table>
+    <p class="hint">Matn va sonlar <code>&amp;</code> bilan birlashtiriladi.</p></div>
+  <div class="fc" data-fc="t3"></div>
+</div>
+
+<div class="sol">
+  <div><h3>4. 1 dan N gacha ko‘paytma</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>4</td><td>24</td></tr><tr><td>5</td><td>120</td></tr><tr><td>1</td><td>1</td></tr></table>
+    <p class="hint">Ko‘paytma <b>1</b> dan boshlanadi. 0 dan boshlansa, javob doim 0 bo‘ladi.</p></div>
+  <div class="fc l" data-fc="t4"></div>
+</div>
+
+<div class="sol">
+  <div><h3>5. 3 ga bo‘linadigan sonlar soni</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>10</td><td>3 (3, 6, 9)</td></tr><tr><td>20</td><td>6</td></tr><tr><td>2</td><td>0</td></tr></table>
+    <p class="hint">Boshqa yechim: <code>i = 3</code> dan boshlab, <code>i = i + 3</code> qadam bilan sanash (If kerak emas).</p></div>
+  <div class="fc l" data-fc="t5"></div>
+</div>
+
+<div class="sol">
+  <div><h3>6. O‘rtacha baho</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>3 ta: 5, 4, 3</td><td>4</td></tr><tr><td>2 ta: 5, 4</td><td>4.5</td></tr></table>
+    <p class="hint"><code>summa</code> va <code>ortacha</code> <b>Real</b> bo‘lishi kerak, aks holda 4.5 o‘rniga 4 chiqishi mumkin.
+    Bo‘lish sikldan <b>keyin</b> bajariladi.</p></div>
+  <div class="fc l" data-fc="t6"></div>
+</div>
+
+<div class="sol">
+  <div><h3>7. Parolni tekshirish</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>1111</td><td>Noto‘g‘ri</td></tr><tr><td>0000</td><td>Noto‘g‘ri</td></tr><tr><td>1234</td><td>Xush kelibsiz!</td></tr></table>
+    <p class="hint">Parol <b>String</b> turida. Birinchi parol sikldan oldin, keyingilari sikl ichida so‘raladi.
+    Birinchi urinishda «1234» kiritilsa, sikl bir marta ham aylanmaydi.</p></div>
+  <div class="fc" data-fc="t7"></div>
+</div>
+
+<div class="sol">
+  <div><h3>8. Velosipedga jamg‘arma</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>150000</td><td>7 oy</td></tr><tr><td>200000</td><td>5 oy</td></tr><tr><td>300000</td><td>4 oy</td></tr></table>
+    <p class="hint">200 000 × 5 = 1 000 000 — aynan yetadi, shuning uchun shart <code>jami &lt; 1000000</code> (<code>&lt;=</code> emas).
+    0 kiritilsa — cheksiz sikl; buni o‘quvchilar bilan muhokama qilish mumkin.</p></div>
+  <div class="fc l" data-fc="t8"></div>
+</div>
+
+<h2>Ma’ruza matni — Mustaqil ish</h2>
+
+<h3>1-topshiriq (jadval bilan kuzatish)</h3>
+<div class="ans">
+<table>
+  <tr><th>x</th><th>x &gt; 0 ?</th><th>Output</th></tr>
+  <tr><td>10</td><td>True</td><td>10</td></tr>
+  <tr><td>7</td><td>True</td><td>7</td></tr>
+  <tr><td>4</td><td>True</td><td>4</td></tr>
+  <tr><td>1</td><td>True</td><td>1</td></tr>
+  <tr><td>-2</td><td>False</td><td>sikl tugadi</td></tr>
+</table>
+Chiqish: 10 7 4 1. Sikl <b>4 marta</b> aylanadi (jadvalning 6-qatori bo‘sh qoladi).
+</div>
+
+<h3>2-topshiriq (necha marta aylanadi?)</h3>
+<div class="ans">
+1) 10 marta (1…10) &nbsp; · &nbsp; 2) 10 marta (0…9) &nbsp; · &nbsp; 3) 1 marta (faqat 5) &nbsp; · &nbsp;
+4) 0 marta (10 &lt;= 5 — darhol False) &nbsp; · &nbsp; 5) 5 marta (1, 3, 5, 7, 9)
+</div>
+
+<h3>3-topshiriq (xatoni toping)</h3>
+<div class="ans">N = 3 bo‘lsa, <b>3</b> chiqadi. <code>summa = 0</code> sikl ichida turibdi, shuning uchun har aylanishda yig‘indi 0 bo‘lib qoladi
+va faqat oxirgi son (3) qoladi. Tuzatish: <code>summa = 0</code> ni sikldan <b>oldin</b> yozish. Shunda javob 6 bo‘ladi.</div>
+
+<div class="sol">
+  <div><h3>4-topshiriq (daraxt bo‘yi)</h3>
+    <table><tr><th>yil</th><th>bo‘y (sm)</th></tr><tr><td>1</td><td>50</td></tr><tr><td>2</td><td>80</td></tr><tr><td>3</td><td>110</td></tr>
+      <tr><td>4</td><td>140</td></tr><tr><td>5</td><td>170</td></tr><tr><td>6</td><td>200</td></tr><tr><td>7</td><td>230</td></tr></table>
+    <p class="hint">Javob: <b>7 yil</b>. 6-yili bo‘y aynan 200 sm — bu hali «oshgan» emas, shuning uchun shart <code>boy &lt;= 200</code>.</p></div>
+  <div class="fc l" data-fc="n4"></div>
+</div>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  t1: [S, D('String ism'), D('Integer i'), I('ism'), A('i = 1'), WH('i <= 5', [O('ism'), A('i = i + 1')]), E],
+  t2: [S, D('Integer n, i'), I('n'), A('i = 2'), WH('i <= n', [O('i'), A('i = i + 2')]), E],
+  t3: [S, D('Integer son, i'), I('son'), A('i = 1'), WH('i <= 10', [O('son & " x " & i & " = " & son * i'), A('i = i + 1')]), E],
+  t4: [S, D('Integer n, i, kop'), I('n'), A('kop = 1'), A('i = 1'), WH('i <= n', [A('kop = kop * i'), A('i = i + 1')]), O('kop'), E],
+  t5: [S, D('Integer n, i, soni'), I('n'), A('soni = 0'), A('i = 1'),
+    WH('i <= n', [IF('i % 3 == 0', [A('soni = soni + 1')], []), A('i = i + 1')]), O('soni'), E],
+  t6: [S, D('Integer n, i'), D('Real baho, summa, ortacha'), I('n'), A('summa = 0'), A('i = 1'),
+    WH('i <= n', [I('baho'), A('summa = summa + baho'), A('i = i + 1')]), A('ortacha = summa / n'), O('ortacha'), E],
+  t7: [S, D('String parol'), I('parol'), WH('parol != "1234"', [O('"Noto‘g‘ri"'), I('parol')]), O('"Xush kelibsiz!"'), E],
+  t8: [S, D('Integer oylik, jami, oy'), I('oylik'), A('jami = 0'), A('oy = 0'),
+    WH('jami < 1000000', [A('jami = jami + oylik'), A('oy = oy + 1')]), O('oy & " oy"'), E],
+  n4: [S, D('Integer boy, yil'), A('boy = 50'), A('yil = 1'), WH('boy <= 200', [A('boy = boy + 30'), A('yil = yil + 1')]), O('yil & " yil"'), E]
+};
+renderFlowcharts(1.1);
+</script>
+</body>
+</html>
