@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Takrorlanuvchi algoritmlar: For — ma’ruza</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  :root {
+    --ink: #1f2a37; --muted: #5b6776; --accent: #1d6fb8; --accent-soft: #e6f0fa;
+    --good: #1f8a4c; --good-soft: #e5f5ec; --bad: #c0392b; --bad-soft: #fbe9e7;
+    --warm: #e08a1e; --warm-soft: #fdf2e3; --line: #d7dee6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11.5pt; line-height: 1.5; }
+  h1 { font-size: 21pt; line-height: 1.2; color: var(--accent); margin-bottom: 5mm;
+    padding-bottom: 3mm; border-bottom: 2px solid var(--accent); }
+  h2 { font-size: 15pt; color: var(--accent); margin: 6mm 0 3mm; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 4mm 0 2mm; break-after: avoid; }
+  p { margin-bottom: 2.5mm; }
+  ol, ul { padding-left: 7mm; margin-bottom: 3mm; }
+  li { margin-bottom: 1mm; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81;
+    background: var(--accent-soft); padding: 0 1.5mm; border-radius: 3px; white-space: nowrap; font-size: 10.5pt; }
+  .box { border-radius: 8px; padding: 3.5mm 5mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .def { background: var(--accent-soft); border-left: 5px solid var(--accent); font-size: 12.5pt; }
+  .know { background: var(--warm-soft); border-left: 5px solid var(--warm); }
+  .know .t { font-weight: 700; color: var(--warm); margin-bottom: 1mm; }
+  .sum { background: var(--good-soft); border-left: 5px solid var(--good); }
+  .sum .t { font-weight: 700; color: var(--good); margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; break-inside: avoid; font-size: 10.5pt; }
+  th, td { border: 1px solid var(--line); padding: 1.8mm 3mm; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); color: var(--accent); }
+  .T { color: var(--good); font-weight: 700; } .F { color: var(--bad); font-weight: 700; }
+  .ex { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 6mm; align-items: center;
+    border: 1px solid var(--line); border-radius: 8px; padding: 4mm; margin: 3mm 0 5mm; break-inside: avoid; }
+  .ex .t { font-weight: 700; margin-bottom: 1.5mm; }
+  .ex table { margin-bottom: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; border: 1px solid var(--line); border-radius: 8px;
+    padding: 4mm; margin: 3mm 0 5mm; break-inside: avoid; }
+  .two .t { font-weight: 700; text-align: center; }
+  .fc { height: 82mm; display: flex; align-items: center; justify-content: center; }
+  .fc.s { height: 58mm; }
+  .fc.l { height: 100mm; }
+  .task { break-inside: avoid; margin-bottom: 5mm; }
+  .task .t { font-weight: 700; margin-bottom: 1.5mm; }
+  .lines { border-bottom: 1px solid var(--line); height: 8mm; }
+</style>
+</head>
+<body>
+
+<h1>Takrorlanuvchi algoritmlar: For sikli</h1>
+
+<h2>1. Eslaylik: While siklining uch qismi</h2>
+<p>O‘tgan darsda <b>While</b> siklini o‘rgandik. Hisoblagichli siklda uchta qism bor edi:</p>
+<table>
+  <tr><th>Qism</th><th>Misol</th><th>Qayerda yoziladi?</th></tr>
+  <tr><td>1. Boshlanish</td><td><code>i = 1</code></td><td>Sikldan oldin, Assign blokida</td></tr>
+  <tr><td>2. Shart</td><td><code>i &lt;= 5</code></td><td>While blokida</td></tr>
+  <tr><td>3. O‘zgarish</td><td><code>i = i + 1</code></td><td>Sikl ichida, Assign blokida</td></tr>
+</table>
+<p>Uch qism <b>uch xil joyda</b> turibdi. Bittasini unutish oson: <code>i = i + 1</code> ni unutsak — cheksiz sikl.
+<b>For</b> sikli bu uch qismni <b>bitta blokda</b> yozadi.</p>
+<div class="box def"><b>For sikli</b> — hisoblagich boshlang‘ich qiymatdan oxirgi qiymatgacha o‘zgarib, har bir qiymatda sikl ichi bajariladigan sikl.</div>
+
+<h2>2. Flowgorithmda For bloki</h2>
+<p>For bloki ham olti burchak shaklida. Uni qo‘yganda Flowgorithm quyidagilarni so‘raydi:</p>
+<table>
+  <tr><th>Maydon</th><th>Ma’nosi</th><th>Misol</th></tr>
+  <tr><td><b>Variable</b></td><td>Hisoblagich nomi</td><td><code>i</code></td></tr>
+  <tr><td><b>Start Value</b></td><td>Boshlanish: qaysi sondan</td><td><code>1</code></td></tr>
+  <tr><td><b>End Value</b></td><td>Qaysi songacha (shu son ham kiradi)</td><td><code>5</code></td></tr>
+  <tr><td><b>Direction</b></td><td>Increasing — oshib boradi, Decreasing — kamayib boradi</td><td>Increasing</td></tr>
+  <tr><td><b>Step By</b></td><td>Har aylanishda nechaga o‘zgaradi</td><td><code>1</code></td></tr>
+</table>
+<p>Blok ichida qisqa yoziladi: <code>i = 1 to 5</code>. Bu «i 1 dan 5 gacha» degani.</p>
+<ul>
+  <li><span class="T">Next</span> — pastga, sikl ichiga. Ichki qadamlar tugagach, For hisoblagichni <b>o‘zi</b> oshiradi va yana tekshiradi.</li>
+  <li><span class="F">Done</span> — hisoblagich oxirgi qiymatdan o‘tdi, sikl tugadi.</li>
+</ul>
+<div class="box know">
+  <div class="t">Ikkita muhim qoida</div>
+  <p style="margin:0">1) Hisoblagich <code>i</code> sikldan oldin <b>Declare</b> qilinishi kerak (Integer).<br>
+  2) For ichida <code>i = i + 1</code> <b>yozilmaydi</b>. For hisoblagichni o‘zi o‘zgartiradi.</p>
+</div>
+
+<div class="two">
+  <div><div class="t">While bilan</div><div class="fc" data-fc="wh5"></div></div>
+  <div><div class="t">For bilan</div><div class="fc" data-fc="for5"></div></div>
+</div>
+<p>Ikkala dastur ham <b>1 2 3 4 5</b> chiqaradi. For bilan blok kamroq va xato qilish qiyinroq.</p>
+
+<div class="ex">
+  <div>
+    <div class="t">Namuna 1. 1 dan N gacha sonlar</div>
+    <p>N kiritiladi. 1 dan N gacha sonlarni chiqaring. End Value maydoniga son emas, <code>n</code> yoziladi.</p>
+    <table>
+      <tr><th>Kirish</th><th>Chiqish</th></tr>
+      <tr><td>4</td><td>1 2 3 4</td></tr>
+      <tr><td>1</td><td>1</td></tr>
+      <tr><td>0</td><td>(hech narsa)</td></tr>
+    </table>
+    <p style="margin-top:2mm; font-size:10pt">N = 0 bo‘lsa, 1 dan 0 gacha son yo‘q. Sikl bir marta ham aylanmaydi.</p>
+  </div>
+  <div class="fc" data-fc="ngacha"></div>
+</div>
+
+<div style="break-inside: avoid">
+<h3>For siklini qadamma-qadam kuzatish</h3>
+<p>Namuna 1, N = 4:</p>
+<table style="width:75%">
+  <tr><th>Aylanish</th><th>i</th><th>i oxirgi qiymatdan o‘tdimi?</th><th>Output</th></tr>
+  <tr><td>1</td><td>1</td><td>Yo‘q → <span class="T">Next</span></td><td>1</td></tr>
+  <tr><td>2</td><td>2</td><td>Yo‘q → <span class="T">Next</span></td><td>2</td></tr>
+  <tr><td>3</td><td>3</td><td>Yo‘q → <span class="T">Next</span></td><td>3</td></tr>
+  <tr><td>4</td><td>4</td><td>Yo‘q → <span class="T">Next</span></td><td>4</td></tr>
+  <tr><td>—</td><td>5</td><td>Ha → <span class="F">Done</span></td><td>sikl tugadi</td></tr>
+</table>
+</div>
+
+<h2>3. Qadam va teskari yo‘nalish</h2>
+<p><b>Step By</b> maydoniga 2 yozsak, hisoblagich 2 ga oshadi. <b>Direction</b> da Decreasing tanlasak, hisoblagich kamayadi.</p>
+<table>
+  <tr><th>Blokda</th><th>i qiymatlari</th><th>Necha marta?</th></tr>
+  <tr><td><code>i = 1 to 5</code></td><td>1, 2, 3, 4, 5</td><td>5</td></tr>
+  <tr><td><code>i = 2 to 10 step 2</code></td><td>2, 4, 6, 8, 10</td><td>5</td></tr>
+  <tr><td><code>i = 1 to 10 step 3</code></td><td>1, 4, 7, 10</td><td>4</td></tr>
+  <tr><td><code>i = 5 down to 1</code> (Decreasing)</td><td>5, 4, 3, 2, 1</td><td>5</td></tr>
+</table>
+
+<div class="ex">
+  <div>
+    <div class="t">Namuna 2. Raketa uchishi</div>
+    <p>5 dan 1 gacha teskari sanab, keyin «Start!» chiqaring.</p>
+    <table>
+      <tr><th>Chiqish</th></tr>
+      <tr><td>5 4 3 2 1 Start!</td></tr>
+    </table>
+    <p style="margin-top:2mm; font-size:10pt">Direction — <b>Decreasing</b>. «Start!» sikldan keyin turadi, shuning uchun bir marta chiqadi.</p>
+  </div>
+  <div class="fc s" data-fc="raketa"></div>
+</div>
+
+<h2>4. For va yig‘uvchi</h2>
+<p>Yig‘uvchi For bilan ham xuddi While dagidek ishlaydi: sikldan <b>oldin</b> <code>summa = 0</code>, sikl ichida qo‘shamiz, natija sikldan <b>keyin</b>.</p>
+
+<div class="ex">
+  <div>
+    <div class="t">Namuna 3. Bir haftalik savdo</div>
+    <p>Bozordagi meva do‘koni 7 kun ishladi. Har kungi savdo kiritiladi. Haftalik jami savdoni toping.</p>
+    <table>
+      <tr><th>Kirish</th><th>Chiqish</th></tr>
+      <tr><td>100, 150, 120, 200, 90, 300, 250</td><td>Jami: 1210</td></tr>
+    </table>
+    <p style="margin-top:2mm; font-size:10pt">Kun soni (7) oldindan ma’lum. Input sikl <b>ichida</b> — u 7 marta so‘raladi.</p>
+  </div>
+  <div class="fc l" data-fc="savdo"></div>
+</div>
+
+<h2>5. For yoki While?</h2>
+<table>
+  <tr><th>For</th><th>While</th></tr>
+  <tr><td>Sikl <b>necha marta</b> aylanishi oldindan ma’lum.</td><td>Necha marta aylanishi oldindan <b>noma’lum</b>.</td></tr>
+  <tr><td>1 dan N gacha sonlar, 30 ta o‘quvchi bahosi, haftaning 7 kuni, karra jadvali.</td><td>To‘g‘ri parol kiritilguncha, kassir 0 kiritguncha, pul yetguncha.</td></tr>
+</table>
+<div class="box know">
+  <div class="t">Esda tuting</div>
+  <p style="margin:0">Har qanday For siklini While bilan yozish mumkin. Lekin hisoblagichli siklda For qisqaroq va xavfsizroq:
+  cheksiz sikl bo‘lib qolmaydi.</p>
+</div>
+
+<h2>6. Ko‘p uchraydigan xatolar</h2>
+<table>
+  <tr><th>Xato</th><th>Nima bo‘ladi?</th><th>To‘g‘ri</th></tr>
+  <tr><td>For ichida <code>i = i + 1</code></td><td>Hisoblagich ikki marta oshadi: 1, 3, 5 …</td><td>O‘chirib tashlang</td></tr>
+  <tr><td><code>i</code> Declare qilinmagan</td><td>Flowgorithm xato beradi</td><td>Integer i deb e’lon qiling</td></tr>
+  <tr><td><code>i = 10 to 1</code>, Increasing</td><td>Sikl bir marta ham aylanmaydi</td><td>Decreasing tanlang</td></tr>
+  <tr><td><code>summa = 0</code> sikl ichida</td><td>Yig‘indi har aylanishda 0 bo‘lib qoladi</td><td>Sikldan oldin yozing</td></tr>
+  <tr><td>Natija Output sikl ichida</td><td>Natija har aylanishda chiqadi</td><td>Sikldan keyin yozing</td></tr>
+</table>
+
+<h2 style="break-before: page; margin-top: 0">7. Mustaqil ish</h2>
+
+<div class="task">
+  <div class="t">1-topshiriq. Blok-sxemani jadval bilan kuzating. Nima chiqadi? Sikl necha marta aylanadi?</div>
+  <div class="ex" style="border:none; padding:0; margin:0">
+    <table>
+      <tr><th>i</th><th>i * i</th><th>Output</th></tr>
+      <tr><td>1</td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+    </table>
+    <div class="fc s" data-fc="kuzat"></div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="t">2-topshiriq. Sikl necha marta aylanadi? Hisoblagich qanday qiymatlar oladi?</div>
+  <table style="width:85%">
+    <tr><th>For blokida</th><th>i qiymatlari</th><th>Necha marta?</th></tr>
+    <tr><td><code>i = 1 to 10</code></td><td></td><td></td></tr>
+    <tr><td><code>i = 0 to 10</code></td><td></td><td></td></tr>
+    <tr><td><code>i = 7 to 7</code></td><td></td><td></td></tr>
+    <tr><td><code>i = 10 to 1</code> (Increasing)</td><td></td><td></td></tr>
+    <tr><td><code>i = 1 to 10 step 4</code></td><td></td><td></td></tr>
+    <tr><td><code>i = 10 down to 2 step 2</code></td><td></td><td></td></tr>
+  </table>
+</div>
+
+<div class="task">
+  <div class="t">3-topshiriq. Xatoni toping.</div>
+  <div class="ex" style="border:none; padding:0; margin:0">
+    <div>
+      <p>O‘quvchi 1 dan N gacha sonlarni chiqarmoqchi edi. N = 6 kiritdi, lekin hamma sonlar chiqmadi.</p>
+      <p>Nima chiqdi? Xato qayerda? Qanday tuzatish kerak?</p>
+      <div class="lines"></div><div class="lines"></div><div class="lines"></div>
+    </div>
+    <div class="fc" data-fc="xato"></div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="t">4-topshiriq. While dan For ga.</div>
+  <div class="ex" style="border:none; padding:0; margin:0">
+    <div>
+      <p>Bu blok-sxema o‘tgan darsdan — u 1 dan N gacha juft sonlarni chiqaradi.
+      Xuddi shu ishni <b>For</b> bilan bajaradigan blok-sxemani daftarga chizing.</p>
+      <div class="lines"></div><div class="lines"></div>
+    </div>
+    <div class="fc" data-fc="juft"></div>
+  </div>
+</div>
+
+<div class="task">
+  <div class="t">5-topshiriq. Blok-sxemani daftarga chizing.</div>
+  <p>Fermer 5 kun olma terdi. Har kuni nechta yashik olma terganini kiritadi.
+  Jami yashiklar sonini chiqaring. Misol: 12, 15, 10, 20, 18 → <b>Jami: 75</b>. For mi yoki While mi? Nega?</p>
+</div>
+
+<div class="box sum">
+  <div class="t">Eslab qoling</div>
+  <ul style="margin:0">
+    <li><b>For</b> sikli boshlanish, shart va o‘zgarishni <b>bitta blokda</b> yozadi: <code>i = 1 to n</code>.</li>
+    <li><span class="T">Next</span> — sikl ichiga, <span class="F">Done</span> — sikldan chiqish.</li>
+    <li>For ichida <code>i = i + 1</code> yozilmaydi. Hisoblagich oldin Declare qilinadi.</li>
+    <li><b>Step By</b> — qadam, <b>Decreasing</b> — teskari sanash.</li>
+    <li>Necha marta aylanishi ma’lum — <b>For</b>. Noma’lum — <b>While</b>.</li>
+  </ul>
+</div>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  wh5: [S, D('Integer i'), A('i = 1'), WH('i <= 5', [O('i'), A('i = i + 1')]), E],
+  for5: [S, D('Integer i'), FOR('i = 1 to 5', [O('i')]), E],
+  ngacha: [S, D('Integer n, i'), I('n'), FOR('i = 1 to n', [O('i')]), E],
+  raketa: [S, D('Integer i'), FOR('i = 5 down to 1', [O('i')]), O('"Start!"'), E],
+  savdo: [S, D('Integer i, savdo, jami'), A('jami = 0'), FOR('i = 1 to 7', [I('savdo'), A('jami = jami + savdo')]), O('"Jami: " & jami'), E],
+  kuzat: [FOR('i = 1 to 5', [O('i * i')])],
+  xato: [S, D('Integer n, i'), I('n'), FOR('i = 1 to n', [O('i'), A('i = i + 1')]), E],
+  juft: [S, D('Integer n, i'), I('n'), A('i = 2'), WH('i <= n', [O('i'), A('i = i + 2')]), E]
+};
+renderFlowcharts(1.3);
+</script>
+</body>
+</html>

@@ -1,16 +1,18 @@
 // Draws Flowgorithm-style flowcharts as SVG.
 // Usage: window.FC = { name: [nodes...] }; <div data-fc="name"></div>; renderFlowcharts();
 // Node: {t:'start'|'end'|'decl'|'in'|'out'|'set', x:'text'} or {t:'if', x:'cond', y:[True nodes], n:[False nodes]}
+//       or {t:'while', x:'cond', b:[body nodes]} or {t:'for', x:'i = 1 to n', b:[body nodes]}
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
-  const H = 42, GAP = 24, DH = 58, FS = 16, DOWN = 26, MERGE = 22, PAD = 12;
+  const H = 42, GAP = 24, DH = 58, FS = 16, DOWN = 26, MERGE = 22, PAD = 12, BACK = 20, EXIT = 22;
   const FONT = '"Segoe UI", Arial, sans-serif';
   const ctx = document.createElement('canvas').getContext('2d');
   ctx.font = '600 ' + FS + 'px ' + FONT;
   const tw = s => ctx.measureText(s).width;
   const STY = {
     term: ['#dbe8f5', '#1d6fb8'], decl: ['#fff6d6', '#b8901a'], set: ['#eef1f4', '#5b6776'],
-    in: ['#e5f5ec', '#1f8a4c'], out: ['#efe7fb', '#7a4fc1'], if: ['#fdf2e3', '#e08a1e']
+    in: ['#e5f5ec', '#1f8a4c'], out: ['#efe7fb', '#7a4fc1'], if: ['#fdf2e3', '#e08a1e'],
+    while: ['#fce8f0', '#c2417a'], for: ['#e3f4f3', '#14857c']
   };
 
   function label(n) {
@@ -23,6 +25,7 @@
   function nodeW(n) {
     const w = tw(label(n));
     if (n.t === 'if') return Math.max(130, w + 80);
+    if (n.t === 'while' || n.t === 'for') return Math.max(130, w + 56);
     if (n.t === 'in' || n.t === 'out') return Math.max(110, w + 50);
     return Math.max(90, w + 34);
   }
@@ -42,7 +45,19 @@
       offR: Math.max(dw / 2 + 46, R.l + 24)
     };
   }
+  function whileGeom(n) {
+    const dw = nodeW(n), B = measure(n.b || []);
+    return {
+      dw, B,
+      offL: Math.max(dw / 2 + 28, B.l + 24),
+      offR: Math.max(dw / 2 + 56, B.r + 24)
+    };
+  }
   function measureNode(n) {
+    if (n.t === 'while' || n.t === 'for') {
+      const g = whileGeom(n);
+      return { l: g.offL + 4, r: g.offR + 4, h: DH + DOWN + g.B.h + BACK + EXIT };
+    }
     if (n.t !== 'if') { const w = nodeW(n); return { l: w / 2, r: w / 2, h: H }; }
     const g = ifGeom(n);
     return {
@@ -74,6 +89,7 @@
 
   function drawNode(svg, n, x, y) {
     if (n.t === 'if') return drawIf(svg, n, x, y);
+    if (n.t === 'while' || n.t === 'for') return drawWhile(svg, n, x, y);
     const [fill, stroke] = STY[n.t === 'start' || n.t === 'end' ? 'term' : n.t];
     const w = nodeW(n), c = { fill, stroke, 'stroke-width': 2 };
     if (n.t === 'start' || n.t === 'end') {
@@ -122,6 +138,34 @@
     return my;
   }
 
+  // While/For: hexagon (For shows Next/Done instead of True/False); True goes down into the body, the body loops back to the left
+  // corner; False leaves from the right corner and rejoins below the loop.
+  function drawWhile(svg, n, x, y) {
+    const [fill, stroke] = STY[n.t];
+    const yes = n.t === 'for' ? 'Next' : 'True', no = n.t === 'for' ? 'Done' : 'False';
+    const g = whileGeom(n), cy = y + DH / 2, s = 16, hw = g.dw / 2;
+    const xl = x - g.offL, xr = x + g.offR;
+    el(svg, 'polygon', {
+      points: `${x - hw},${cy} ${x - hw + s},${y} ${x + hw - s},${y} ${x + hw},${cy} ${x + hw - s},${y + DH} ${x - hw + s},${y + DH}`,
+      fill, stroke, 'stroke-width': 2
+    });
+    txt(svg, x, cy, n.x);
+    line(svg, x, y + DH, x, y + DH + DOWN, true);
+    txt(svg, x + 24, y + DH + DOWN / 2, yes, 13, '#1f8a4c', 700);
+    const b = (n.b && n.b.length) ? drawSeq(svg, n.b, x, y + DH + DOWN) : y + DH + DOWN;
+    const by = b + BACK, ey = by + EXIT;
+    line(svg, x, b, x, by);
+    line(svg, x, by, xl, by);
+    line(svg, xl, by, xl, cy);
+    line(svg, xl, cy, x - hw, cy, true);
+    line(svg, x + hw, cy, xr, cy);
+    txt(svg, (x + hw + xr) / 2, cy - 11, no, 13, '#c0392b', 700);
+    line(svg, xr, cy, xr, ey);
+    line(svg, xr, ey, x, ey);
+    el(svg, 'circle', { cx: x, cy: ey, r: 5, fill: '#7d8a97' });
+    return ey;
+  }
+
   let uid = 0;
   window.renderFlowcharts = function (maxScale) {
     document.querySelectorAll('[data-fc]').forEach(box => {
@@ -148,3 +192,5 @@
 const S = { t: 'start' }, E = { t: 'end' };
 const D = x => ({ t: 'decl', x }), I = x => ({ t: 'in', x }), O = x => ({ t: 'out', x });
 const A = x => ({ t: 'set', x }), IF = (x, y, n) => ({ t: 'if', x, y, n });
+const WH = (x, b) => ({ t: 'while', x, b });
+const FOR = (x, b) => ({ t: 'for', x, b });

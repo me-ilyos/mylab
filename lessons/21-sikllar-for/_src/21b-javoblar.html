@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>For sikli — javoblar</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: #1f2a37; font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.45; }
+  h1 { font-size: 18pt; color: #1d6fb8; margin-bottom: 5mm; padding-bottom: 2mm; border-bottom: 2px solid #1d6fb8; }
+  h2 { font-size: 13pt; color: #1d6fb8; margin: 6mm 0 2.5mm; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin-bottom: 1.5mm; }
+  p { margin-bottom: 2mm; }
+  ol { padding-left: 7mm; margin-bottom: 2mm; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 700; color: #0f4c81; background: #e6f0fa;
+    padding: 0 1.5mm; border-radius: 3px; font-size: 10pt; white-space: nowrap; }
+  .ans { background: #e5f5ec; border-left: 4px solid #1f8a4c; padding: 2.5mm 4mm; margin: 1.5mm 0 3mm; break-inside: avoid; }
+  .hint { color: #5b6776; font-size: 10pt; }
+  .sol { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 5mm; align-items: center; border: 1px solid #d7dee6;
+    border-radius: 8px; padding: 3.5mm 4mm; margin-bottom: 4mm; break-inside: avoid; }
+  .fc { height: 70mm; display: flex; align-items: center; justify-content: center; }
+  .fc.l { height: 95mm; }
+  table { border-collapse: collapse; margin: 1mm 0 2mm; font-size: 10pt; }
+  th, td { border: 1px solid #d7dee6; padding: 1.2mm 2.5mm; text-align: left; }
+  th { background: #e6f0fa; color: #1d6fb8; }
+</style>
+</head>
+<body>
+
+<h1>21-mavzu (For sikli). Javoblar (o‘qituvchi uchun)</h1>
+
+<h2>Tekshiruv savollari</h2>
+<div class="ans">
+1. Boshlanish (Start Value), shart (End Value — qaysi songacha), o‘zgarish (Step By va Direction).<br>
+2. Necha marta aylanishi ma’lum bo‘lsa — For (masalan, 25 ta o‘quvchi bahosi). Noma’lum bo‘lsa — While (masalan, to‘g‘ri parol kiritilguncha).<br>
+3. Hisoblagich har aylanishda ikki marta oshadi: 1, 3, 5 … Sonlarning yarmi o‘tkazib yuboriladi.<br>
+4. Start Value = 10, End Value = 1, Direction = <b>Decreasing</b>.<br>
+5. 4 marta: i = 1, 4, 7, 10.
+</div>
+
+<h2>«Qaysi sikl kerak?» (16-slayd)</h2>
+<div class="ans">
+a) For — 25 marta. &nbsp;·&nbsp; b) While — urinishlar soni noma’lum. &nbsp;·&nbsp; c) For — 1 dan 100 gacha. &nbsp;·&nbsp;
+d) While — foydalanuvchi to‘xtatadi. &nbsp;·&nbsp; e) For — 7 marta. &nbsp;·&nbsp; f) While — necha yil ketishi noma’lum (javobning o‘zi shu).
+</div>
+
+<h2>Amaliy topshiriqlar (namuna yechimlar)</h2>
+<p class="hint">Boshqa to‘g‘ri yechimlar ham qabul qilinadi. Masalan, 2-topshiriqni Step By 1 va <code>If i % 2 == 1</code> bilan yechish mumkin.
+Asosiysi — barcha test qiymatlarida to‘g‘ri javob chiqsin. For ichida <code>i = i + 1</code> bo‘lsa — xato.</p>
+
+<div class="sol">
+  <div><h3>1. «Salom!» N marta</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>3</td><td>Salom! (3 marta)</td></tr><tr><td>0</td><td>(hech narsa)</td></tr></table>
+    <p class="hint">Hisoblagich faqat sanash uchun: sikl ichida <code>i</code> ishlatilmaydi.</p></div>
+  <div class="fc" data-fc="t1"></div>
+</div>
+
+<div class="sol">
+  <div><h3>2. 1 dan N gacha toq sonlar</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>9</td><td>1 3 5 7 9</td></tr><tr><td>6</td><td>1 3 5</td></tr><tr><td>1</td><td>1</td></tr></table>
+    <p class="hint">Start Value = 1, Step By = 2.</p></div>
+  <div class="fc" data-fc="t2"></div>
+</div>
+
+<div class="sol">
+  <div><h3>3. Teskari sanoq</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>4</td><td>4 3 2 1 Tamom!</td></tr><tr><td>1</td><td>1 Tamom!</td></tr></table>
+    <p class="hint">Start Value = <code>n</code>, End Value = 1, Direction = Decreasing. «Tamom!» sikldan keyin.</p></div>
+  <div class="fc" data-fc="t3"></div>
+</div>
+
+<div class="sol">
+  <div><h3>4. Kvadratlar yig‘indisi</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>3</td><td>14</td></tr><tr><td>4</td><td>30</td></tr><tr><td>1</td><td>1</td></tr></table>
+    <p class="hint">Daraja belgisi hali o‘tilmagan, shuning uchun <code>i * i</code> yoziladi.</p></div>
+  <div class="fc l" data-fc="t4"></div>
+</div>
+
+<div class="sol">
+  <div><h3>5. Nechta «5» baho?</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>4 ta: 5, 3, 5, 4</td><td>2</td></tr><tr><td>3 ta: 4, 4, 3</td><td>0</td></tr></table>
+    <p class="hint">For ichida Input va If. <code>soni = 0</code> sikldan oldin.</p></div>
+  <div class="fc l" data-fc="t5"></div>
+</div>
+
+<div class="sol">
+  <div><h3>6. a ning n-darajasi</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>2, 5</td><td>32</td></tr><tr><td>3, 3</td><td>27</td></tr><tr><td>5, 0</td><td>1</td></tr></table>
+    <p class="hint">Ko‘paytma <b>1</b> dan boshlanadi. n = 0 bo‘lsa, sikl aylanmaydi va 1 chiqadi — bu to‘g‘ri (5⁰ = 1).</p></div>
+  <div class="fc l" data-fc="t6"></div>
+</div>
+
+<div class="sol">
+  <div><h3>7. N ning bo‘luvchilari</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>12</td><td>1 2 3 4 6 12</td></tr><tr><td>7</td><td>1 7</td></tr><tr><td>1</td><td>1</td></tr></table>
+    <p class="hint">N ni <code>i</code> ga bo‘lganda qoldiq 0 bo‘lsa, <code>i</code> — bo‘luvchi.</p></div>
+  <div class="fc l" data-fc="t7"></div>
+</div>
+
+<div class="sol">
+  <div><h3>8. Bank omonati</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>1000000, 3</td><td>1100000<br>1210000<br>1331000</td></tr><tr><td>500000, 2</td><td>550000<br>605000</td></tr></table>
+    <p class="hint"><code>summa</code> — <b>Real</b>. <code>summa * 10 / 100</code> — 10%. Output sikl <b>ichida</b>, chunki har yil oxiridagi summa so‘ralgan.
+    Hisoblagich faqat yillarni sanaydi.</p></div>
+  <div class="fc l" data-fc="t8"></div>
+</div>
+
+<h2>Ma’ruza matni — Mustaqil ish</h2>
+
+<h3>1-topshiriq (jadval bilan kuzatish)</h3>
+<div class="ans">
+<table>
+  <tr><th>i</th><th>i * i</th><th>Output</th></tr>
+  <tr><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>4</td><td>4</td></tr><tr><td>3</td><td>9</td><td>9</td></tr>
+  <tr><td>4</td><td>16</td><td>16</td></tr><tr><td>5</td><td>25</td><td>25</td></tr>
+</table>
+Chiqish: 1 4 9 16 25. Sikl <b>5 marta</b> aylanadi.
+</div>
+
+<h3>2-topshiriq (necha marta aylanadi?)</h3>
+<div class="ans">
+1) 10 marta (1…10) &nbsp;·&nbsp; 2) <b>11</b> marta (0…10 — 0 ham kiradi) &nbsp;·&nbsp; 3) 1 marta (faqat 7) &nbsp;·&nbsp;
+4) 0 marta (Increasing bilan 10 dan 1 ga borib bo‘lmaydi) &nbsp;·&nbsp; 5) 3 marta (1, 5, 9) &nbsp;·&nbsp; 6) 5 marta (10, 8, 6, 4, 2)
+</div>
+
+<h3>3-topshiriq (xatoni toping)</h3>
+<div class="ans">N = 6 bo‘lsa, <b>1 3 5</b> chiqadi. For ichida <code>i = i + 1</code> turibdi: hisoblagichni For ham, bu blok ham oshiradi,
+shuning uchun i ikki marta oshadi. Tuzatish: <code>i = i + 1</code> blokini o‘chirish.</div>
+
+<div class="sol">
+  <div><h3>4-topshiriq (While dan For ga)</h3>
+    <p class="hint">Uchta blok (<code>i = 2</code>, While, <code>i = i + 2</code>) bitta For blokiga aylanadi:
+    Start Value = 2, End Value = <code>n</code>, Step By = 2.</p></div>
+  <div class="fc" data-fc="n4"></div>
+</div>
+
+<div class="sol">
+  <div><h3>5-topshiriq (olma yashiklari)</h3>
+    <table><tr><th>Kirish</th><th>Chiqish</th></tr><tr><td>12, 15, 10, 20, 18</td><td>Jami: 75</td></tr></table>
+    <p class="hint"><b>For</b>, chunki kunlar soni oldindan ma’lum — 5.</p></div>
+  <div class="fc l" data-fc="n5"></div>
+</div>
+
+<script src="flow.js"></script>
+<script>
+window.FC = {
+  t1: [S, D('Integer n, i'), I('n'), FOR('i = 1 to n', [O('"Salom!"')]), E],
+  t2: [S, D('Integer n, i'), I('n'), FOR('i = 1 to n step 2', [O('i')]), E],
+  t3: [S, D('Integer n, i'), I('n'), FOR('i = n down to 1', [O('i')]), O('"Tamom!"'), E],
+  t4: [S, D('Integer n, i, summa'), I('n'), A('summa = 0'), FOR('i = 1 to n', [A('summa = summa + i * i')]), O('summa'), E],
+  t5: [S, D('Integer n, i, baho, soni'), I('n'), A('soni = 0'),
+    FOR('i = 1 to n', [I('baho'), IF('baho == 5', [A('soni = soni + 1')], [])]), O('soni'), E],
+  t6: [S, D('Integer a, n, i, kop'), I('a'), I('n'), A('kop = 1'), FOR('i = 1 to n', [A('kop = kop * a')]), O('kop'), E],
+  t7: [S, D('Integer n, i'), I('n'), FOR('i = 1 to n', [IF('n % i == 0', [O('i')], [])]), E],
+  t8: [S, D('Real summa'), D('Integer yillar, i'), I('summa'), I('yillar'),
+    FOR('i = 1 to yillar', [A('summa = summa + summa * 10 / 100'), O('summa')]), E],
+  n4: [S, D('Integer n, i'), I('n'), FOR('i = 2 to n step 2', [O('i')]), E],
+  n5: [S, D('Integer i, yashik, jami'), A('jami = 0'), FOR('i = 1 to 5', [I('yashik'), A('jami = jami + yashik')]), O('"Jami: " & jami'), E]
+};
+renderFlowcharts(1.1);
+</script>
+</body>
+</html>
